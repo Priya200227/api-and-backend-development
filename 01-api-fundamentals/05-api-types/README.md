@@ -4,7 +4,7 @@
 >
 > **Section:** APIs Crash Course - [APIs Crash Course](https://youtu.be/UXA8MJUWUqU?si=mQPZQpLym_MY2R5g)
 >
-> **Purpose:**
+> **Purpose:** To understand the different ways APIs are designed, communicate, and exchange data, so we can choose the right API type based on application requirements, performance, and use cases.
 
 
 [← Back to API Fundamentals Repository](../README.md)
