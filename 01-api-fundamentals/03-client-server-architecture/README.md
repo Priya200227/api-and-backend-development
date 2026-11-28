@@ -37,15 +37,7 @@ The server receives and processes requests. Depending on the application, it may
 
 A server may communicate with databases, caches, queues, file storage, or external services. These are supporting components; they are not automatically part of every client–server interaction.
 
-## Basic architecture
-
-```mermaid
-flowchart LR
-    C[Client<br/>Web / Mobile / Script] -->|Request| S[Server<br/>API + application logic]
-    S -->|Response| C
-    S <--> D[(Database)]
-    S <--> X[Other services]
-```
+![Basic architecture](03-clientserver-architecture.png)
 
 The client does not normally need direct access to the server's internal database. The server controls how data is accessed and what is returned.
 
@@ -78,17 +70,11 @@ The mobile app is the client. The backend service is the server. A database may 
 
 A client communicates with a server that handles the main application service. The server may itself use storage, but the simplified model groups the provider side together.
 
+![Two-tier & Multi-tier](../assets/two-tier&multi-tier.png)
+
 ### Multi-tier / n-tier
 
 Responsibilities are split across layers or services.
-
-```mermaid
-flowchart LR
-    A[Presentation<br/>Browser / Mobile] --> B[Application<br/>API / Business logic]
-    B --> C[Data access layer]
-    C --> D[(Database)]
-```
-
 Separating presentation, application logic, and data access can improve maintainability and scaling, but it also adds operational complexity and network boundaries.
 
 ## Does a client always mean a human-facing app?
