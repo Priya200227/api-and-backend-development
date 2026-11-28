@@ -54,6 +54,8 @@ These terms are often mixed with communication patterns, but they describe diffe
 
 A caller performs an operation and waits for it to finish before continuing along that execution path.
 
+![Sync vs Async](../assets/sync-vs-async.png)
+
 ### Asynchronous programming
 
 A caller can start an operation and continue doing other work while the operation is pending. The result is handled later, for example through an awaited task, callback, or future/promise.
@@ -102,6 +104,8 @@ The exact delivery guarantees depend on the messaging platform and its configura
 ### Streaming
 
 Streaming allows data to be delivered as a sequence over time rather than as one complete response. It can be useful for large data transfers, live feeds, or incremental results.
+
+![Streaming & Websockets](../assets/streaming-websockets.png)
 
 ### WebSocket
 
