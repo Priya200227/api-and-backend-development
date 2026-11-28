@@ -73,13 +73,7 @@ An **event** records that something happened, such as:
 - `InventoryUpdated`
 - `CustomerRegistered`
 
-```mermaid
-flowchart LR
-    A[Order service] -->|Publishes OrderPlaced| B[Event broker]
-    B --> C[Inventory service]
-    B --> D[Notification service]
-    B --> E[Analytics service]
-```
+![Realtime-Eventdriven](../assets/realtime-eventdriven.png)
 
 The producer does not need to call every consumer directly. A broker or event platform can distribute events to subscribers.
 
@@ -89,13 +83,7 @@ Benefits can include loose coupling and independent consumers. Challenges includ
 
 Publish-subscribe is a messaging pattern in which publishers send messages to a topic or broker, and subscribers receive messages for topics to which they subscribe.
 
-```mermaid
-flowchart LR
-    P[Publisher] -->|Message to topic| B[Broker / Topic]
-    B --> S1[Subscriber A]
-    B --> S2[Subscriber B]
-    B --> S3[Subscriber C]
-```
+![Pub-Sub](../assets/pub-sub.png)
 
 The exact delivery guarantees depend on the messaging platform and its configuration. Do not assume every message is delivered exactly once or in a particular order.
 
