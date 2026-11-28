@@ -135,5 +135,5 @@ Examples include:
 
 ---
 
-**NEXT:** [Interfaces and Abstractions →](../02-interfaces-and-abstractions/README.md)
+**NEXT:** [Interfaces and Abstractions →](../02-interface-and-abstractions/README.md)
 
