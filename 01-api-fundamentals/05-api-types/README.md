@@ -49,7 +49,14 @@ It can be useful when clients need flexible selection of related data, but it in
 
 ### gRPC
 
-gRPC is a high-performance remote procedure call (RPC) framework. It commonly uses Protocol Buffers for service and message definitions and HTTP/2 as its transport. It supports unary and streaming communication patterns.
+gRPC is a high-performance remote procedure call (RPC) framework. It commonly uses Protocol Buffers for service and message definitions and HTTP/2 as its transport. It supports *unary* and streaming communication patterns.
+
+> [!NOTE]
+> Unary is a communication pattern that means one request -> one response
+> Whereas Server streaming means 1 request -> multiple responses
+>         Client streaming means multiple requests -> 1 response
+>         Bidirectional streaming means multiple requests <-> multiple responses
+
 
 ### WebSocket
 
