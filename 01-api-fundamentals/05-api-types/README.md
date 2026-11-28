@@ -140,5 +140,5 @@ A single solution can combine several of these. For example: an internal REST AP
 
 ---
 
-← Previous: How APIs Work - [← Previous: How APIs Work](../04-how-apis-work/README.md) ·  [Next: API Communication →](../06-api-communication/README.md) - [Next: API Communication →]
+← Previous: [How APIs Work](../04-how-apis-work/README.md) ·  [API Communication](../06-api-communication/README.md) - [Next →]
 
