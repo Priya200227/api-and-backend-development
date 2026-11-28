@@ -69,6 +69,8 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 
 WebSocket provides a persistent, bidirectional communication channel over a connection established through a WebSocket handshake. It is useful when both sides need to send messages over time, such as chat or live dashboards.
 
+![Web Socket Handshake](../assets/websocket-handshake.png)
+
 ### Webhooks
 
 A webhook is an event-notification mechanism in which one system sends an HTTP request to a configured URL when a specified event occurs. It is often described as an HTTP callback or push notification pattern.
@@ -123,11 +125,10 @@ A single solution can combine several of these. For example: an internal REST AP
 
 ## References
 
-- [Fielding: Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
 - [GraphQL: Learn](https://graphql.org/learn/)
-- [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/introduction/)
-- [SOAP 1.2 specification – W3C](https://www.w3.org/TR/soap12/)
-- [MDN: WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/)
+- [SOAP API](https://beeceptor.com/docs/concepts/soap-apis/)
+- [WebSocket API](https://www.geeksforgeeks.org/html/what-is-the-use-of-websocket-api/)
 
 ---
 
