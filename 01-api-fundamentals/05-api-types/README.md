@@ -6,7 +6,7 @@
 
 The word **API** describes an interface, not one specific technology. APIs can be classified by:
 
-1. **Access / audience:** who is allowed to use them.
+1. **Access/audience:** who is allowed to use them.
 2. **Architecture or interaction style:** how capabilities are exposed and called.
 3. **Protocol and data format:** how messages are transported and represented.
 
