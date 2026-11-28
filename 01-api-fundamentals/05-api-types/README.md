@@ -131,6 +131,7 @@ A single solution can combine several of these. For example: an internal REST AP
 
 ## References
 
+- [REST API](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm?utm_source=chatgpt.com)
 - [GraphQL: Learn](https://graphql.org/learn/)
 - [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/)
 - [SOAP API](https://beeceptor.com/docs/concepts/soap-apis/)
@@ -139,5 +140,5 @@ A single solution can combine several of these. For example: an internal REST AP
 
 ---
 
-[← Previous: How APIs Work](../04-how-apis-work/README.md) ·  [Next: API Communication →](../06-api-communication/README.md)
+← Previous: How APIs Work - [← Previous: How APIs Work](../04-how-apis-work/README.md) ·  [Next: API Communication →](../06-api-communication/README.md) - [Next: API Communication →]
 
