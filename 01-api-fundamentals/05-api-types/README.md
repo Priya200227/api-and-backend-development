@@ -23,6 +23,8 @@ Terminology varies between organizations. A public API may still require registr
 
 ## 3. Common API styles and technologies
 
+![API Types](../assets/05-api-types.png)
+
 ### REST
 
 REST (Representational State Transfer) is an architectural style for distributed systems. REST-style web APIs commonly use HTTP, identify resources, and exchange representations such as JSON.
