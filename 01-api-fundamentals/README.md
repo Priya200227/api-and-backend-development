@@ -1,6 +1,9 @@
 # API Fundamentals
 
+>[!NOTE]
+>
 > A foundational guide to understanding what APIs are, why they exist, how software systems expose capabilities, and how applications communicate.
+> 
 > **Scope:** This section introduces API concepts broadly. Detailed HTTP semantics and REST architectural constraints are covered in the following sections, rather than being compressed into this introduction.
 
 
