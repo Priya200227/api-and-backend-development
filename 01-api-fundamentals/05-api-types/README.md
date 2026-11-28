@@ -54,7 +54,7 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 ![Unary Communication Pattern](../assets/unary_communication.png)
 
 > [!NOTE]
-> | Pattern | Communication |
+| Pattern | Communication |
 |---|---|
 | Unary | 1 request → 1 response |
 | Server streaming | 1 request → Multiple responses |
