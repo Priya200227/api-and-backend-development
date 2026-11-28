@@ -51,6 +51,8 @@ It can be useful when clients need flexible selection of related data, but it in
 
 gRPC is a high-performance remote procedure call (RPC) framework. It commonly uses Protocol Buffers for service and message definitions and HTTP/2 as its transport. It supports *unary* and streaming communication patterns.
 
+![Unary Communication Pattern](../assets/unary_communication.png)
+
 > [!NOTE]
 > Unary is a communication pattern that means one request -> one response
 > 
