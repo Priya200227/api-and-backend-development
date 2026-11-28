@@ -124,7 +124,7 @@ Examples:
 - [MDN: Client-server overview](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview)
 - [Microsoft: N-tier architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier)
 
-## Navigation
+---
 
 [← Previous: Interfaces and Abstractions](../02-interfaces-and-abstractions/README.md) · [Next: How APIs Work →](../04-how-apis-work/README.md)
 
