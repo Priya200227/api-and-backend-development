@@ -15,6 +15,8 @@ An API specifies the operations that are available and the rules for using them.
 
 An API is a contract between a **consumer** (the caller) and a **provider** (the component exposing the capability).
 
+![What is an API](../assets/01-what-is-an-api.png)
+
 ## 2. Why do APIs exist?
 
 Without a defined interface, one application may need to understand another application's internal code, database schema, or deployment details. That creates tight coupling.
