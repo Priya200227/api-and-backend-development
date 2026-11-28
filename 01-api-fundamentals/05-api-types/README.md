@@ -1,6 +1,8 @@
-# 05. API Types
+# API Types
 
-## 1. Why classify APIs?
+[← Back to API Fundamentals Repository](../README.md)
+
+## Why classify APIs?
 
 The word **API** describes an interface, not one specific technology. APIs can be classified by:
 
@@ -10,7 +12,7 @@ The word **API** describes an interface, not one specific technology. APIs can b
 
 These categories overlap. For example, a public API may be a REST API that uses HTTP and JSON.
 
-## 2. Classification by access
+## Classification by access
 
 | Category | Meaning | Typical audience |
 |---|---|---|
@@ -21,7 +23,7 @@ These categories overlap. For example, a public API may be a REST API that uses 
 
 Terminology varies between organizations. A public API may still require registration, authentication, rate limits, and acceptance of usage terms. “Public” does not mean unrestricted.
 
-## 3. Common API styles and technologies
+## Common API styles and technologies
 
 ![API Types](../assets/05-api-types.png)
 
@@ -59,7 +61,7 @@ A webhook is an event-notification mechanism in which one system sends an HTTP r
 
 A webhook is a communication pattern, not a complete alternative to REST, SOAP, or GraphQL.
 
-## 4. Comparison table
+## Comparison table
 
 | Style / technology | Interaction model | Common representation / protocol | Typical use |
 |---|---|---|---|
@@ -72,7 +74,7 @@ A webhook is a communication pattern, not a complete alternative to REST, SOAP, 
 
 This table compares broad characteristics. Actual deployments may use different formats, transports, and conventions.
 
-## 5. How to choose
+## How to choose?
 
 Consider:
 
@@ -85,7 +87,7 @@ Consider:
 
 No API style is universally best. Choose based on the system's requirements and constraints.
 
-## 6. Avoid mixing classification dimensions
+## Avoid mixing classification dimensions
 
 These statements describe different things:
 
@@ -97,21 +99,13 @@ These statements describe different things:
 
 A single solution can combine several of these. For example: an internal REST API using HTTP and JSON, plus webhooks for event notifications.
 
-## 7. Common misconceptions
+## Common misconceptions
 
 - **REST and HTTP are identical.** REST is an architectural style; HTTP is a protocol often used to implement REST-style APIs.
 - **GraphQL is a database.** It is an API query language and execution model, not a database.
 - **Webhooks and WebSockets are the same.** Webhooks are event-triggered callbacks; WebSockets provide a persistent bidirectional channel.
 - **SOAP is simply “old REST.”** SOAP and REST have different models and constraints.
 - **Public means no authentication.** Public APIs can still require credentials and enforce usage policies.
-
-## 8. Quick revision
-
-1. What is the difference between access-based and architecture-based API classification?
-2. How do REST and GraphQL differ in how clients request data?
-3. What is the main purpose of gRPC?
-4. When might WebSocket be more appropriate than a conventional request–response API?
-5. Explain why a webhook is not simply another name for REST.
 
 ## References
 
@@ -121,7 +115,7 @@ A single solution can combine several of these. For example: an internal REST AP
 - [SOAP 1.2 specification – W3C](https://www.w3.org/TR/soap12/)
 - [MDN: WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
 
-## Navigation
+---
 
-[← Previous: How APIs Work](../04-how-apis-work/README.md) · [API Fundamentals](../README.md) · [Next: API Communication →](../06-api-communication/README.md)
+[← Previous: How APIs Work](../04-how-apis-work/README.md) ·  [Next: API Communication →](../06-api-communication/README.md)
 
