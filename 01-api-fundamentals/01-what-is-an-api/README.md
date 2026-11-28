@@ -133,5 +133,7 @@ Examples include:
 - [MDN: Web APIs](https://developer.mozilla.org/en-US/docs/Web/API)
 - [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
 
+---
+
 **NEXT:** [Interfaces and Abstractions →](../02-interfaces-and-abstractions/README.md)
 
