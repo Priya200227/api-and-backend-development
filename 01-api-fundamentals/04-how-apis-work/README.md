@@ -16,6 +16,8 @@ For a typical network API, the interaction follows a request–response pattern:
 
 The exact steps depend on the API, protocol, infrastructure, and application.
 
+![How API Work](../assets/04-how-api-work.png)
+
 ## 2. High-level flow
 
 ```mermaid
