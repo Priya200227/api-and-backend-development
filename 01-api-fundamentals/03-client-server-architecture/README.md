@@ -37,7 +37,7 @@ The server receives and processes requests. Depending on the application, it may
 
 A server may communicate with databases, caches, queues, file storage, or external services. These are supporting components; they are not automatically part of every client–server interaction.
 
-![Basic architecture](03-clientserver-architecture.png)
+![Basic architecture](../assets/03-clientserver-architecture.png)
 
 The client does not normally need direct access to the server's internal database. The server controls how data is accessed and what is returned.
 
