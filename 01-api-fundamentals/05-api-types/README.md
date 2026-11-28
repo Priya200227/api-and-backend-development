@@ -50,13 +50,15 @@ SOAP is a messaging protocol with a structured XML-based message model and forma
 
 GraphQL is a query language and execution model for APIs. A client describes the data it needs using a query, and the server resolves that query against the available schema.
 
+![GraphQL](../assets/graphq.png)
+
 It can be useful when clients need flexible selection of related data, but it introduces its own schema, authorization, caching, and query-cost considerations.
 
 ### gRPC
 
-gRPC is a high-performance remote procedure call (RPC) framework. It commonly uses Protocol Buffers for service and message definitions and HTTP/2 as its transport. It supports *unary* and streaming communication patterns.
+gRPC is a high-performance remote procedure call (RPC) framework. It commonly uses Protocol Buffers for service and message definitions and HTTP/2 as its transport.It supports *unary* and streaming communication patterns.
 
-![Unary Communication Pattern](../assets/unary_communication.png)
+![gRPC](../assets/grpc.png)
 
 | Pattern | Communication |
 |---|---|
@@ -64,6 +66,8 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 | Server streaming | 1 request → Multiple responses |
 | Client streaming | Multiple requests → 1 response |
 | Bidirectional streaming | Multiple requests ↔ Multiple responses
+
+![Unary Communication Pattern](../assets/unary_communication.png)
 
 ### WebSocket
 
