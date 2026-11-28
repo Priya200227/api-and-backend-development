@@ -1,6 +1,8 @@
 # API Communication
 
-> **Section:** []()
+>[!NOTE]
+>
+>**Section:** []()
 >
 > **Purpose:** To understand how clients and servers exchange data, how requests and responses are handled, and how different communication patterns (synchronous, asynchronous, real-time, and event-driven) enable efficient interaction between applications and services.
 
