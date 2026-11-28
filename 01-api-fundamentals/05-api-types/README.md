@@ -8,8 +8,6 @@
 
 [← Back to API Fundamentals Repository](../README.md)
 
----
-
 ## Why classify APIs?
 
 The word **API** describes an interface, not one specific technology. APIs can be classified by:
