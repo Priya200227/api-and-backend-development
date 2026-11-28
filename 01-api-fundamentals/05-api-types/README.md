@@ -49,11 +49,9 @@ SOAP is a messaging protocol with a structured XML-based message model and forma
 
 ### GraphQL
 
-GraphQL is a query language and execution model for APIs. A client describes the data it needs using a query, and the server resolves that query against the available schema.
+GraphQL is a query language and execution model for APIs. A client describes the data it needs using a query, and the server resolves that query against the available schema. It can be useful when clients need flexible selection of related data, but it introduces its own schema, authorization, caching, and query-cost considerations.
 
 ![GraphQL](../assets/graphql.png)
-
-It can be useful when clients need flexible selection of related data, but it introduces its own schema, authorization, caching, and query-cost considerations.
 
 ### gRPC
 
