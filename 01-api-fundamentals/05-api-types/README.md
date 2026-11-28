@@ -3,6 +3,8 @@
 > [!NOTE]
 >
 > **Section:** APIs Crash Course - [APIs Crash Course](https://youtu.be/UXA8MJUWUqU?si=mQPZQpLym_MY2R5g)
+>
+> **Purpose:**
 
 
 [← Back to API Fundamentals Repository](../README.md)
