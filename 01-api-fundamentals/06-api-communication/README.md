@@ -1,5 +1,9 @@
 # API Communication
 
+> **Section:** []()
+>
+> **Purpose:** To understand how clients and servers exchange data, how requests and responses are handled, and how different communication patterns (synchronous, asynchronous, real-time, and event-driven) enable efficient interaction between applications and services.
+
 [← Back to API Fundamentals Repository](../README.md)
 
 ## What is API communication?
@@ -171,5 +175,5 @@ The initial API request does not need to wait for every downstream action to fin
 
 ---
 
-[← Previous: API Types](../05-api-types/README.md) · [Next: HTTP Fundamentals →](../../02-http-fundamentals/README.md)
+← Previous [API Types](../05-api-types/README.md) · Next → [HTTP Fundamentals](../../02-http-fundamentals/README.md)
 
