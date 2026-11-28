@@ -77,6 +77,8 @@ A webhook is an event-notification mechanism in which one system sends an HTTP r
 
 A webhook is a **communication pattern**, not a complete alternative to REST, SOAP, or GraphQL.
 
+![Webhook vs API](../assets/webhook-vs-api.png)
+
 ## Comparison table
 
 | Style / technology | Interaction model | Common representation / protocol | Typical use |
@@ -129,6 +131,7 @@ A single solution can combine several of these. For example: an internal REST AP
 - [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/)
 - [SOAP API](https://beeceptor.com/docs/concepts/soap-apis/)
 - [WebSocket API](https://www.geeksforgeeks.org/html/what-is-the-use-of-websocket-api/)
+- [Webhook API](https://www.apideck.com/blog/what-is-a-webhook)
 
 ---
 
