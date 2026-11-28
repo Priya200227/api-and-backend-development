@@ -1,6 +1,8 @@
-# 04. How APIs Work
+# How APIs Work
 
-## 1. The big picture
+[← Back to API Fundamentals Repository](../README.md)
+
+## The Big Picture
 
 An API call is an interaction in which a consumer uses an exposed contract to request an operation or resource from a provider.
 
@@ -18,7 +20,7 @@ The exact steps depend on the API, protocol, infrastructure, and application.
 
 ![How API Work](../assets/04-how-api-work.png)
 
-## 2. High-level flow
+## High-level flow
 
 ```mermaid
 flowchart TD
@@ -34,7 +36,7 @@ flowchart TD
     J --> K[Client handles response]
 ```
 
-## 3. What can a request contain?
+## What can a request contain?
 
 For an HTTP API, a request commonly contains:
 
@@ -54,7 +56,7 @@ Authorization: Bearer <access-token>
 
 This is an illustrative HTTP request. The exact headers and authentication scheme depend on the API.
 
-## 4. What happens on the server?
+## What happens on the server?
 
 A typical server-side path may include:
 
@@ -71,7 +73,7 @@ A typical server-side path may include:
 
 Not every API uses every stage, and the ordering can vary. For example, authentication may occur in middleware before the request reaches the application handler.
 
-## 5. Example: retrieve a product
+## Example: retrieve a product
 
 A storefront needs product 125.
 
@@ -114,7 +116,7 @@ Content-Type: application/json
 
 The status code and response body communicate whether the operation succeeded or why it failed.
 
-## 6. What happens between client and server?
+## What happens between client and server?
 
 A network call involves more than invoking a function. Depending on the protocol and deployment, the system may need to:
 
@@ -127,7 +129,7 @@ A network call involves more than invoking a function. Depending on the protocol
 
 These networking details are studied more deeply in HTTP and computer networking topics.
 
-## 7. Important failure points
+## Important failure points
 
 API calls can fail for multiple reasons:
 
@@ -145,7 +147,7 @@ API calls can fail for multiple reasons:
 
 A client should not assume that every request succeeds. It should handle errors, timeouts, and retry conditions deliberately.
 
-## 8. Retries and duplicate operations
+## Retries and duplicate operations
 
 Retries can help with temporary failures, but blindly retrying every operation can create duplicate effects.
 
@@ -153,21 +155,13 @@ For example, retrying a payment request after a timeout may charge twice if the 
 
 Detailed HTTP method semantics and idempotency are covered in HTTP Fundamentals.
 
-## 9. Quick revision
-
-1. What are the main stages of a typical API call?
-2. Why does a server validate incoming data?
-3. What is the difference between authentication and authorization?
-4. Why can a client experience a timeout even if the server eventually completes the operation?
-5. Why can retrying a payment request be dangerous?
-
 ## References
 
 - [MDN: HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
 - [MDN: HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
 - [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
 
-## Navigation
+---
 
-[← Previous: Client–Server Architecture](../03-client-server-architecture/README.md) · [API Fundamentals](../README.md) · [Next: API Types →](../05-api-types/README.md)
+[← Previous: Client–Server Architecture](../03-client-server-architecture/README.md) · [Next: API Types →](../05-api-types/README.md)
 
