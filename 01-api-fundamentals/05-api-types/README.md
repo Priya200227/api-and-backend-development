@@ -1,5 +1,10 @@
 # API Types
 
+> [!NOTE]
+>
+> **Section:** APIs Crash Course - [APIs Crash Course](https://youtu.be/UXA8MJUWUqU?si=mQPZQpLym_MY2R5g)
+
+
 [← Back to API Fundamentals Repository](../README.md)
 
 ## Why classify APIs?
