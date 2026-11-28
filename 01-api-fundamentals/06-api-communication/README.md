@@ -105,7 +105,7 @@ The exact delivery guarantees depend on the messaging platform and its configura
 
 Streaming allows data to be delivered as a sequence over time rather than as one complete response. It can be useful for large data transfers, live feeds, or incremental results.
 
-![Streaming & Websockets](../assets/streaming-websockets.png)
+![Streaming & Websockets](../assets/streaming-websocket.png)
 
 ### WebSocket
 
