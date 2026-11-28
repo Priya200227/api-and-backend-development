@@ -67,6 +67,3 @@ After completing API fundamentals, continue to **HTTP Fundamentals** to study th
 - [MDN: An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)
 - [Google Cloud: What is an API?](https://cloud.google.com/learn/what-is-an-api)
 - [Microsoft: Web API design best practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
-
-
-
