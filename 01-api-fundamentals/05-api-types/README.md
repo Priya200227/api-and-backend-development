@@ -68,7 +68,7 @@ WebSocket provides a persistent, bidirectional communication channel over a conn
 
 A webhook is an event-notification mechanism in which one system sends an HTTP request to a configured URL when a specified event occurs. It is often described as an HTTP callback or push notification pattern.
 
-A webhook is a communication pattern, not a complete alternative to REST, SOAP, or GraphQL.
+A webhook is a **communication pattern**, not a complete alternative to REST, SOAP, or GraphQL.
 
 ## Comparison table
 
