@@ -14,6 +14,8 @@ The communication pattern affects:
 
 Do not confuse a communication pattern with an API architecture or a transport protocol. For example, request–response is an interaction pattern, HTTP is a protocol, and REST is an architectural style.
 
+![API Communication Patterns](../assets/06-api-communication.png)
+
 ## 2. Request–response communication
 
 In a conventional request–response interaction:
