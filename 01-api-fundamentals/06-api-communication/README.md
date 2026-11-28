@@ -162,11 +162,8 @@ The initial API request does not need to wait for every downstream action to fin
 
 ## References
 
-- [MDN: WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-- [MDN: Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-- [Microsoft: Asynchronous messaging options](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging)
-- [WebRTC documentation](https://webrtc.org/getting-started/overview)
-
+- [Request-Response, Publish-Subscribe, Event-Driven](https://www.geeksforgeeks.org/system-design/communication-design-patterns-for-backend-development-1/)
+  
 ---
 
 ← Previous [API Types](../05-api-types/README.md) · Next → [HTTP Fundamentals](../../02-http-fundamentals/README.md)
