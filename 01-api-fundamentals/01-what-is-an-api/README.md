@@ -39,7 +39,7 @@ Imagine a customer ordering food in a restaurant:
 - The kitchen is the **provider/implementation** that prepares the food.
 - The delivered meal is the **result**.
 
-![What is an API](../assets/01-what-is-an-api.png)
+![What is an API](../assets/01-api-analogy.png)
 
 The customer does not need to know how the kitchen is organized or how each dish is prepared. The customer uses the available interface and follows its rules.
 
@@ -47,14 +47,7 @@ This is an analogy, not a literal mapping: real APIs may have no human intermedi
 
 ## API interaction at a glance
 
-```mermaid
-flowchart LR
-    A[Client application] -->|Calls an exposed operation| B[API contract]
-    B -->|Provider handles the call| C[Implementation]
-    C -->|May access| D[(Data / other services)]
-    D --> C
-    C -->|Result or error| A
-```
+![API Interaction](../assets/api-interaction-at-a-glance.png)
 
 The API contract defines what the consumer can ask for. The implementation determines how the provider fulfils the request.
 
