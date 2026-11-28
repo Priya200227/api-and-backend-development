@@ -66,8 +66,6 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 | Client streaming | Multiple requests → 1 response |
 | Bidirectional streaming | Multiple requests ↔ Multiple responses
 
-![Unary Communication Pattern](../assets/unary_communication.png)
-
 ### WebSocket
 
 WebSocket provides a persistent, bidirectional communication channel over a connection established through a WebSocket handshake. It is useful when both sides need to send messages over time, such as chat or live dashboards.
