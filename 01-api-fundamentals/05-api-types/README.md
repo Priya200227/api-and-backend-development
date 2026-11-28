@@ -54,14 +54,12 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 ![Unary Communication Pattern](../assets/unary_communication.png)
 
 > [!NOTE]
-> Unary is a communication pattern that means one request -> one response
-> 
-> *Server streaming* means 1 request -> multiple responses
-> 
-> *Client streaming* means multiple requests -> 1 response
->
-> *Bidirectional streaming* means multiple requests <-> multiple responses
-
+> | Pattern | Communication |
+|---|---|
+| Unary | 1 request → 1 response |
+| Server streaming | 1 request → Multiple responses |
+| Client streaming | Multiple requests → 1 response |
+| Bidirectional streaming | Multiple requests ↔ Multiple responses
 
 ### WebSocket
 
