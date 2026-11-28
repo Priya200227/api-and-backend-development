@@ -1,6 +1,8 @@
-# 06. API Communication
+# API Communication
 
-## 1. What is API communication?
+[← Back to API Fundamentals Repository](../README.md)
+
+## What is API communication?
 
 API communication describes how a consumer and provider exchange requests, responses, data, or event notifications.
 
@@ -16,7 +18,7 @@ Do not confuse a communication pattern with an API architecture or a transport p
 
 ![API Communication Patterns](../assets/06-api-communication.png)
 
-## 2. Request–response communication
+## Request–response communication
 
 In a conventional request–response interaction:
 
@@ -38,7 +40,7 @@ This is common in web APIs. The client typically waits for the response to that 
 
 **Important:** “Synchronous request–response” is often used informally to mean the caller waits for the result. It does not necessarily mean the underlying code uses a synchronous programming model.
 
-## 3. Synchronous vs. asynchronous programming
+## Synchronous vs. asynchronous programming
 
 These terms are often mixed with communication patterns, but they describe different aspects.
 
@@ -52,7 +54,7 @@ A caller can start an operation and continue doing other work while the operatio
 
 An HTTP request can be made using either synchronous or asynchronous client code. The HTTP protocol itself does not dictate whether the caller's programming thread blocks.
 
-## 4. Event-driven communication
+## Event-driven communication
 
 In event-driven systems, components communicate by producing and reacting to events.
 
@@ -75,7 +77,7 @@ The producer does not need to call every consumer directly. A broker or event pl
 
 Benefits can include loose coupling and independent consumers. Challenges include eventual consistency, duplicate delivery, ordering, retries, schema evolution, and observability.
 
-## 5. Publish–subscribe (Pub/Sub)
+## Publish–subscribe (Pub/Sub)
 
 Publish–subscribe is a messaging pattern in which publishers send messages to a topic or broker, and subscribers receive messages for topics to which they subscribe.
 
@@ -89,7 +91,7 @@ flowchart LR
 
 The exact delivery guarantees depend on the messaging platform and its configuration. Do not assume every message is delivered exactly once or in a particular order.
 
-## 6. Streaming and real-time communication
+## Streaming and real-time communication
 
 ### Streaming
 
@@ -114,7 +116,7 @@ Server-Sent Events allow a server to send a stream of events to a browser over a
 
 WebRTC provides real-time peer-to-peer communication capabilities, commonly used for audio, video, and data exchange. It is not simply another name for a WebSocket connection.
 
-## 7. Comparison of common patterns
+## Comparison of common patterns
 
 | Pattern | Who initiates? | Does caller wait for a direct result? | Typical example |
 |---|---|---|---|
@@ -127,7 +129,7 @@ WebRTC provides real-time peer-to-peer communication capabilities, commonly used
 
 These categories can overlap. For example, an asynchronous task may be started through a request–response API and later announce completion through an event.
 
-## 8. Choosing a communication pattern
+## Choosing a communication pattern
 
 Use request–response when the client needs a direct answer to a specific request.
 
@@ -139,7 +141,7 @@ Consider streaming or WebSocket when data needs to be delivered continuously or 
 
 Also evaluate delivery guarantees, ordering, backpressure, reconnection, security, monitoring, and operational complexity.
 
-## 9. Example: order processing
+## Example: order processing
 
 A customer places an order.
 
@@ -152,21 +154,13 @@ A customer places an order.
 
 The initial API request does not need to wait for every downstream action to finish. The system must nevertheless define what “accepted” means and how failures in downstream processing are handled.
 
-## 10. Common misconceptions
+## Common misconceptions
 
 - **Asynchronous means real-time.** No. Async describes how work is coordinated; it does not guarantee low latency.
 - **Every HTTP request is synchronous.** HTTP request–response can be implemented with synchronous or asynchronous code.
 - **WebSocket and Webhook are interchangeable.** WebSocket is a persistent bidirectional channel; a webhook is an event-triggered callback, commonly an HTTP request.
 - **Event-driven means no APIs.** Event-driven systems can use APIs alongside messaging.
 - **A message broker guarantees exactly-once processing.** Delivery and processing guarantees depend on the platform, configuration, and application design.
-
-## 11. Quick revision
-
-1. What is the request–response pattern?
-2. How is asynchronous programming different from event-driven communication?
-3. What role does a message broker play in Pub/Sub?
-4. Compare WebSocket and Server-Sent Events.
-5. Why might an order API return before inventory and notification processing finish?
 
 ## References
 
@@ -175,7 +169,7 @@ The initial API request does not need to wait for every downstream action to fin
 - [Microsoft: Asynchronous messaging options](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging)
 - [WebRTC documentation](https://webrtc.org/getting-started/overview)
 
-## Navigation
+---
 
-[← Previous: API Types](../05-api-types/README.md) · [API Fundamentals](../README.md) · [Next: HTTP Fundamentals →](../../02-http-fundamentals/README.md)
+[← Previous: API Types](../05-api-types/README.md) · [Next: HTTP Fundamentals →](../../02-http-fundamentals/README.md)
 
