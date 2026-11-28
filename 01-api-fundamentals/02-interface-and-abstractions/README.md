@@ -30,6 +30,8 @@ charge(amount, currency, payment_method) -> payment_result
 
 The consumer needs to know how to call the operation and interpret its result. It does not need to know which payment processor, database, or internal algorithm is used.
 
+![Interfaces and Abstractions](../assets/02-interfaces-and-abstractions.png)
+
 ## 3. What is abstraction?
 
 **Abstraction** means presenting the essential capabilities of a system while hiding details that a consumer does not need to manage.
