@@ -1,35 +1,62 @@
 # API Communication
 
->[!NOTE]
+> [!NOTE]
 >
->**Section:** []()
+> **Section:** APIs Crash Course – API Fundamentals
 >
-> **Purpose:** To understand how clients and servers exchange data, how requests and responses are handled, and how different communication patterns (synchronous, asynchronous, real-time, and event-driven) enable efficient interaction between applications and services.
+> **Purpose:** Understand how clients and services exchange data, coordinate work, and deliver events through synchronous and asynchronous communication.
 
 [← Back to API Fundamentals Repository](../README.md)
 
 ## What is API communication?
 
-API communication describes how a consumer and provider exchange requests, responses, data, or event notifications.
+API communication describes how a consumer and provider exchange requests, responses, messages, or event notifications.
 
-The communication pattern affects:
-
+The communication approach affects:
 - Whether the caller waits for a result.
-- Which side initiates communication.
-- Whether a connection remains open.
-- How events are delivered.
-- How failures and delays are handled.
+- Which component initiates communication.
+- Whether messages are buffered.
+- Whether multiple consumers can react independently.
+- How delays, retries, failures, and duplicate messages are handled.
 
-Do not confuse a communication pattern with an API architecture or a transport protocol. For example, request-response is an interaction pattern, HTTP is a protocol, and REST is an architectural style.
+Do not confuse a communication pattern with an API architecture or a transport protocol:
 
-![API Communication Patterns](../assets/06-api-communication-pattern.png)
+| Concept | What it describes | Example |
+|---|---|---|
+| Architectural style | Constraints for designing an interface/system | REST |
+| Protocol | Rules for transferring data | HTTP, AMQP |
+| Communication pattern | How components coordinate an interaction | Request–Response, Publish–Subscribe |
+| Programming model | How code handles waiting and concurrency | Synchronous or asynchronous I/O |
 
-## Request-response communication
+![API communication hierarchy](../assets/api-communication-hierarchy.svg)
 
-In a conventional request-response interaction:
+## Communication patterns
 
-1. A client sends a request.
-2. A server processes it.
+```text
+Communication Patterns
+│
+├── Synchronous Communication
+│   └── Request–Response
+│
+└── Asynchronous Communication
+    ├── Message-Based Communication
+    ├── Event-Driven Architecture
+    │   └── Publish–Subscribe
+    └── Message Queues
+```
+
+This is a learning hierarchy, not a rigid taxonomy. Message queues are one common form of message-based communication, and publish–subscribe is a messaging pattern often used to implement event-driven systems. Real systems can combine these approaches.
+
+## 1. Synchronous communication
+
+In synchronous request–response communication, a caller sends a request and waits for the corresponding result.
+
+![Synchronous request response](../assets/sync-request-response.svg)
+
+### Request–Response flow
+
+1. The client sends a request.
+2. The server receives and processes it.
 3. The server returns a response.
 4. The client handles the result.
 
@@ -42,65 +69,132 @@ sequenceDiagram
     S-->>C: Response
 ```
 
-This is common in web APIs. The client typically waits for the response to that request, although the application may use asynchronous programming while waiting.
+**Example:** A client requests `GET /products/123` and receives product details.
 
-**Important:** “Synchronous request-response” is often used informally to mean the caller waits for the result. It does not necessarily mean the underlying code uses a synchronous programming model.
+**Common characteristics**
+- Direct request and corresponding response.
+- Simple interaction model.
+- Caller generally needs the result before completing the interaction.
+- Caller may experience latency or timeout while waiting.
 
-## Synchronous vs. asynchronous programming
+### Synchronous communication vs synchronous code
 
-These terms are often mixed with communication patterns, but they describe different aspects.
+These are related, but not identical.
 
-### Synchronous programming
+- **Synchronous communication** describes an interaction where the caller waits for the result.
+- **Synchronous code** describes an execution path where a function call blocks that path until it completes.
+- An HTTP request can be sent using either synchronous or asynchronous client code.
 
-A caller performs an operation and waits for it to finish before continuing along that execution path.
+An asynchronous HTTP client can still use the HTTP request–response pattern. The code may await the response without blocking the entire application thread.
 
-![Sync vs Async](../assets/sync-vs-async.png)
+## 2. Asynchronous communication
 
-### Asynchronous programming
+In asynchronous communication, the sender can hand off work without waiting for the receiver to finish processing it.
 
-A caller can start an operation and continue doing other work while the operation is pending. The result is handled later, for example through an awaited task, callback, or future/promise.
+A broker, queue, or event platform may sit between sender and receiver. This can reduce direct dependencies and help services process work independently.
 
-An HTTP request can be made using either synchronous or asynchronous client code. The HTTP protocol itself does not dictate whether the caller's programming thread blocks.
+### 2.1 Message-based communication
 
-## Event-driven communication
+Components exchange messages through a messaging mechanism. A message may contain a command, a task, or information for another component.
 
-In event-driven systems, components communicate by producing and reacting to events.
+![Asynchronous message based communication](../assets/async-message-queue.svg)
 
-An **event** records that something happened, such as:
+**Example:** A report-generation API accepts a job, places a message on a queue, and returns a job identifier. A worker processes the job later.
 
+Message-based communication can use:
+- Point-to-point queues.
+- Publish–subscribe topics.
+- Request–reply messaging.
+- Other broker-based delivery patterns.
+
+### 2.2 Event-driven architecture (EDA)
+
+Event-driven architecture is a design approach in which components produce and react to events.
+
+An **event** records that something happened. Examples:
 - `OrderPlaced`
 - `PaymentSucceeded`
 - `InventoryUpdated`
 - `CustomerRegistered`
 
-![Realtime-Eventdriven](../assets/realtime-eventdriven.png)
+![Event driven publish subscribe](../assets/event-driven-pub-sub.svg)
 
-The producer does not need to call every consumer directly. A broker or event platform can distribute events to subscribers.
+A producer publishes an event. Interested consumers receive it and react independently. The producer does not need to know every consumer.
 
-Benefits can include loose coupling and independent consumers. Challenges include eventual consistency, duplicate delivery, ordering, retries, schema evolution, and observability.
+**Benefits**
+- Loose coupling between services.
+- Independent consumers.
+- Easier addition of new event subscribers.
 
-## Publish-subscribe (Pub/Sub)
+**Challenges**
+- Eventual consistency.
+- Duplicate delivery and idempotency.
+- Ordering and retries.
+- Schema evolution and observability.
 
-Publish-subscribe is a messaging pattern in which publishers send messages to a topic or broker, and subscribers receive messages for topics to which they subscribe.
+### 2.3 Publish–Subscribe (Pub/Sub)
 
-![Pub-Sub](../assets/pub-sub.png)
+Publish–Subscribe is a messaging pattern commonly used in event-driven systems.
 
-The exact delivery guarantees depend on the messaging platform and its configuration. Do not assume every message is delivered exactly once or in a particular order.
+- **Publisher:** sends a message or event.
+- **Topic:** named channel to which messages are published.
+- **Broker:** routes messages to subscribers.
+- **Subscriber:** receives messages for topics it subscribes to.
+
+For example, when `OrderPlaced` is published, inventory, notification, and analytics services may all receive the event.
+
+Pub/Sub is not a separate alternative to event-driven architecture: it is one way to implement event distribution within an event-driven system.
+
+### 2.4 Message queues
+
+A message queue stores messages until a consumer is ready to process them.
+
+Typical flow:
+1. A producer sends a message to a queue.
+2. The broker stores the message.
+3. A consumer receives and processes it.
+4. The message is acknowledged according to the broker's delivery rules.
+
+**Common use cases**
+- Background jobs.
+- Email and notification processing.
+- Order fulfillment.
+- Workload buffering during traffic spikes.
+
+A queue is commonly used for point-to-point work distribution, where a message is typically processed by one competing consumer. Exact behavior depends on the messaging technology and configuration.
+
+## Synchronous vs asynchronous communication
+
+| Aspect | Synchronous | Asynchronous |
+|---|---|---|
+| Waiting | Caller waits for a result | Sender need not wait for processing |
+| Coupling | Often more direct | Can be more decoupled |
+| Timing | Result expected during interaction | Processing or result may happen later |
+| Typical mechanism | Request–Response | Queue, broker, event topic |
+| Example | Fetch product details | Process an order in background |
+
+Neither approach is universally better. Choose based on whether the caller needs an immediate result, how long the work takes, and how independently components should operate.
 
 ## Streaming and real-time communication
 
+Streaming and real-time mechanisms are related to communication patterns, but they do not belong exclusively under synchronous or asynchronous messaging. Their behavior depends on the protocol and application design.
+
+![Streaming and real time mechanisms](../assets/streaming-realtime-mechanisms.svg)
+
 ### Streaming
 
-Streaming allows data to be delivered as a sequence over time rather than as one complete response. It can be useful for large data transfers, live feeds, or incremental results.
+Streaming delivers data incrementally over time rather than waiting for one complete response.
 
-![Streaming & Websockets](../assets/streaming-websocket.png)
+Examples:
+- Large data transfers.
+- Live feeds.
+- Incremental AI model output.
 
 ### WebSocket
 
-WebSocket provides a persistent, bidirectional channel. Both client and server can send messages over the established connection.
+WebSocket provides a persistent, bidirectional communication channel. After the connection is established, both client and server can send messages.
 
-Typical use cases include:
-
+Typical use cases:
 - Chat applications.
 - Live dashboards.
 - Collaborative editing.
@@ -108,63 +202,54 @@ Typical use cases include:
 
 ### Server-Sent Events (SSE)
 
-Server-Sent Events allow a server to send a stream of events to a browser over an HTTP connection. The communication is server-to-client; the browser uses a separate mechanism for sending data back.
+SSE lets a server send a stream of events to a browser over an HTTP connection. It is server-to-client; the browser uses a separate mechanism to send data back.
 
 ### WebRTC
 
-WebRTC provides real-time peer-to-peer communication capabilities, commonly used for audio, video, and data exchange. It is not simply another name for a WebSocket connection.
+WebRTC provides real-time peer-to-peer communication capabilities, commonly used for audio, video, and data exchange. It is not simply another name for WebSocket.
 
-## Comparison of common patterns
+## Comparison of common mechanisms
 
-| Pattern | Who initiates? | Does caller wait for a direct result? | Typical example |
-|---|---|---|---|
-| Request-response | Client | Usually yes, at the application level | Fetch a product |
-| Asynchronous task | Client starts work; result handled later | Not necessarily | Generate a large report |
-| Event-driven | Producer emits an event | No direct response is required | `OrderPlaced` event |
-| Publish-subscribe | Publisher sends to a topic | No direct response is required | Multiple services receive an event |
-| Streaming | Depends on the stream design | Data arrives incrementally | Live data feed |
-| WebSocket | Either side can send after connection | No request-per-message requirement | Live chat |
+| Pattern / mechanism | Main idea | Typical example |
+|---|---|---|
+| Request–Response | Request followed by a direct response | Fetch a product |
+| Message Queue | Buffer work for later processing | Generate a report |
+| Event-Driven | Components react to events | `OrderPlaced` |
+| Publish–Subscribe | Distribute a message to multiple subscribers | Notify inventory and analytics |
+| Streaming | Deliver data incrementally | Live data feed |
+| WebSocket | Persistent, bidirectional channel | Live chat |
+| SSE | Persistent server-to-client event stream | Live status updates |
+| WebRTC | Real-time peer communication | Video call |
 
-These categories can overlap. For example, an asynchronous task may be started through a request-response API and later announce completion through an event.
-
-## Choosing a communication pattern
-
-Use request-response when the client needs a direct answer to a specific request.
-
-Consider asynchronous processing when a task is long-running or should not hold a client request open.
-
-Consider event-driven or publish-subscribe communication when multiple independent components need to react to something that happened.
-
-Consider streaming or WebSocket when data needs to be delivered continuously or both sides need to communicate over time.
-
-Also evaluate delivery guarantees, ordering, backpressure, reconnection, security, monitoring, and operational complexity.
+These mechanisms can be combined. For example, an API can accept an order through request–response, publish an `OrderPlaced` event, and let independent consumers process it asynchronously.
 
 ## Example: order processing
 
-A customer places an order.
-
-1. The client sends an order request to the order API.
+1. The client sends an order request to the Order API.
 2. The API validates the request and accepts the order.
-3. The order service publishes an `OrderPlaced` event.
-4. The inventory service receives the event and updates stock.
-5. The notification service sends a confirmation.
-6. An analytics consumer records the event.
+3. The Order service publishes an `OrderPlaced` event.
+4. The Inventory service consumes the event and updates stock.
+5. The Notification service sends a confirmation.
+6. An Analytics consumer records the event.
 
-The initial API request does not need to wait for every downstream action to finish. The system must nevertheless define what “accepted” means and how failures in downstream processing are handled.
+The initial API request does not need to wait for every downstream action to finish. The system must define what “accepted” means and how failures in downstream processing are handled.
 
 ## Common misconceptions
 
-- **Asynchronous means real-time.** No. Async describes how work is coordinated; it does not guarantee low latency.
-- **Every HTTP request is synchronous.** HTTP request-response can be implemented with synchronous or asynchronous code.
-- **WebSocket and Webhook are interchangeable.** WebSocket is a persistent bidirectional channel; a webhook is an event-triggered callback, commonly an HTTP request.
-- **Event-driven means no APIs.** Event-driven systems can use APIs alongside messaging.
-- **A message broker guarantees exactly-once processing.** Delivery and processing guarantees depend on the platform, configuration, and application design.
+- **Asynchronous means real-time.** No. Async describes coordination and waiting; it does not guarantee low latency.
+- **Every HTTP request is synchronous.** No. HTTP request–response can be implemented with synchronous or asynchronous client code.
+- **Pub/Sub and event-driven architecture are synonyms.** No. Pub/Sub is a messaging pattern; event-driven architecture is a broader design approach.
+- **A message queue and Pub/Sub are identical.** No. They are different messaging patterns, although some platforms support both.
+- **WebSocket and Webhook are interchangeable.** No. WebSocket is a persistent bidirectional connection; a webhook is an event-triggered HTTP callback.
+- **A broker guarantees exactly-once processing.** No. Delivery and processing guarantees depend on the platform, configuration, and application design.
 
 ## References
 
-- [Request-Response, Publish-Subscribe, Event-Driven](https://www.geeksforgeeks.org/system-design/communication-design-patterns-for-backend-development-1/)
-  
+- [Communication design patterns for backend development – GeeksforGeeks](https://www.geeksforgeeks.org/system-design/communication-design-patterns-for-backend-development-1/)
+- [REST API examples, uses, and challenges – Postman](https://blog.postman.com/rest-api-examples/)
+- [WebSocket API – MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [Server-Sent Events – MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
+
 ---
 
 ← Previous [API Types](../05-api-types/README.md) · Next → [HTTP Fundamentals](../../02-http-fundamentals/README.md)
-
