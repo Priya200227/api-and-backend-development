@@ -64,7 +64,8 @@ A network call involves more than invoking a function. For an HTTPS API call, a 
 5. **Data access:** the application may query a database or call another service.
 6. **Response:** the server returns an HTTP status, headers, and possibly a response body. The client interprets the result.
 
-**Important:** This is a conceptual flow, not a requirement that every request repeats every step. DNS results and network connections can be reused; gateways and database access are not present in every architecture.
+> [!IMPORTANT]
+> This is a conceptual flow, not a requirement that every request repeats every step. DNS results and network connections can be reused; gateways and database access are not present in every architecture.
 
 ## What happens on the server?
 
