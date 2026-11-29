@@ -16,7 +16,7 @@ HTTP communication follows a message exchange: a client sends a **request** and 
 
 The request expresses what the client wants. The response communicates the result and may carry a representation such as JSON, HTML, an image, or other content.
 
-![HTTP request-response sequence](../assets/02-http-request-response/01-request-response-sequence.svg)
+![HTTP request-response sequence](../assets/02-http-request-response/01-request-response-sequence.png)
 
 A response can include an interim response before the final response. For example, `100 Continue` may be sent before the client transmits a large request body. The sequence diagram shows the simplified, common case of one request followed by one final response.
 
