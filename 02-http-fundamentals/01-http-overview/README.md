@@ -1,6 +1,12 @@
 # 01. HTTP Overview
 
-![HTTP overview diagram](assets/http-overview.svg)
+> [!NOTE]
+>
+> **Section:**
+>
+> **Purpose:**
+
+![HTTP overview diagram](../assets/http-overview.svg)
 
 ## 1. What is HTTP?
 
@@ -91,23 +97,15 @@ This is a simplified conceptual view. HTTP/3 uses QUIC, which incorporates trans
 - **HTTP is inherently stateful.** The protocol is stateless; applications can add state.
 - **HTTP/2 and HTTP/3 are just faster HTTP/1.1 text messages.** They use different framing and transport mechanisms.
 
-## 10. Quick revision
-
-1. What problem does HTTP solve?
-2. What does stateless mean in HTTP?
-3. How does HTTPS differ from HTTP?
-4. Which transport is used by HTTP/3?
-5. Do HTTP/2 and HTTP/3 preserve HTTP's core semantics?
 
 ## References
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9112 — HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [HTTP/2 — RFC 9113](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [HTTP/3 — RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html)
-- [MDN — An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9112 - HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [HTTP/2 - RFC 9113](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [HTTP/3 - RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [MDN - An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
 
-## Navigation
+---
 
-[← HTTP Fundamentals](../README.md) · [Next: HTTP Request and Response →](../02-http-request-response/README.md)
-
+← Previous [HTTP Fundamentals](../README.md) · Next → [HTTP Request and Response](../02-http-request-response/README.md)
