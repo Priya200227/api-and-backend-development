@@ -4,7 +4,7 @@
 >
 > **Section:** API - [API design](https://youtu.be/XvFmUE-36Kc?si=JSilIQmb48m4VHzF)
 >
-> **Purpose:**
+> **Purpose:** Understand what an API is, why software systems use defined interfaces, and how a consumer interacts with a provider through an API contract without depending on its internal implementation.
 
 [← Back to API Fundamentals Repository](../README.md)
 
@@ -45,7 +45,7 @@ Imagine a customer ordering food in a restaurant:
 - The kitchen is the **provider/implementation** that prepares the food.
 - The delivered meal is the **result**.
 
-![What is an API](../assets/01-api-analogy.png)
+![What is an API? Restaurant analogy](../assets/what-is-an-api.png)
 
 The customer does not need to know how the kitchen is organized or how each dish is prepared. The customer uses the available interface and follows its rules.
 
@@ -53,7 +53,7 @@ This is an analogy, not a literal mapping: real APIs may have no human intermedi
 
 ## API interaction at a glance
 
-![API Interaction](../assets/api-interaction-at-a-glance.png)
+![API interaction at a glance](../assets/api-interaction-at-a-glance.png)
 
 The API contract defines what the consumer can ask for. The implementation determines how the provider fulfils the request.
 
@@ -96,8 +96,6 @@ This is an illustrative HTTP API example. The exact URL, method, authentication,
 
 An API does not automatically mean a REST endpoint or an HTTP request.
 
-Examples include:
-
 | API context | Example |
 |---|---|
 | Library / package | A Python library exposes functions and classes. |
@@ -134,5 +132,4 @@ Examples include:
 
 ---
 
-**NEXT:** [Interfaces and Abstractions →](../02-interface-and-abstractions/README.md)
-
+**Next →** [Interfaces and Abstractions](../02-interface-and-abstractions/README.md)
