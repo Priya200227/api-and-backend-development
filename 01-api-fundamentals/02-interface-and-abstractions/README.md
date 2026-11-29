@@ -2,8 +2,6 @@
 
 > [!NOTE]
 >
-> **Section:**
->
 > **Purpose:**
 
 [← Back to API Fundamentals Repository](../README.md)
@@ -141,12 +139,6 @@ Compatibility must be evaluated against the documented contract and actual consu
 - **An API hides absolutely everything.** It hides implementation details, but it must expose enough information for consumers to use it correctly.
 - **A stable interface means the implementation never changes.** The implementation can change extensively behind a compatible contract.
 - **An API automatically makes a system secure.** Security requires authentication, authorization, validation, and other controls.
-
-## References
-
-- [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
-- [Martin Fowler: GUI Architectures (discussion of boundaries and interfaces)](https://martinfowler.com/eaaDev/uiArchs.html)
-- [Python documentation: Protocols and structural subtyping](https://docs.python.org/3/library/typing.html)
 
 ---
 
