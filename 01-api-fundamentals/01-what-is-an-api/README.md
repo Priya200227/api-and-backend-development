@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand what an API is, why software systems use defined interfaces, and how a consumer interacts with a provider through an API contract without depending on its internal implementation.
 
-[← Back to API Fundamentals Repository](../README.md)
+[← Back to API Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/01-api-fundamentals)
 
 ---
 ## What is an API?
