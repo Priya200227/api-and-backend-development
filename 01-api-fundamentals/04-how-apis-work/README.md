@@ -1,60 +1,70 @@
 # How APIs Work
 
+> [!NOTE]
+>
+> **Section:** [APIs Crash Course](../README.md)
+>
+> **Purpose:** Understand how an API request is structured, how a client communicates with a server, and how the server returns a result.
+
 [← Back to API Fundamentals Repository](../README.md)
 
 ## The Big Picture
 
 An API call is an interaction in which a consumer uses an exposed contract to request an operation or resource from a provider.
 
-For a typical network API, the interaction follows a request–response pattern:
+For a typical network API:
 
-1. The client prepares a request.
-2. The request is transmitted using an agreed protocol.
-3. The server receives and interprets it.
-4. The server validates and processes it.
-5. The server may access data or other services.
-6. The server sends a response.
-7. The client interprets the result.
+1. The client prepares and sends a request.
+2. The server receives and processes it.
+3. The server may access data or other services.
+4. The server returns a response.
+5. The client interprets the result.
 
-The exact steps depend on the API, protocol, infrastructure, and application.
+The exact path depends on the API, protocol, infrastructure, and application.
 
-![How API Work](../assets/04-how-api-work.png)
+## What can an HTTP request contain?
 
-## High-level flow
-
-```mermaid
-flowchart TD
-    A[Client needs data or an operation] --> B[Construct request]
-    B --> C[Send request using protocol]
-    C --> D[Server receives request]
-    D --> E[Route and validate]
-    E --> F[Authenticate / authorize if required]
-    F --> G[Execute application logic]
-    G --> H[Access database or other services if needed]
-    H --> I[Build result or error]
-    I --> J[Send response]
-    J --> K[Client handles response]
-```
-
-## What can a request contain?
-
-For an HTTP API, a request commonly contains:
+An HTTP request commonly contains these components:
 
 - **Method:** the intended operation, such as `GET` or `POST`.
 - **Target URI:** identifies the resource or operation.
-- **Headers:** metadata such as accepted formats or authentication information.
+- **Headers:** metadata such as accepted formats, content type, or authentication information.
 - **Body:** optional content sent with the request, often JSON.
+
+![Annotated anatomy of an HTTP request](../assets/http-request-anatomy.png)
+
+The diagram uses a `POST` request so that all four components are visible. The HTTP version is also shown as part of the request line.
 
 Example:
 
 ```http
-GET /products/125 HTTP/1.1
+POST /products HTTP/1.1
 Host: api.example.com
-Accept: application/json
+Content-Type: application/json
 Authorization: Bearer <access-token>
+
+{
+  "name": "Keyboard",
+  "price": 2499
+}
 ```
 
-This is an illustrative HTTP request. The exact headers and authentication scheme depend on the API.
+The blank line separates the headers from the body. A body is optional; for example, a `GET` request commonly has no body. The exact headers and authentication scheme depend on the API.
+
+## What happens between client and server?
+
+A network call involves more than invoking a function. For an HTTPS API call, a simplified journey can include:
+
+![Client-server network lifecycle](../assets/client-server-network-lifecycle.png)
+
+1. **DNS lookup:** the hostname is resolved to an IP address, if the result is not already available.
+2. **Connection:** the client establishes a transport connection. For HTTPS, TLS is negotiated to protect the communication.
+3. **Routing infrastructure:** a proxy, API gateway, or load balancer may route the request. This is deployment-dependent.
+4. **Server processing:** the API server routes the request, validates input, checks authentication and authorization when required, and runs application logic.
+5. **Data access:** the application may query a database or call another service.
+6. **Response:** the server returns an HTTP status, headers, and possibly a response body. The client interprets the result.
+
+**Important:** This is a conceptual flow, not a requirement that every request repeats every step. DNS results and network connections can be reused; gateways and database access are not present in every architecture.
 
 ## What happens on the server?
 
@@ -62,11 +72,11 @@ A typical server-side path may include:
 
 | Stage | What may happen |
 |---|---|
-| Receive | Web server or application server accepts the request. |
+| Receive | A web or application server accepts the request. |
 | Route | The request is matched to a handler or operation. |
 | Validate | Parameters and request data are checked. |
 | Authenticate | The caller's identity is established, if required. |
-| Authorize | The caller's permission to perform the operation is checked. |
+| Authorize | The caller's permission is checked, if required. |
 | Execute | Business logic runs. |
 | Retrieve / update | Data stores or other services may be accessed. |
 | Respond | The server returns a result or an error. |
@@ -75,7 +85,7 @@ Not every API uses every stage, and the ordering can vary. For example, authenti
 
 ## Example: retrieve a product
 
-A storefront needs product 125.
+A storefront needs product `125`.
 
 Request:
 
@@ -116,19 +126,6 @@ Content-Type: application/json
 
 The status code and response body communicate whether the operation succeeded or why it failed.
 
-## What happens between client and server?
-
-A network call involves more than invoking a function. Depending on the protocol and deployment, the system may need to:
-
-- Resolve a hostname through DNS.
-- Establish a network connection.
-- Negotiate transport security, when HTTPS is used.
-- Transmit protocol messages.
-- Pass through proxies, gateways, load balancers, or middleware.
-- Process the request and return data.
-
-These networking details are studied more deeply in HTTP and computer networking topics.
-
 ## Important failure points
 
 API calls can fail for multiple reasons:
@@ -163,5 +160,4 @@ Detailed HTTP method semantics and idempotency are covered in HTTP Fundamentals.
 
 ---
 
-[← Previous: Client–Server Architecture](../03-client-server-architecture/README.md) · [Next: API Types →](../05-api-types/README.md)
-
+← Previous [Client–Server Architecture](../03-client-server-architecture/README.md) · Next → [API Types](../05-api-types/README.md)
