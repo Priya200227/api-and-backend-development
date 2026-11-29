@@ -33,7 +33,7 @@ The six topics form a learning path: start with the meaning of an API, understan
 
 ## A high-level API interaction
 
-![High-level API interaction](01-api-fundamentals/assets/high-level-api-interaction.png)
+![High-level API interaction](assets/high-level-api-interaction.png)
 
 The **API contract** is the published interface through which a client interacts with a provider. The server application implements that contract and may access databases, caches, or other services. The API contract is not necessarily a separate physical machine or a single software component.
 
