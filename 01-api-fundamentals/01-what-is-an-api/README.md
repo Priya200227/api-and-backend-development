@@ -1,4 +1,4 @@
-# What Is an API?
+# API - Application Programming Interface
 
 > [!NOTE]
 >
@@ -7,6 +7,9 @@
 > **Purpose:** Understand what an API is, why software systems use defined interfaces, and how a consumer interacts with a provider through an API contract without depending on its internal implementation.
 
 [← Back to API Fundamentals Repository](../README.md)
+
+---
+## What is an API?
 
 An **Application Programming Interface (API)** is a defined interface through which one software component can request data or functionality from another component.
 
