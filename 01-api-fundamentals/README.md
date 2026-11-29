@@ -31,7 +31,6 @@ This section builds the conceptual foundation before moving into HTTP, REST API 
 
 The six topics form a learning path: start with the meaning of an API, understand its interface boundary, learn the client–server roles, follow a request through the system, compare API styles, and then study communication patterns.
 
-## A high-level API interaction
 
 ![High-level API interaction](assets/high-level-api-interaction.png)
 
