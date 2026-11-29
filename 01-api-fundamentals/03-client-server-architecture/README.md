@@ -12,7 +12,7 @@
 
 **Client–server architecture** is a computing model in which a client requests a service or resource and a server provides or processes that request.
 
-The client and server are roles, not necessarily separate physical computers. They may run on different machines, in different processes, or—in some development setups—on the same machine.
+The client and server are roles, not necessarily separate physical computers. They may run on different machines, in different processes, or-in some development setups-on the same machine.
 
 ## 2. Main components
 
