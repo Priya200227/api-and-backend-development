@@ -115,7 +115,7 @@ A better design exposes a documented operation such as:
 get_customer(customer_id) -> Customer
 ```
 
-The provider can later move from one database to another, reorganize tables, or introduce caching without requiring the consumer to change—provided the externally visible contract and behaviour remain compatible.
+The provider can later move from one database to another, reorganize tables, or introduce caching without requiring the consumer to change-provided the externally visible contract and behaviour remain compatible.
 
 ## API contract and compatibility
 
