@@ -27,13 +27,13 @@ This section builds the conceptual foundation before moving into HTTP, REST API 
 
 ## Concept map
 
-![API Fundamentals concept map](../assets/api-fundamentals-concept-map.png)
+![API Fundamentals concept map](assets/api-fundamentals-concept-map.png)
 
 The six topics form a learning path: start with the meaning of an API, understand its interface boundary, learn the client–server roles, follow a request through the system, compare API styles, and then study communication patterns.
 
 ## A high-level API interaction
 
-![High-level API interaction](../assets/high-level-api-interaction.png)
+![High-level API interaction](01-api-fundamentals/assets/high-level-api-interaction.png)
 
 The **API contract** is the published interface through which a client interacts with a provider. The server application implements that contract and may access databases, caches, or other services. The API contract is not necessarily a separate physical machine or a single software component.
 
