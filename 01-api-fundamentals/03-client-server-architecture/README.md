@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand how clients request services from servers, how servers process requests and return responses, and how application responsibilities can be organized in two-tier and multi-tier architectures.
 
-[← Back to API Fundamentals Repository](../README.md)
+[← Back to API Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/01-api-fundamentals)
 
 ## 1. Definition
 
