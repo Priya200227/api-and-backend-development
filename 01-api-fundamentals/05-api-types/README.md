@@ -31,7 +31,7 @@ Terminology varies between organizations. A public API may still require registr
 
 ## Common API styles and technologies
 
-![API Types](../assets/05-api-types.png)
+![API Types](../assets/api-types-overview.png)
 
 ### REST
 
@@ -70,7 +70,7 @@ gRPC is a high-performance remote procedure call (RPC) framework. It commonly us
 
 WebSocket provides a persistent, bidirectional communication channel over a connection established through a WebSocket handshake. It is useful when both sides need to send messages over time, such as chat or live dashboards.
 
-![Web Socket Handshake](../assets/websocket-handshake.png)
+![Web Socket Handshake](../assets/websocket.png)
 
 ### Webhooks
 
@@ -78,7 +78,7 @@ A webhook is an event-notification mechanism in which one system sends an HTTP r
 
 A webhook is a **communication pattern**, not a complete alternative to REST, SOAP, or GraphQL.
 
-![Webhook vs API](../assets/webhook-vs-api.png)
+![Webhook vs API](../assets/webhook-vs-normal-api.png)
 
 ## Comparison table
 
