@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** APIs Crash Course – API Fundamentals
+> **Section:** Communication Patterns - [Sync vs Async, Request-Response vs Event Driven](https://youtu.be/pUdNoejsbgc?si=WsuAy_ILFXwwoAle)
 >
 > **Purpose:** Understand how clients and services exchange data, coordinate work, and deliver events through synchronous and asynchronous communication.
 
@@ -246,8 +246,6 @@ The initial API request does not need to wait for every downstream action to fin
 ## References
 
 - [Communication design patterns for backend development – GeeksforGeeks](https://www.geeksforgeeks.org/system-design/communication-design-patterns-for-backend-development-1/)
-- [REST API examples, uses, and challenges – Postman](https://blog.postman.com/rest-api-examples/)
-- [WebSocket API – MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
 - [Server-Sent Events – MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
 
 ---
