@@ -154,9 +154,9 @@ Detailed HTTP method semantics and idempotency are covered in HTTP Fundamentals.
 
 ## References
 
-- [MDN: HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
+- [MDN: HTTP Request Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
 - [MDN: HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
-- [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
+- [MDN: HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
 ---
 
