@@ -4,7 +4,7 @@
 >
 > **Purpose:** Understand how interfaces define the interaction boundary between software components, how abstraction hides unnecessary implementation details, and why APIs allow consumers to use a system without depending on its internal design.
 
-[← Back to API Fundamentals Repository](../README.md)
+[← Back to API Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/01-api-fundamentals)
 
 ## Why this topic matters
 
