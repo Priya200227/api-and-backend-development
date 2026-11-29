@@ -23,7 +23,7 @@ HTTP defines the meaning of:
 
 The HTTP version determines how messages are framed and mapped onto the underlying transport. HTTP/1.1 uses a textual message format; HTTP/2 and HTTP/3 use binary framing while retaining HTTP semantics.
 
-![HTTP purpose and core model](../assets/01-http-purpose.png)
+![HTTP purpose and core model](../assets/01-http-overview/01-http-purpose.png)
 
 ## 2. Why HTTP exists
 
@@ -44,7 +44,7 @@ HTTP also works with intermediaries such as proxies, gateways, and caches. These
 
 ## 3. Client-server model
 
-![HTTP client-server model](../assets/02-client-server-model.png)
+![HTTP client-server model](../assets/01-http-overview/02-client-server-model.png)
 
 An **HTTP client** is a program that sends HTTP requests. An **HTTP server** accepts requests and sends HTTP responses.
 
@@ -135,7 +135,7 @@ For example, after login, a server may issue a cookie containing a session ident
 
 The continuity is provided by the application and its state-management mechanisms-not by HTTP remembering the previous request.
 
-![Stateless HTTP and application-managed state](../assets/08-http-statelessness.png)
+![Stateless HTTP and application-managed state](../assets/01-http-overview/08-http-statelessness.png)
 
 **Remember:** HTTP is stateless at the protocol level; applications can build stateful experiences on top of it.
 
@@ -162,7 +162,7 @@ HTTP has evolved to improve connection efficiency, message framing, and concurre
 
 ### HTTP/1.0
 
-![HTTP 1.0 connection model](../assets/04-http-1-0.png)
+![HTTP 1.0 connection model](../assets/01-http-overview/04-http-1-0.png)
 
 - Connections are generally short-lived by default.
 - A client commonly opens a TCP connection for a request and the connection is closed after the response.
@@ -172,7 +172,7 @@ HTTP has evolved to improve connection efficiency, message framing, and concurre
 
 ### HTTP/1.1
 
-![HTTP 1.1 connection model](../assets/05-http-1-1.png)
+![HTTP 1.1 connection model](../assets/01-http-overview/05-http-1-1.png)
 
 - Persistent connections are the default.
 - Multiple request-response exchanges can reuse one TCP connection.
@@ -187,7 +187,7 @@ HTTP/1.1 can also support pipelining, where multiple requests are sent without w
 
 ### HTTP/2
 
-![HTTP 2 multiplexing](../assets/06-http-2.png)
+![HTTP 2 multiplexing](../assets/01-http-overview/06-http-2.png)
 
 - Uses a binary framing layer instead of HTTP/1.1's textual message syntax.
 - Multiplexes multiple independent streams over one TCP connection.
@@ -200,7 +200,7 @@ HTTP/1.1 can also support pipelining, where multiple requests are sent without w
 
 ### HTTP/3
 
-![HTTP 3 QUIC streams](../assets/07-http-3.png)
+![HTTP 3 QUIC streams](../assets/01-http-overview/07-http-3.png)
 
 - Maps HTTP semantics onto QUIC.
 - QUIC runs over UDP and provides reliable, ordered delivery within each stream.
@@ -214,7 +214,7 @@ HTTP/3 does **not** mean HTTP data is sent unreliably. QUIC provides reliable de
 
 ## 7. Where HTTP sits in the network stack
 
-![HTTP position in network stack](../assets/03-http-network-stack.png)
+![HTTP position in network stack](../assets/01-http-overview/03-http-network-stack.png)
 
 HTTP is an **application-layer protocol**. It relies on lower layers to deliver data between networked systems.
 
