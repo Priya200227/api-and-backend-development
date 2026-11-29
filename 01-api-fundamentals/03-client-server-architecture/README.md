@@ -1,8 +1,8 @@
 # Client-Server Architecture
 
->[!NOTE]
+> [!NOTE]
 >
-> **Section:** []()
+> **Section:** C-S Architecture - [Client-Server Architecture](https://youtu.be/hu7-yvfRHN0?si=y5XjIXAw0slTtUWp)
 >
 > **Purpose:**
 
