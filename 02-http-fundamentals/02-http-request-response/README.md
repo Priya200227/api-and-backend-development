@@ -148,7 +148,7 @@ Do not assume every successful response returns JSON or any body at all.
 
 The exchange itself is only one part of the full journey. The browser may first need to resolve a hostname, establish a transport connection, and secure it with TLS before sending the HTTP request.
 
-![End-to-end HTTP request journey](../assets/02-http-request-response/04-end-to-end-http-request-journey.png)
+![End-to-end HTTP request journey](../assets/02-http-request-response/4-end-to-end-http-request-journey.png)
 
 A typical HTTPS journey can be understood in these stages:
 
