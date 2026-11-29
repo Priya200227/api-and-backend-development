@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Purpose:**
+> **Purpose:** Understand how interfaces define the interaction boundary between software components, how abstraction hides unnecessary implementation details, and why APIs allow consumers to use a system without depending on its internal design.
 
 [← Back to API Fundamentals Repository](../README.md)
 
@@ -36,8 +36,6 @@ charge(amount, currency, payment_method) -> payment_result
 
 The consumer needs to know how to call the operation and interpret its result. It does not need to know which payment processor, database, or internal algorithm is used.
 
-![Interfaces and Abstractions](../assets/02-interfaces-and-abstractions.png)
-
 ## What is abstraction?
 
 **Abstraction** means presenting the essential capabilities of a system while hiding details that a consumer does not need to manage.
@@ -52,16 +50,9 @@ Software abstractions work similarly. A caller uses a defined operation instead 
 
 ## Interface vs. implementation
 
-```mermaid
-flowchart LR
-    A[Consumer] -->|Uses documented operations| B[Interface / API contract]
-    B --> C[Implementation]
-    C --> D[Database]
-    C --> E[Business rules]
-    C --> F[External services]
-```
+![Interface vs. implementation](../assets/interface-vs-implementation.png)
 
-The interface is the visible boundary. The implementation contains the internal logic and dependencies.
+The **interface** is the visible boundary. The **implementation** contains the internal logic and dependencies.
 
 | Interface / contract | Implementation |
 |---|---|
@@ -73,29 +64,23 @@ The interface is the visible boundary. The implementation contains the internal 
 
 ## Without an abstraction vs. with an abstraction
 
-### Direct dependency
+![Without abstraction vs. with abstraction](../assets/without-vs-with-abstraction.png)
 
-```mermaid
-flowchart TD
-    A[Client] --> B[Provider's internal database schema]
-    A --> C[Provider's business logic]
-    A --> D[Provider's internal services]
-```
+### Without abstraction
 
-The consumer knows too much about the provider. Internal changes can break the consumer.
+The consumer directly depends on internal components such as database structures, business logic, or file storage.
 
-### Contract-based interaction
+- Tight coupling between consumer and provider.
+- Internal changes can break the consumer.
+- More internal details are exposed than necessary.
 
-```mermaid
-flowchart TD
-    A[Client] --> B[Published API contract]
-    B --> C[Provider implementation]
-    C --> D[(Database)]
-    C --> E[Business logic]
-    C --> F[Other services]
-```
+### With abstraction
 
-The consumer depends on the published contract rather than on internal implementation details.
+The consumer interacts through a defined interface or API. The provider controls how the request is handled internally.
+
+- Reduced coupling.
+- Controlled access to capabilities and data.
+- Internal components can change while the external contract remains compatible.
 
 ## Why abstraction is valuable
 
@@ -119,7 +104,7 @@ A better design exposes a documented operation such as:
 get_customer(customer_id) -> Customer
 ```
 
-The provider can later move from one database to another, reorganize tables, or introduce caching without requiring the consumer to change-provided the externally visible contract and behaviour remain compatible.
+The provider can later move from one database to another, reorganize tables, or introduce caching without requiring the consumer to change—provided the externally visible contract and behaviour remain compatible.
 
 ## API contract and compatibility
 
@@ -140,7 +125,11 @@ Compatibility must be evaluated against the documented contract and actual consu
 - **A stable interface means the implementation never changes.** The implementation can change extensively behind a compatible contract.
 - **An API automatically makes a system secure.** Security requires authentication, authorization, validation, and other controls.
 
+## References
+
+- [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
+- [MDN: Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
+
 ---
 
-← Previous [What Is an API?](../01-what-is-an-api/README.md)  · Next → [Client–Server Architecture](../03-client-server-architecture/README.md)
-
+← Previous [What Is an API?](../01-what-is-an-api/README.md) · Next → [Client–Server Architecture](../03-client-server-architecture/README.md)
