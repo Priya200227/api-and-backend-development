@@ -1,8 +1,14 @@
 # What Is an API?
 
-An **Application Programming Interface (API)** is a defined interface through which one software component can request data or functionality from another component.
+> [!NOTE]
+>
+> **Section:** API - [API design](https://youtu.be/XvFmUE-36Kc?si=JSilIQmb48m4VHzF)
+>
+> **Purpose:**
 
 [← Back to API Fundamentals Repository](../README.md)
+
+An **Application Programming Interface (API)** is a defined interface through which one software component can request data or functionality from another component.
 
 An API specifies the operations that are available and the rules for using them. Depending on the API, its contract may describe:
 
@@ -122,9 +128,9 @@ Examples include:
 
 ## References
 
-- [Google Cloud: What is an API?](https://cloud.google.com/learn/what-is-an-api)
+- [IBM: What is an API?](https://www.ibm.com/think/topics/api)
 - [MDN: Web APIs](https://developer.mozilla.org/en-US/docs/Web/API)
-- [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
+- [AWS: What is an API?](https://aws.amazon.com/what-is/api/)
 
 ---
 
