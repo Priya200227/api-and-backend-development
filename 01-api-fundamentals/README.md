@@ -19,7 +19,7 @@ This section builds the conceptual foundation before moving into HTTP, REST API 
 | # | Topic | Core question |
 |---|---|---|
 | 01 | [What Is an API?](01-what-is-an-api/README.md) | What does an API expose, and why do applications need one? |
-| 02 | [Interfaces and Abstractions](02-interface-and-abstractions/README.md) | How does a contract hide implementation complexity? |
+| 02 | [Interface and Abstractions](02-interface-and-abstractions/README.md) | How does a contract hide implementation complexity? |
 | 03 | [Client–Server Architecture](03-client-server-architecture/README.md) | Which component requests, provides, and processes a service? |
 | 04 | [How APIs Work](04-how-apis-work/README.md) | What happens from the moment a client makes a call until it receives a result? |
 | 05 | [API Types](05-api-types/README.md) | What different API styles and access models exist? |
