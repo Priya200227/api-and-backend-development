@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** [APIs Crash Course](../README.md)
+> **Section:** [How Does It Work?](https://youtu.be/jvycAUm6Dao?si=5ZvSSos8WseqNYRC)
 >
 > **Purpose:** Understand how an API request is structured, how a client communicates with a server, and how the server returns a result.
 
