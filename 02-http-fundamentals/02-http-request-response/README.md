@@ -6,7 +6,7 @@
 >
 > **Purpose:**
 
-[← Back to HTTP Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
 ## 1. The message exchange
 
