@@ -14,7 +14,7 @@ HTTP communication uses messages. A client sends a **request** to a server; the 
 
 In HTTP/1.1, each message has a start-line, zero or more header fields, an empty line, and an optional message body. HTTP/2 and HTTP/3 use binary framing rather than the HTTP/1.1 textual message syntax.
 
-![HTTP message anatomy diagram](assets/http-message-anatomy.svg)
+![HTTP message anatomy diagram](../assets/02-http-request-response.png)
 
 ## 2. HTTP request structure (HTTP/1.1)
 
