@@ -16,7 +16,7 @@ HTTP is commonly used by browsers, mobile apps, backend services, command-line t
 
 HTTP defines the meaning of methods, status codes, header fields, and message semantics. The protocol version defines how messages are framed and transported.
 
-![HTTP overview diagram](../assets/http-overview.svg)
+![HTTP overview diagram](../assets/01-http-overview.png)
 
 ## 2. Why HTTP exists
 
