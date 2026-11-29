@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** The Life of an HTTP Request- [By Nexus Dots](https://youtu.be/HK3mNoU9WXA?si=de6GLpzYddoaFgcZ)
+> **Section:** The Life of an HTTP Request - [By Nexus Dots](https://youtu.be/HK3mNoU9WXA?si=de6GLpzYddoaFgcZ)
 >
 > **Purpose:** Understand the structure of HTTP requests and responses, identify each message component, and trace how a browser request travels through DNS, transport, TLS, server-side processing, and back to the client.
 
