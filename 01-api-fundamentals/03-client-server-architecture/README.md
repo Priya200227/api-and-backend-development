@@ -1,4 +1,4 @@
-# Client–Server Architecture
+# Client-Server Architecture
 
 > [!NOTE]
 >
