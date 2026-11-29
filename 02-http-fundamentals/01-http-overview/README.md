@@ -1,12 +1,12 @@
-# 01. HTTP Overview
+# HTTP Overview
 
 > [!NOTE]
 >
-> **Section:**
+> **Section:** [HTTP 1 vs HTTP 2 vs HTTP 3](https://youtu.be/UMwQjFzTQXw?si=DH3TQj8jFs9E_bs9)
 >
 > **Purpose:**
 
-![HTTP overview diagram](../assets/http-overview.svg)
+[← Back to HTTP Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
 ## 1. What is HTTP?
 
@@ -15,6 +15,8 @@
 HTTP is commonly used by browsers, mobile apps, backend services, command-line tools, and APIs.
 
 HTTP defines the meaning of methods, status codes, header fields, and message semantics. The protocol version defines how messages are framed and transported.
+
+![HTTP overview diagram](../assets/http-overview.svg)
 
 ## 2. Why HTTP exists
 
