@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** C-S Architecture - [Client-Server Architecture](https://youtu.be/hu7-yvfRHN0?si=y5XjIXAw0slTtUWp)
+> **Section:** Architecture - [Client-Server Architecture](https://youtu.be/hu7-yvfRHN0?si=y5XjIXAw0slTtUWp)
 >
 > **Purpose:**
 
