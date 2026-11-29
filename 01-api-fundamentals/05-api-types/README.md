@@ -6,7 +6,7 @@
 >
 > **Purpose:** To understand the different ways APIs are designed, communicate, and exchange data, so we can choose the right API type based on application requirements, performance, and use cases.
 
-[← Back to API Fundamentals Repository](../README.md)
+[← Back to API Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/01-api-fundamentals)
 
 ## Why classify APIs?
 
