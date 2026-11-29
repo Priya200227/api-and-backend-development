@@ -98,4 +98,4 @@ No. A client can be another service or automated program. Examples include a dat
 
 ---
 
-← Previous [Interfaces and Abstractions](../02-interfaces-and-abstractions/README.md) · Next → [How APIs Work](../04-how-apis-work/README.md)
+← Previous [Interface and Abstractions](../02-interface-and-abstractions/README.md) · Next → [How APIs Work](../04-how-apis-work/README.md)
