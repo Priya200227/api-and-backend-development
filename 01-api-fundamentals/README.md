@@ -1,9 +1,9 @@
 # API Fundamentals
 
->[!NOTE]
->
 > A foundational guide to understanding what APIs are, why they exist, how software systems expose capabilities, and how applications communicate.
-> 
+>
+> **Purpose:** Build a clear mental model of APIs—from the interface and contract between software components to the architecture, request lifecycle, API styles, and communication patterns used to exchange data and functionality.
+>
 > **Scope:** This section introduces API concepts broadly. Detailed HTTP semantics and REST architectural constraints are covered in the following sections, rather than being compressed into this introduction.
 
 [← Back to API Repository](https://github.com/Priya200227/api-and-backend-development/tree/main)
@@ -19,7 +19,7 @@ This section builds the conceptual foundation before moving into HTTP, REST API 
 | # | Topic | Core question |
 |---|---|---|
 | 01 | [What Is an API?](01-what-is-an-api/README.md) | What does an API expose, and why do applications need one? |
-| 02 | [Interface and Abstractions](02-interface-and-abstractions/README.md) | How does a contract hide implementation complexity? |
+| 02 | [Interfaces and Abstractions](02-interface-and-abstractions/README.md) | How does a contract hide implementation complexity? |
 | 03 | [Client–Server Architecture](03-client-server-architecture/README.md) | Which component requests, provides, and processes a service? |
 | 04 | [How APIs Work](04-how-apis-work/README.md) | What happens from the moment a client makes a call until it receives a result? |
 | 05 | [API Types](05-api-types/README.md) | What different API styles and access models exist? |
@@ -27,29 +27,15 @@ This section builds the conceptual foundation before moving into HTTP, REST API 
 
 ## Concept map
 
-```mermaid
-flowchart TD
-    A[API Fundamentals] --> B[What is an API?]
-    A --> C[Interfaces and Abstractions]
-    A --> D[Client–Server Architecture]
-    A --> E[How APIs Work]
-    A --> F[API Types]
-    A --> G[API Communication]
-    B --> C --> D --> E
-    E --> F --> G
-```
+![API Fundamentals concept map](assets/02-api-fundamentals-concept-map.svg)
+
+The six topics form a learning path: start with the meaning of an API, understand its interface boundary, learn the client–server roles, follow a request through the system, compare API styles, and then study communication patterns.
 
 ## A high-level API interaction
 
-```mermaid
-flowchart LR
-    C[Client application] -->|Request through an API contract| S[Server application]
-    S -->|May read or update| DB[(Database / services)]
-    DB --> S
-    S -->|Result or error| C
-```
+![High-level API interaction](assets/01-high-level-api-interaction.svg)
 
-The API is the **published interface/contract** through which the client interacts with the server. It is not necessarily a separate physical machine or a single software component.
+The **API contract** is the published interface through which a client interacts with a provider. The server application implements that contract and may access databases, caches, or other services. The API contract is not necessarily a separate physical machine or a single software component.
 
 ## Important distinctions
 
@@ -57,10 +43,6 @@ The API is the **published interface/contract** through which the client interac
 - **API vs. implementation:** callers depend on the documented interface, not on the provider's internal code or storage design.
 - **API vs. endpoint:** an endpoint is a particular network address or operation exposed by an API; not every API is network-based.
 - **API vs. database:** an API may access a database, but it is not the database itself.
-
-## Next section
-
-After completing API fundamentals, continue to **HTTP Fundamentals** to study the web's request–response protocol, message structure, methods, status codes, headers, URLs, JSON, cookies, and sessions.
 
 ## References
 
