@@ -1,10 +1,10 @@
-# Client-Server Architecture
+# Client–Server Architecture
 
 > [!NOTE]
 >
 > **Section:** Architecture - [Client-Server Architecture](https://youtu.be/hu7-yvfRHN0?si=y5XjIXAw0slTtUWp)
 >
-> **Purpose:**
+> **Purpose:** Understand how clients request services from servers, how servers process requests and return responses, and how application responsibilities can be organized in two-tier and multi-tier architectures.
 
 [← Back to API Fundamentals Repository](../README.md)
 
@@ -14,40 +14,27 @@
 
 The client and server are roles, not necessarily separate physical computers. They may run on different machines, in different processes, or—in some development setups—on the same machine.
 
-## Main components
+## 2. Main components
 
 ### Client
 
-The client initiates a request. Examples include:
+The client initiates a request. Examples include a web browser, mobile application, desktop application, another backend service, or a script/data pipeline.
 
-- A web browser.
-- A mobile application.
-- A desktop application.
-- Another backend service.
-- A script or data pipeline.
-
-The client is generally responsible for collecting user input, initiating requests, and presenting or using the returned result.
+The client generally collects input, initiates requests, and presents or uses the returned result.
 
 ### Server
 
-The server receives and processes requests. Depending on the application, it may:
-
-- Validate input.
-- Authenticate the caller and check permissions.
-- Execute business logic.
-- Read or update data.
-- Call other services.
-- Return a result or an error.
+The server receives and processes requests. Depending on the application, it may validate input, authenticate and authorize callers, execute business logic, read or update data, call other services, and return a result or error.
 
 ### Database and other dependencies
 
 A server may communicate with databases, caches, queues, file storage, or external services. These are supporting components; they are not automatically part of every client–server interaction.
 
-![Basic architecture](../assets/03-clientserver-architecture.png)
+![Basic client-server architecture](assets/client-server-architecture.png)
 
 The client does not normally need direct access to the server's internal database. The server controls how data is accessed and what is returned.
 
-## Request and response responsibilities
+## 3. Request and response responsibilities
 
 | Client responsibility | Server responsibility |
 |---|---|
@@ -57,9 +44,9 @@ The client does not normally need direct access to the server's internal databas
 | Handle returned data and errors | Execute business logic |
 | Display or use the result | Return an appropriate response |
 
-Responsibilities vary by architecture. For example, some validation may occur on both client and server, but server-side validation remains essential because clients cannot be trusted to enforce rules.
+Some validation may occur on both client and server, but server-side validation remains essential because clients cannot be trusted to enforce rules.
 
-## Example: a mobile banking application
+## 4. Example: a mobile banking application
 
 1. A customer opens the mobile banking application.
 2. The app sends a request to retrieve account information.
@@ -70,40 +57,34 @@ Responsibilities vary by architecture. For example, some validation may occur on
 
 The mobile app is the client. The backend service is the server. A database may store account records, but the app should not need direct database credentials or direct database access.
 
-## Two-tier and multi-tier designs
+## 5. Two-tier and multi-tier designs
 
 ### Two-tier (conceptual)
 
 A client communicates with a server that handles the main application service. The server may itself use storage, but the simplified model groups the provider side together.
 
-![Two-tier & Multi-tier](../assets/two-tier&multi-tier.png)
+![Two-tier and multi-tier architecture](assets/two-tier-and-multi-tier.png)
 
 ### Multi-tier / n-tier
 
-Responsibilities are split across layers or services.
+Responsibilities are split across layers, commonly presentation, application logic, and data access. A database is typically used by the data-access layer.
+
 Separating presentation, application logic, and data access can improve maintainability and scaling, but it also adds operational complexity and network boundaries.
 
-## Does a client always mean a human-facing app?
+## 6. Does a client always mean a human-facing app?
 
-No. A client can be another service or automated program.
+No. A client can be another service or automated program. Examples include a data pipeline calling a weather API, a payment service calling a fraud-detection service, a scheduled script retrieving exchange rates, or an AI application calling a model-inference API.
 
-Examples:
+## 7. Important characteristics and trade-offs
 
-- A data pipeline calls a weather API.
-- A payment service calls a fraud-detection service.
-- A scheduled script retrieves exchange-rate data.
-- An AI application calls a model-inference API.
-
-## Important characteristics and trade-offs
-
-- **Separation of responsibilities:** clients focus on consuming services; servers provide them.
+- **Separation of responsibilities:** clients consume services; servers provide them.
 - **Centralized control:** the server can enforce shared business rules and access policies.
 - **Multiple consumers:** different clients can use the same server-side capability.
 - **Network dependency:** remote calls can fail because of latency, timeouts, connectivity, or server outages.
 - **Server capacity:** a server must handle demand, concurrency, and resource limits.
 - **Security boundary:** the server must validate and authorize requests; it must not assume the client is trustworthy.
 
-## Common misconceptions
+## 8. Common misconceptions
 
 - **A server is always a physical machine.** A server is a role performed by software; it may run in a process, container, VM, or cloud environment.
 - **A client is always a browser.** Scripts, services, and mobile apps can be clients.
@@ -112,11 +93,9 @@ Examples:
 - **Every request must involve a database.** A server may return cached, computed, static, or externally sourced data.
 
 ## References
-
 - [Medium: Client-Server Architecture](https://medium.com/@devharshgupta.com/client-server-architecture-explained-with-examples-diagrams-and-real-world-applications-407e9e04e2d1)
 - [Microsoft: N-tier architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier)
 
 ---
 
-← Previous [Interfaces and Abstractions](../02-interfaces-and-abstractions/README.md) · Next→ [How APIs Work](../04-how-apis-work/README.md)
-
+← Previous [Interfaces and Abstractions](../02-interfaces-and-abstractions/README.md) · Next → [How APIs Work](../04-how-apis-work/README.md)
