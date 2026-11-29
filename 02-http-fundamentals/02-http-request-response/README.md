@@ -1,11 +1,20 @@
-# 02. HTTP Request and Response
+# HTTP Request and Response
 
-![HTTP message anatomy diagram](assets/http-message-anatomy.svg)
+> [!NOTE]
+>
+> **Section:** [HTTP 1 vs HTTP 2 vs HTTP 3](https://youtu.be/UMwQjFzTQXw?si=DH3TQj8jFs9E_bs9)
+>
+> **Purpose:**
+
+[← Back to HTTP Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+
 ## 1. The message exchange
 
 HTTP communication uses messages. A client sends a **request** to a server; the server returns a **response**.
 
 In HTTP/1.1, each message has a start-line, zero or more header fields, an empty line, and an optional message body. HTTP/2 and HTTP/3 use binary framing rather than the HTTP/1.1 textual message syntax.
+
+![HTTP message anatomy diagram](assets/http-message-anatomy.svg)
 
 ## 2. HTTP request structure (HTTP/1.1)
 
