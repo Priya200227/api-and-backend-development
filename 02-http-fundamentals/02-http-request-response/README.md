@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** [HTTP 1 vs HTTP 2 vs HTTP 3](https://youtu.be/UMwQjFzTQXw?si=DH3TQj8jFs9E_bs9)
+> **Section:** The Life of an HTTP Request- [By Nexus Dots](https://youtu.be/HK3mNoU9WXA?si=de6GLpzYddoaFgcZ)
 >
 > **Purpose:** Understand the structure of HTTP requests and responses, identify each message component, and trace how a browser request travels through DNS, transport, TLS, server-side processing, and back to the client.
 
@@ -29,7 +29,7 @@ An HTTP/1.1 request has this general structure:
 3. Empty line
 4. Optional message body
 
-![HTTP request anatomy](../assets/02-http-request-response/02-http-request-anatomy.svg)
+![HTTP request anatomy](../assets/02-http-request-response/02-http-request-anatomy.png)
 
 Example:
 
@@ -84,7 +84,6 @@ Do not confuse `Accept` and `Content-Type`: `Accept` is about the response forma
 ### Empty line and request body
 
 In HTTP/1.1 syntax, an empty line separates the headers from the message body.
-
 A body is optional. For example, a request that submits JSON may look like:
 
 ```http
@@ -110,7 +109,7 @@ An HTTP/1.1 response has this general structure:
 3. Empty line
 4. Optional message body
 
-![HTTP response anatomy](../assets/02-http-request-response/03-http-response-anatomy.svg)
+![HTTP response anatomy](../assets/02-http-request-response/03-http-response-anatomy.png)
 
 Example:
 
@@ -139,7 +138,6 @@ The status code is what clients and intermediaries use for protocol-level interp
 ### Response body is not guaranteed
 
 A response may have no body. For example:
-
 - A response to `HEAD` has no response content.
 - `204 No Content` indicates successful processing with no response content.
 - `304 Not Modified` tells a cache-aware client that it can reuse a stored representation; it does not send that representation again.
@@ -150,17 +148,17 @@ Do not assume every successful response returns JSON or any body at all.
 
 The exchange itself is only one part of the full journey. The browser may first need to resolve a hostname, establish a transport connection, and secure it with TLS before sending the HTTP request.
 
-![End-to-end HTTP request journey](../assets/02-http-request-response/04-end-to-end-http-request-journey.svg)
+![End-to-end HTTP request journey](../assets/02-http-request-response/04-end-to-end-http-request-journey.png)
 
 A typical HTTPS journey can be understood in these stages:
 
-1. **Build the request:** browser or application constructs the URL, method, headers, and optional body.
+1. **Build the request:** The browser or application constructs the URL, method, headers, and optional body.
 2. **Resolve the host:** DNS resolution obtains an IP address when the answer is not already available from a cache or other source.
-3. **Establish transport:** the client establishes or reuses a transport connection. HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC over UDP.
-4. **Secure the connection:** for HTTPS, TLS protects the communication. With HTTP/3, TLS 1.3 is integrated into QUIC.
-5. **Send and process HTTP:** the server-side HTTP implementation parses the request, routes it, and invokes the relevant application logic.
+3. **Establish transport:** The client establishes or reuses a transport connection. HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC over UDP.
+4. **Secure the connection:** For HTTPS, TLS protects the communication. With HTTP/3, TLS 1.3 is integrated into QUIC.
+5. **Send and process HTTP:** The server-side HTTP implementation parses the request, routes it, and invokes the relevant application logic.
 6. **Access dependencies if needed:** application logic may read from or update a database, cache, file store, or another service. Not every request requires a database call.
-7. **Return and interpret the response:** the server sends a status and headers and may send a body. The client checks the outcome and consumes the response content.
+7. **Return and interpret the response:** The server sends a status and headers and may send a body. The client checks the outcome and consumes the response content.
 
 A request does not necessarily map directly to one controller method or one database query. Server frameworks, middleware, reverse proxies, gateways, caches, and service layers may participate.
 
@@ -261,7 +259,7 @@ const response = await fetch("https://shop.example/products/7", {
 });
 
 if (!response.ok) {
-  throw new Error("HTTP error: " + response.status);
+  throw new Error(`HTTP error: ${response.status}`);
 }
 
 const product = await response.json();
@@ -291,17 +289,17 @@ This is browser JavaScript for understanding the client side. The server can be 
 
 ### Official standards
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9112 — HTTP/1.1 Message Syntax and Routing](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [RFC 9113 — HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9112 - HTTP/1.1 Message Syntax and Routing](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [RFC 9113 - HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [RFC 9114 - HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
 
 ### Official documentation
 
-- [MDN — HTTP Messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
-- [MDN — Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
-- [MDN — Response](https://developer.mozilla.org/en-US/docs/Web/API/Response)
-- [MDN — Request](https://developer.mozilla.org/en-US/docs/Web/API/Request)
+- [MDN - HTTP Messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
+- [MDN - Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [MDN - Response](https://developer.mozilla.org/en-US/docs/Web/API/Response)
+- [MDN - Request](https://developer.mozilla.org/en-US/docs/Web/API/Request)
 
 ---
 
