@@ -2,11 +2,11 @@
 
 > [!NOTE]
 >
-> **Section:** [HTTP 1 vs HTTP 2 vs HTTP 3](https://youtu.be/UMwQjFzTQXw?si=DH3TQj8jFs9E_bs9)
+> **Section:** HTTP 1 vs HTTP 2 vs HTTP 3 - [YouTube Video](https://youtu.be/UMwQjFzTQXw?si=DH3TQj8jFs9E_bs9)
 >
-> **Purpose:** Understand HTTP as the Web's application-layer request–response protocol, how clients and servers exchange messages, why HTTP is stateless, how applications create continuity using cookies and sessions, and how HTTP/1.0 through HTTP/3 evolved to improve connection use and transport performance.
+> **Purpose:** Understand HTTP as the Web's application-layer request-response protocol, how clients and servers exchange messages, why HTTP is stateless, how applications create continuity using cookies and sessions, and how HTTP/1.0 through HTTP/3 evolved to improve connection use and transport performance.
 
-[← Back to HTTP Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
 ## 1. What is HTTP?
 
@@ -42,7 +42,7 @@ Its main capabilities include:
 
 HTTP also works with intermediaries such as proxies, gateways, and caches. These can add routing, security, and performance features without requiring every client to understand the server's internal architecture.
 
-## 3. Client–server model
+## 3. Client-server model
 
 ![HTTP client-server model](../assets/02-client-server-model.png)
 
@@ -57,7 +57,7 @@ A typical interaction:
 5. The server returns an HTTP response containing a status code, headers, and possibly a body.
 6. The client interprets the response.
 
-A server may sit behind a **reverse proxy**, **API gateway**, **CDN**, or **load balancer**. These intermediaries can route, cache, filter, or distribute traffic without changing the fundamental HTTP request–response model.
+A server may sit behind a **reverse proxy**, **API gateway**, **CDN**, or **load balancer**. These intermediaries can route, cache, filter, or distribute traffic without changing the fundamental HTTP request-response model.
 
 The client and server are software roles, not necessarily separate physical machines. The same program can act as a client for one connection and a server for another.
 
@@ -133,7 +133,7 @@ Applications implement that continuity with additional mechanisms:
 
 For example, after login, a server may issue a cookie containing a session identifier. The browser sends that cookie on subsequent matching requests. The application uses the identifier to retrieve session data.
 
-The continuity is provided by the application and its state-management mechanisms—not by HTTP remembering the previous request.
+The continuity is provided by the application and its state-management mechanisms-not by HTTP remembering the previous request.
 
 ![Stateless HTTP and application-managed state](../assets/08-http-statelessness.png)
 
@@ -147,12 +147,11 @@ The continuity is provided by the application and its state-management mechanism
 
 HTTPS protects data in transit, but it does not make an application automatically secure. Authorization, input validation, secure cookie settings, secret handling, and sound application design are still necessary.
 
-Related Computer Networking notes:
-- [TLS and Security](https://github.com/Priya200227/computer-networking/tree/main/06-security)
+Related Computer Networking notes: [TLS and Security](https://github.com/Priya200227/computer-networking/tree/main/06-security)
 
 ## 6. HTTP versions at a high level
 
-HTTP has evolved to improve connection efficiency, message framing, and concurrent data transfer. The core HTTP semantics—methods, status codes, header fields, and resource meaning—remain shared across versions, but the transport and framing mechanisms differ.
+HTTP has evolved to improve connection efficiency, message framing, and concurrent data transfer. The core HTTP semantics-methods, status codes, header fields, and resource meaning-remain shared across versions, but the transport and framing mechanisms differ.
 
 | Version | Transport mapping | Main characteristics |
 |---|---|---|
@@ -176,7 +175,7 @@ HTTP has evolved to improve connection efficiency, message framing, and concurre
 ![HTTP 1.1 connection model](../assets/05-http-1-1.png)
 
 - Persistent connections are the default.
-- Multiple request–response exchanges can reuse one TCP connection.
+- Multiple request-response exchanges can reuse one TCP connection.
 - The `Host` header supports virtual hosting.
 - Chunked transfer coding allows message content to be sent without knowing its full size in advance.
 
@@ -184,7 +183,7 @@ HTTP/1.1 can also support pipelining, where multiple requests are sent without w
 
 **Main improvement:** connection reuse reduces repeated TCP setup cost.
 
-**Remaining limitation:** ordinary HTTP/1.1 request–response exchanges on one connection are not independently multiplexed. Pipelining can suffer from application-level head-of-line blocking because responses must be delivered in request order.
+**Remaining limitation:** ordinary HTTP/1.1 request-response exchanges on one connection are not independently multiplexed. Pipelining can suffer from application-level head-of-line blocking because responses must be delivered in request order.
 
 ### HTTP/2
 
@@ -302,17 +301,17 @@ HTTP can carry long-lived or incremental response streams, such as Server-Sent E
 
 ### Standards and specifications
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9112 — HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [RFC 9113 — HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
-- [RFC 9000 — QUIC: A UDP-Based Multiplexed and Secure Transport](https://www.rfc-editor.org/rfc/rfc9000.html)
-- [RFC 9001 — Using TLS to Secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9112 - HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [RFC 9113 - HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [RFC 9114 - HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [RFC 9000 - QUIC: A UDP-Based Multiplexed and Secure Transport](https://www.rfc-editor.org/rfc/rfc9000.html)
+- [RFC 9001 - Using TLS to Secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
 
 ### Explanations
 
-- [MDN — An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
-- [MDN — Connection management in HTTP/1.x](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x)
+- [MDN - An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
+- [MDN - Connection management in HTTP/1.x](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x)
 
 ---
 
