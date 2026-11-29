@@ -28,7 +28,7 @@ Do not confuse a communication pattern with an API architecture or a transport p
 | Communication pattern | How components coordinate an interaction | Request–Response, Publish–Subscribe |
 | Programming model | How code handles waiting and concurrency | Synchronous or asynchronous I/O |
 
-![API communication hierarchy](../assets/api-communication-hierarchy.svg)
+![API communication hierarchy](../assets/api-communication-hierarchy.png)
 
 ## Communication patterns
 
@@ -51,7 +51,7 @@ This is a learning hierarchy, not a rigid taxonomy. Message queues are one commo
 
 In synchronous request–response communication, a caller sends a request and waits for the corresponding result.
 
-![Synchronous request response](../assets/sync-request-response.svg)
+![Synchronous request response](../assets/sync-request-response.png)
 
 ### Request–Response flow
 
@@ -97,7 +97,7 @@ A broker, queue, or event platform may sit between sender and receiver. This can
 
 Components exchange messages through a messaging mechanism. A message may contain a command, a task, or information for another component.
 
-![Asynchronous message based communication](../assets/async-message-queue.svg)
+![Asynchronous message based communication](../assets/async-message-queue.png)
 
 **Example:** A report-generation API accepts a job, places a message on a queue, and returns a job identifier. A worker processes the job later.
 
@@ -117,7 +117,7 @@ An **event** records that something happened. Examples:
 - `InventoryUpdated`
 - `CustomerRegistered`
 
-![Event driven publish subscribe](../assets/event-driven-pub-sub.svg)
+![Event driven publish subscribe](../assets/event-driven-pub-sub.png)
 
 A producer publishes an event. Interested consumers receive it and react independently. The producer does not need to know every consumer.
 
@@ -179,7 +179,7 @@ Neither approach is universally better. Choose based on whether the caller needs
 
 Streaming and real-time mechanisms are related to communication patterns, but they do not belong exclusively under synchronous or asynchronous messaging. Their behavior depends on the protocol and application design.
 
-![Streaming and real time mechanisms](../assets/streaming-realtime-mechanisms.svg)
+![Streaming and real time mechanisms](../assets/streaming-realtime-mechanisms.png)
 
 ### Streaming
 
