@@ -1,4 +1,4 @@
-# How APIs Work
+# How APIs Work?
 
 > [!NOTE]
 >
@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand how an API request is structured, how a client communicates with a server, and how the server returns a result.
 
-[← Back to API Fundamentals Repository](../README.md)
+[← Back to API Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/01-api-fundamentals)
 
 ## The Big Picture
 
