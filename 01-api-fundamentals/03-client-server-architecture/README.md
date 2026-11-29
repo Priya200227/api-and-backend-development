@@ -113,6 +113,7 @@ Examples:
 
 ## References
 
+- [Medium: Client-Server Architecture](https://medium.com/@devharshgupta.com/client-server-architecture-explained-with-examples-diagrams-and-real-world-applications-407e9e04e2d1)
 - [Microsoft: N-tier architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier)
 
 ---
