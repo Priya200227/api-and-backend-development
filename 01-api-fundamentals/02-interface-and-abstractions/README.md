@@ -125,11 +125,6 @@ Compatibility must be evaluated against the documented contract and actual consu
 - **A stable interface means the implementation never changes.** The implementation can change extensively behind a compatible contract.
 - **An API automatically makes a system secure.** Security requires authentication, authorization, validation, and other controls.
 
-## References
-
-- [Microsoft: API design guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
-- [MDN: Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
-
 ---
 
 ← Previous [What Is an API?](../01-what-is-an-api/README.md) · Next → [Client–Server Architecture](../03-client-server-architecture/README.md)
