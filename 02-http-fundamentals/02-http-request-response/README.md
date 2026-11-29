@@ -141,13 +141,6 @@ The example illustrates one possible API contract. A server may choose different
 - **HTTP/2 messages are text formatted like HTTP/1.1.** HTTP/2 uses binary frames.
 - **Content-Type and Accept mean the same thing.** Content-Type describes content being sent; Accept communicates acceptable response media types.
 
-## 10. Quick revision
-
-1. Name the major parts of an HTTP/1.1 request.
-2. What separates the header section from the body?
-3. What is the role of `Content-Type`?
-4. How does `Accept` differ from `Content-Type`?
-5. Why should HTTP/1.1 framing rules not be copied directly to HTTP/2?
 
 ## References
 
@@ -155,7 +148,7 @@ The example illustrates one possible API contract. A server may choose different
 - [RFC 9112 — HTTP/1.1 Message Syntax and Routing](https://www.rfc-editor.org/rfc/rfc9112.html)
 - [MDN — HTTP Messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
 
-## Navigation
+---
 
-[← Previous: HTTP Overview](../01-http-overview/README.md) · [HTTP Fundamentals](../README.md) · [Next: HTTP Methods →](../03-http-methods/README.md)
+← Previous [HTTP Overview](../01-http-overview/README.md) ·  Next → [HTTP Methods](../03-http-methods/README.md)
 
