@@ -1,5 +1,11 @@
 # Interfaces and Abstractions
 
+> [!NOTE]
+>
+> **Section:**
+>
+> **Purpose:**
+
 [← Back to API Fundamentals Repository](../README.md)
 
 ## Why this topic matters
@@ -144,5 +150,5 @@ Compatibility must be evaluated against the documented contract and actual consu
 
 ---
 
-[← Previous: What Is an API?](../01-what-is-an-api/README.md)  · [Next: Client–Server Architecture →](../03-client-server-architecture/README.md)
+← Previous [What Is an API?](../01-what-is-an-api/README.md)  · Next → [Client–Server Architecture](../03-client-server-architecture/README.md)
 
