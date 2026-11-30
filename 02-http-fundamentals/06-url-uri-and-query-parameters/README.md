@@ -1,14 +1,13 @@
-# 06. URL, URI and Query Parameters
-
+# URL, URI and Query Parameters
 
 > [!NOTE]
 >
-> **Section:** 
+> **Section:** []()
 > 
 > **Purpose:**
 
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
-![URI components diagram](assets/uri-components.svg)
 ## 1. URI vs. URL
 
 A **URI (Uniform Resource Identifier)** is a compact sequence of characters used to identify a resource.
@@ -123,14 +122,6 @@ The API must define whether repeated parameters represent a list, the first valu
 - **Query parameter meaning is standardized by HTTP.** The syntax is defined generically; the application defines parameter semantics.
 - **Percent-encoding is encryption.** It is encoding, not confidentiality.
 
-## 9. Quick revision
-
-1. What is the relationship between URI and URL?
-2. Identify the scheme, authority, path, query, and fragment in the example.
-3. When would you use a path parameter rather than a query parameter?
-4. Why should secrets not be placed in query strings?
-5. What does percent-encoding do?
-
 ## References
 
 - [RFC 3986 — URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
@@ -138,7 +129,6 @@ The API must define whether repeated parameters represent a list, the first valu
 - [MDN — URI](https://developer.mozilla.org/en-US/docs/Glossary/URI)
 - [MDN — URL](https://developer.mozilla.org/en-US/docs/Web/API/URL)
 
-## Navigation
+---
 
-[← Previous: HTTP Headers](../05-http-headers/README.md) · [HTTP Fundamentals](../README.md) · [Next: JSON and Serialization →](../07-json-and-serialization/README.md)
-
+← Previous [HTTP Headers](../05-http-headers/README.md) · Next → [JSON and Serialization](../07-json-and-serialization/README.md)
