@@ -64,14 +64,12 @@ A few distinctions matter:
 
 ## 3. Header categories: old teaching model vs. modern HTTP
 
-The uploaded reference image lists four categories:
+This is a **historical classification** used: 
 
 1. General headers
 2. Request headers
 3. Response headers
 4. Entity headers
-
-This is a **historical classification** used in older HTTP teaching material. It can help explain the examples in that diagram, but it should not be treated as the current universal classification of HTTP fields.
 
 Modern HTTP specifications define fields according to their individual semantics. In practical work, it is more useful to group fields by purpose, such as:
 
