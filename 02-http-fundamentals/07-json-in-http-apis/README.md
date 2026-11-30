@@ -44,7 +44,7 @@ Keep the roles separate:
 
 JSON is not an HTTP protocol, and HTTP does not require every API to use JSON. An API may use HTML, plain text, images, binary data, XML, form data, or other media types.
 
-![Where JSON fits in an HTTP API](../assets/07-json-in-http-apis/01-json-in-http-request-response-flow.svg)
+![Where JSON fits in an HTTP API](../assets/07-json-in-http-apis/01-json-in-http-request-response-flow.png)
 
 ## 2. Where JSON appears in an HTTP message
 
@@ -82,7 +82,7 @@ Location: /products/42
 
 The request and response both follow the HTTP message model: start line, header fields, blank line, and optional content. HTTP/2 and HTTP/3 use different wire framing, but the same HTTP semantics.
 
-![JSON HTTP request and response anatomy](../assets/07-json-in-http-apis/02-json-http-message-anatomy.svg)
+![JSON HTTP request and response anatomy](../assets/07-json-in-http-apis/02-json-http-message-anatomy.png)
 
 ### What belongs where?
 
@@ -124,7 +124,7 @@ Accept: application/json
 
 The server can use this preference during content negotiation. The actual response format is described by the response's `Content-Type`.
 
-![Content-Type versus Accept](../assets/07-json-in-http-apis/03-content-type-vs-accept.svg)
+![Content-Type versus Accept](../assets/07-json-in-http-apis/03-content-type-vs-accept.png)
 
 | Header | Direction / role | Meaning |
 |---|---|---|
@@ -153,7 +153,7 @@ A typical request/response exchange works like this:
 
 The response may also contain a non-JSON representation or no content at all, depending on the API contract and HTTP status.
 
-![JSON parsing versus API validation](../assets/07-json-in-http-apis/04-json-parsing-vs-api-validation.svg)
+![JSON parsing versus API validation](../assets/07-json-in-http-apis/04-json-parsing-vs-api-validation.png)
 
 ### Parsing is not validation
 
@@ -319,7 +319,7 @@ print("Price:", product["price"])
 
 Also, not every response contains JSON. For example, a `204 No Content` response has no content to decode as JSON. Check the response status and `Content-Type` before assuming that JSON is present.
 
-![Python Requests JSON exchange](../assets/07-json-in-http-apis/05-python-requests-json-exchange.svg)
+![Python Requests JSON exchange](../assets/07-json-in-http-apis/05-python-requests-json-exchange.png)
 
 Official reference: [Requests — Quickstart: JSON Response Content and POST Requests](https://docs.python-requests.org/en/latest/user/quickstart/).
 
