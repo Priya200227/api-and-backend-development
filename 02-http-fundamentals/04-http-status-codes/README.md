@@ -1,146 +1,143 @@
-# 03. HTTP Methods
+# 04. HTTP Status Codes
 
-![HTTP methods diagram](assets/http-methods.svg)
-## 1. What is an HTTP method?
+![HTTP status code families diagram](assets/status-code-classes.svg)
+## 1. What is an HTTP status code?
 
-An HTTP method indicates the **intended action** to be performed on the target resource. Method semantics are defined by HTTP; they are not merely labels for database CRUD operations.
+An HTTP status code is a three-digit number in a response that communicates the result of the request and the semantics of the response.
 
-A method does not by itself reveal exactly what the application will do internally. The server's resource model and API contract determine the application-specific behaviour.
+Valid HTTP status codes are in the range **100–599**. The first digit identifies the broad class.
 
-## 2. Common methods
+## 2. Five status-code classes
 
-| Method | Core intent | Request content | Safe? | Idempotent? |
-|---|---|---:|---:|---:|
-| `GET` | Retrieve a representation | Usually none | Yes | Yes |
-| `HEAD` | Same as GET, but no response content | Usually none | Yes | Yes |
-| `POST` | Ask the target resource to process content according to its own semantics | Common | No | Not inherently |
-| `PUT` | Create or replace the target resource's state with the supplied representation | Common | No | Yes |
-| `PATCH` | Apply partial modifications to a resource | Common | No | Not inherently |
-| `DELETE` | Remove the association between the target resource and its current functionality | Optional / uncommon | No | Yes |
-| `OPTIONS` | Discover communication options for a target resource or server | Usually none | Yes | Yes |
-| `TRACE` | Diagnostic loop-back of the received request | No | Yes | Yes |
-| `CONNECT` | Establish a tunnel to the target server | Depends on use | No | No |
+| Class | Meaning | General interpretation |
+|---|---|---|
+| `1xx` | Informational | Request processing continues or protocol information is being communicated. |
+| `2xx` | Successful | The request was successfully received, understood, and accepted/fulfilled according to the code. |
+| `3xx` | Redirection | Further action is needed to complete the request, commonly another request to a different target. |
+| `4xx` | Client error | The request appears to have an error or cannot be fulfilled due to a client-side condition. |
+| `5xx` | Server error | The server failed to fulfil an apparently valid request. |
 
-The table summarizes standardized semantics. Whether a server supports a method is a separate question.
-
-## 3. GET
-
-`GET` requests a current representation of the target resource.
-
-```http
-GET /products/42 HTTP/1.1
-Host: api.example.com
-Accept: application/json
+```mermaid
+flowchart TD
+    A[HTTP response status] --> B[1xx Informational]
+    A --> C[2xx Success]
+    A --> D[3xx Redirection]
+    A --> E[4xx Client error]
+    A --> F[5xx Server error]
 ```
 
-A `GET` request is defined as safe and idempotent. Safe means the client does not request a state-changing action; it does not mean that logging, metrics, or other incidental server-side effects cannot occur.
+The class provides a general meaning. The specific code provides more detail.
 
-## 4. POST
+## 3. Common 2xx codes
 
-`POST` asks the target resource to process the enclosed representation according to the resource's own semantics.
+| Code | Name | Meaning / typical use |
+|---|---|---|
+| `200` | OK | Request succeeded. |
+| `201` | Created | Request succeeded and resulted in one or more resources being created. |
+| `202` | Accepted | Request was accepted for processing, but processing is not complete. |
+| `204` | No Content | Request succeeded; no response content is sent. |
+| `206` | Partial Content | Server is fulfilling a range request with partial representation data. |
 
-A common use is creating a subordinate resource:
+A `202 Accepted` response does not guarantee that processing will eventually succeed. The API should provide a way to discover the operation's outcome when necessary.
+
+## 4. Common 3xx codes
+
+| Code | Name | Meaning / typical use |
+|---|---|---|
+| `301` | Moved Permanently | Target resource has a new permanent URI. |
+| `302` | Found | Temporary redirection. |
+| `303` | See Other | Client should retrieve another resource, commonly using GET. |
+| `304` | Not Modified | A conditional GET or HEAD can use a stored representation. |
+| `307` | Temporary Redirect | Temporary redirection; method is not changed by the redirect. |
+| `308` | Permanent Redirect | Permanent redirection; method is not changed by the redirect. |
+
+Redirect handling can depend on the client and method. In particular, `307` and `308` preserve the request method.
+
+## 5. Common 4xx codes
+
+| Code | Name | Meaning / typical use |
+|---|---|---|
+| `400` | Bad Request | Server cannot or will not process the request due to a perceived client error. |
+| `401` | Unauthorized | Valid authentication credentials are missing or invalid; an authentication challenge is generally required. |
+| `403` | Forbidden | Server understood the request but refuses to fulfil it. |
+| `404` | Not Found | No current representation is found for the target resource, or the server is unwilling to disclose that one exists. |
+| `405` | Method Not Allowed | Method is known but not supported by the target resource. |
+| `409` | Conflict | Request conflicts with the current state of the target resource. |
+| `415` | Unsupported Media Type | Content format is not supported for this method/resource. |
+| `422` | Unprocessable Content | Content type and syntax are understood, but the instructions cannot be processed. |
+| `429` | Too Many Requests | Client sent too many requests in a given amount of time. |
+
+### 401 vs. 403
+
+- `401`: authentication is required or has failed.
+- `403`: the server refuses the request, commonly because the caller lacks permission.
+
+Do not interpret `401` as “the user is logged in but lacks access”; that is more commonly represented by `403`.
+
+## 6. Common 5xx codes
+
+| Code | Name | Meaning / typical use |
+|---|---|---|
+| `500` | Internal Server Error | Unexpected server condition prevented fulfilment. |
+| `501` | Not Implemented | Server does not support the functionality required to fulfil the request. |
+| `502` | Bad Gateway | Gateway/proxy received an invalid response from an inbound server. |
+| `503` | Service Unavailable | Server is currently unable to handle the request, often temporarily. |
+| `504` | Gateway Timeout | Gateway/proxy did not receive a timely response from an upstream server. |
+
+## 7. Status code vs. application error
+
+A status code communicates HTTP-level outcome. The response body can provide application-specific detail.
+
+Example:
 
 ```http
-POST /products HTTP/1.1
-Host: api.example.com
+HTTP/1.1 422 Unprocessable Content
 Content-Type: application/json
 
-{"name": "Mouse", "price": 999}
-```
-
-POST is not inherently idempotent. Repeating a request may create multiple resources or trigger an operation more than once.
-
-## 5. PUT vs. PATCH
-
-### PUT
-
-`PUT` requests that the state of the target resource be created or replaced with the state defined by the request content. It is idempotent by definition.
-
-### PATCH
-
-`PATCH` requests partial modification according to the patch document's semantics. PATCH is not guaranteed to be idempotent; whether a particular patch is idempotent depends on the patch operation and API design.
-
-Example payloads:
-
-```json
-// PUT: a complete representation in this illustrative API
 {
-  "name": "Wireless Mouse",
-  "price": 1299,
-  "active": true
+  "error": "validation_error",
+  "details": [
+    {
+      "field": "quantity",
+      "message": "Must be greater than zero"
+    }
+  ]
 }
 ```
 
-```json
-// PATCH: a partial change in this illustrative API
-{
-  "price": 1199
-}
-```
+The exact error schema is defined by the API, not by HTTP itself.
 
-The exact meaning of PUT and PATCH depends on the target resource and the API's documented representation/patch format.
+## 8. Status codes and retries
 
-## 6. Safe vs. idempotent
+Do not retry every failure automatically.
 
-### Safe
-
-A method is safe when its defined semantics are essentially read-only: the client does not request a state change.
-
-### Idempotent
-
-A method is idempotent when multiple identical requests have the same intended effect on the server as a single request.
-
-Idempotency concerns intended effect, not necessarily identical response bytes or status codes.
-
-Examples:
-
-- Repeating `GET /products/42` should not change the resource.
-- Repeating a `PUT` with the same representation should leave the resource in the same intended state.
-- Repeating a `DELETE` should have the same intended effect as one DELETE, even if later responses differ (for example, the resource may already be absent).
-
-## 7. CRUD mapping is only a rough guide
-
-| CRUD concept | Common HTTP method | Important qualification |
-|---|---|---|
-| Read | GET | Retrieves a representation. |
-| Create | POST or sometimes PUT | Depends on whether the client or server identifies the target URI. |
-| Update | PUT or PATCH | Replacement vs. partial modification semantics matter. |
-| Delete | DELETE | Defined semantics are broader than simply running SQL `DELETE`. |
-
-Do not design an API by mechanically translating each SQL operation into an HTTP method. Design around resources and method semantics.
-
-## 8. Method support and Allow
-
-A server can indicate supported methods for a resource using the `Allow` response header, often with `405 Method Not Allowed`.
-
-```http
-HTTP/1.1 405 Method Not Allowed
-Allow: GET, HEAD
-```
+- A transient `503` or `504` may be retryable, subject to backoff and operation semantics.
+- A `400` validation error usually requires changing the request.
+- A `401` generally requires obtaining or refreshing credentials.
+- A `429` may include `Retry-After`; respect the server's rate-limit guidance.
+- Retrying a non-idempotent operation can duplicate effects unless the API provides an idempotency mechanism.
 
 ## 9. Common misconceptions
 
-- **PUT always means update and POST always means create.** These are common patterns, not the complete standardized definitions.
-- **PATCH is always idempotent.** It is not guaranteed to be.
-- **GET cannot cause any server-side effect whatsoever.** Incidental effects can occur, but GET's defined semantics must remain safe.
-- **Idempotent means the response is identical every time.** It means the intended effect is the same.
-- **DELETE must physically erase a database row.** HTTP defines resource semantics, not the provider's storage implementation.
+- **All 4xx errors mean the client is at fault.** The class is broad; the specific condition and API context matter.
+- **401 means forbidden.** 401 is an authentication challenge/credential issue; 403 is refusal.
+- **404 always proves a resource never existed.** It indicates no current representation is found or existence is not disclosed.
+- **202 means the work is complete.** It means accepted for processing.
+- **500 and 503 are interchangeable.** 500 indicates an unexpected server condition; 503 indicates temporary inability to handle the request.
 
 ## 10. Quick revision
 
-1. Explain safe and idempotent in your own words.
-2. Why is POST not inherently idempotent?
-3. What is the semantic difference between PUT and PATCH?
-4. Is DELETE idempotent even if the second response differs?
-5. Why is CRUD mapping not enough to design an HTTP API?
+1. What does the first digit of a status code tell you?
+2. Compare 200, 201, 202, and 204.
+3. Explain 401 vs. 403.
+4. Compare 502 and 504.
+5. Why should a client avoid blindly retrying every 4xx or 5xx response?
 
 ## References
 
-- [RFC 9110 — Section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9)
-- [MDN — HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
+- [RFC 9110 — Section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
+- [MDN — HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 
 ## Navigation
 
-[← Previous: HTTP Request and Response](../02-http-request-response/README.md) · [HTTP Fundamentals](../README.md) · [Next: HTTP Status Codes →](../04-http-status-codes/README.md)
-
+[← Previous: HTTP Methods](../03-http-methods/README.md) · [HTTP Fundamentals](../README.md) · [Next: HTTP Headers →](../05-http-headers/README.md)
