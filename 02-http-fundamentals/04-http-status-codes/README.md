@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** HTTP Status Codes — [ByteByteGo](https://youtu.be/qmpUfWN7hh4?si=RkJXWjlUAxMV4RzA)
+> **Section:** HTTP Status Codes - [ByteByteGo](https://youtu.be/qmpUfWN7hh4?si=RkJXWjlUAxMV4RzA)
 >
 > **Purpose:** Understand how an HTTP response communicates the outcome of a request, learn the five status-code classes, interpret commonly used codes, and decide how clients should handle errors, redirections, and retries.
 
@@ -30,7 +30,9 @@ The client is expected to understand the general class even if it does not recog
 
 **Remember:** The class provides the broad meaning. The specific status code provides the detail.
 
-## 3. Common 1xx — Informational
+![Common status codes](../assets/04-http-status-codes/02-common-status-codes.png)
+
+## 3. Common 1xx - Informational
 
 A `1xx` response is an **interim response**. It communicates progress or protocol information before the final response.
 
@@ -42,7 +44,7 @@ A `1xx` response is an **interim response**. It communicates progress or protoco
 
 A `1xx` response is not the final outcome of the request. A client should continue to handle the exchange until it receives the final response.
 
-## 4. Common 2xx — Successful
+## 4. Common 2xx - Successful
 
 A `2xx` code indicates success, but the exact meaning differs by code.
 
@@ -63,7 +65,7 @@ A `2xx` code indicates success, but the exact meaning differs by code.
 
 For a long-running task, an API may return `202 Accepted` with an operation or status URL that the client can poll. That follow-up mechanism is an application/API design choice; HTTP does not automatically send a later completion response for the original request.
 
-## 5. Common 3xx — Redirection
+## 5. Common 3xx - Redirection
 
 A `3xx` response indicates that additional action may be needed to complete the request. The `Location` header commonly identifies the next URI.
 
@@ -88,7 +90,7 @@ The important distinction is whether the request method is preserved:
 
 `304` is associated with conditional requests and caching. A client may send a validator such as `If-None-Match` with an ETag. If the representation has not changed, the server can respond with `304 Not Modified`, allowing the client to reuse its stored representation rather than downloading it again.
 
-## 6. Common 4xx — Client errors
+## 6. Common 4xx - Client errors
 
 A `4xx` response indicates that the server believes the request cannot be fulfilled because of a client-side condition. The exact cause depends on the status code.
 
@@ -120,7 +122,7 @@ A practical rule: `401` is about authentication credentials; `403` is a refusal 
 
 A `404 Not Found` response means that the server did not find a current representation for the target resource, or is unwilling to disclose that one exists. APIs may intentionally use `404` to avoid revealing the existence of protected resources.
 
-## 7. Common 5xx — Server errors
+## 7. Common 5xx - Server errors
 
 A `5xx` response means the server failed to fulfil an apparently valid request. It may be the origin server or an intermediary such as a gateway or proxy.
 
@@ -211,14 +213,14 @@ A `5xx` response is not automatically safe to retry, and a timeout does not prov
 
 ### Official standards
 
-- [RFC 9110 — HTTP Semantics, Section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
-- [RFC 6585 — Additional HTTP Status Codes (429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585.html)
-- [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
+- [RFC 9110 - HTTP Semantics, Section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
+- [RFC 6585 - Additional HTTP Status Codes (429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585.html)
+- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
 
 ### Official reference documentation
 
-- [MDN — HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-- [IANA — HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
+- [MDN - HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+- [IANA - HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 
 ---
 
