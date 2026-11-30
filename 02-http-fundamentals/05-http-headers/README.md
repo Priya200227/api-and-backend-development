@@ -104,7 +104,9 @@ Request headers provide information about the request, the client, its credentia
 | `If-None-Match` | Conditional validator for a stored representation | `If-None-Match: "v7"` |
 | `If-Modified-Since` | Date-based conditional validator | `If-Modified-Since: Wed, 21 Oct 2026 07:28:00 GMT` |
 
-**Version note:** `Host` is required in HTTP/1.1 requests. HTTP/2 and HTTP/3 use the `:authority` pseudo-header field to carry the target authority; a `Host` field may also appear under defined rules.
+> [!NOTE]
+>
+> `Host` is required in HTTP/1.1 requests. HTTP/2 and HTTP/3 use the `:authority` pseudo-header field to carry the target authority; a `Host` field may also appear under defined rules.
 
 ### `Accept` and `Accept-Encoding`
 
@@ -382,7 +384,7 @@ These are not interchangeable:
 
 For a deeper networking explanation, see:
 - [HTTP/1.1 connection reuse and head-of-line blocking](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/04-http1.1-connection-reuse-and-blocking)
-- [HPACK — HTTP/2 header compression](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/07-hpack-header-compression)
+- [HPACK - HTTP/2 header compression](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/07-hpack-header-compression)
 
 ## 12. Security response headers
 
@@ -506,25 +508,25 @@ Use a real API endpoint for practice. Do not hard-code production credentials or
 
 ### Official HTTP specifications
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
-- [RFC 9112 — HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [RFC 9113 — HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
-- [RFC 10025 — Cookies: HTTP State Management Mechanism (July 2026; obsoletes RFC 6265)](https://auth48-transition.rfc-editor.org/authors/rfc10025.html)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [RFC 9112 - HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [RFC 9113 - HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [RFC 9114 - HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [RFC 10025 - Cookies: HTTP State Management Mechanism (July 2026; obsoletes RFC 6265)](https://auth48-transition.rfc-editor.org/authors/rfc10025.html)
 
 ### Official standards and security guidance
 
-- [W3C — Trace Context](https://www.w3.org/TR/trace-context/)
-- [IANA — HTTP Field Name Registry](https://www.iana.org/assignments/http-fields/http-fields.xhtml)
-- [OWASP — HTTP Security Response Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html)
+- [W3C - Trace Context](https://www.w3.org/TR/trace-context/)
+- [IANA - HTTP Field Name Registry](https://www.iana.org/assignments/http-fields/http-fields.xhtml)
+- [OWASP - HTTP Security Response Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html)
 
 ### Technical references
 
-- [MDN — HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
-- [MDN — Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation)
-- [MDN — HTTP Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-- [MDN — Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+- [MDN - HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
+- [MDN - Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation)
+- [MDN - HTTP Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
+- [MDN - Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
 
 ### Related Computer Networking notes
 
@@ -532,7 +534,7 @@ These chapters provide deeper networking context for concepts introduced here:
 
 - [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure)
 - [HTTP/1.1 Connection Reuse and Blocking](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/04-http1.1-connection-reuse-and-blocking)
-- [HPACK — HTTP/2 Header Compression](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/07-hpack-header-compression)
+- [HPACK - HTTP/2 Header Compression](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/07-hpack-header-compression)
 
 ---
 
