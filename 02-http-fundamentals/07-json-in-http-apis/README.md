@@ -1,4 +1,4 @@
-# 07. JSON in HTTP APIs
+# JSON in HTTP APIs
 
 > [!NOTE]
 >
