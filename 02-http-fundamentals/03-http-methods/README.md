@@ -1,6 +1,16 @@
-# 03. HTTP Methods
+# HTTP Methods
+
+> [!NOTE]
+>
+> **Section:** HTTP Methods - [Postman Tutorial](https://youtu.be/geGsavlMVDQ?si=M5dpt3u4so8v8GuT)
+>
+> **Purpose:**
+
 
 ![HTTP methods diagram](assets/http-methods.svg)
+
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+
 ## 1. What is an HTTP method?
 
 An HTTP method indicates the **intended action** to be performed on the target resource. Method semantics are defined by HTTP; they are not merely labels for database CRUD operations.
