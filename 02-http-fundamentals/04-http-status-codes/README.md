@@ -1,4 +1,4 @@
-# 04. HTTP Status Codes
+# HTTP Status Codes
 
 > [!NOTE]
 >
