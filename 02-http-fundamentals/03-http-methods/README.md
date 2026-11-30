@@ -127,13 +127,6 @@ Allow: GET, HEAD
 - **Idempotent means the response is identical every time.** It means the intended effect is the same.
 - **DELETE must physically erase a database row.** HTTP defines resource semantics, not the provider's storage implementation.
 
-## 10. Quick revision
-
-1. Explain safe and idempotent in your own words.
-2. Why is POST not inherently idempotent?
-3. What is the semantic difference between PUT and PATCH?
-4. Is DELETE idempotent even if the second response differs?
-5. Why is CRUD mapping not enough to design an HTTP API?
 
 ## References
 
@@ -142,5 +135,5 @@ Allow: GET, HEAD
 
 ## Navigation
 
-[← Previous: HTTP Request and Response](../02-http-request-response/README.md) · [HTTP Fundamentals](../README.md) · [Next: HTTP Status Codes →](../04-http-status-codes/README.md)
+← Previous [HTTP Request and Response](../02-http-request-response/README.md) · Next → [HTTP Status Codes](../04-http-status-codes/README.md)
 
