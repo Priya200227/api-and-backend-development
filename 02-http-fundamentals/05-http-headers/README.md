@@ -4,7 +4,7 @@
 >
 > **Section:** By Topictrick - [HTTP Headers Explained: Data, Auth & Caching](https://youtu.be/ajfBQJ2xp1M?si=U2vUc8a04neGL3v_) , By Zach Gollwitzer - [HTTP Headers and Cookies](https://youtu.be/DxeSGUM16_4?si=Dj67zTyNMMW-pq33) , By WsCube Cyber Security - [What Are HTTP Request Headers?](https://youtu.be/crn9DxiSVHA?si=PJhBjIKuATCIeMh3)
 > 
-> **Purpose:** Understand how HTTP header fields carry metadata and control information in requests and responses. Learn how headers describe message content, express client preferences, carry authentication credentials and cookies, control caching, support cross-origin browser requests, improve security, and help trace requests across services.
+> **Purpose:** Understand how HTTP header fields carry metadata and control information in requests and responses. Learn how headers describe message content, express client preferences, carry authentication credentials and cookie fields, control caching, support cross-origin browser requests, improve security, and propagate tracing context.
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
@@ -225,49 +225,41 @@ Authentication and authorization are different:
 
 A `401 Unauthorized` response must include at least one `WWW-Authenticate` challenge. A `403 Forbidden` response means the server refuses to fulfil the request. Detailed status-code semantics are covered in [HTTP Status Codes](../04-http-status-codes/README.md).
 
-## 8. Cookies and server-side sessions
+## 8. Cookie fields: `Cookie` and `Set-Cookie`
 
-Cookies provide a way for a browser to retain small pieces of state and send them with later matching requests. A common use is carrying an opaque session identifier.
+Cookies appear in HTTP headers, so this chapter covers the two fields and their direction of travel. The full cookie and session mechanism belongs in the dedicated [Cookies and Sessions](../08-cookies-and-sessions/README.md) chapter.
 
-![Cookie and server-side session lifecycle](../assets/05-http-headers/04-cookie-and-session-lifecycle.png)
+### `Set-Cookie`: server to browser
 
-### `Set-Cookie`: response from server to browser
-
-After successful sign-in, a server may return:
+A response can use `Set-Cookie` to ask the user agent to store or update a cookie:
 
 ```http
 HTTP/1.1 200 OK
-Set-Cookie: __Host-session=<opaque-id>; Path=/; Secure; HttpOnly; SameSite=Lax
+Set-Cookie: session_id=<opaque-id>; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
-The browser stores the cookie subject to its attributes and cookie policies.
+### `Cookie`: browser to server
 
-### `Cookie`: browser to server on a later request
-
-For a subsequent request where the cookie applies, the browser can send:
+On a later request, the browser may send applicable stored cookies in the `Cookie` request field:
 
 ```http
 GET /account HTTP/1.1
 Host: app.example.com
-Cookie: __Host-session=<opaque-id>
+Cookie: session_id=<opaque-id>
 ```
 
-The server can use the session identifier to look up server-side session data. The cookie does not itself contain or prove every permission the user has; the server must validate the session and check access on each request.
+Remember the direction:
 
-### Important cookie attributes
+| Field | Message direction | Role |
+|---|---|---|
+| `Set-Cookie` | Response: server → user agent | Instructs the user agent to store or update a cookie. |
+| `Cookie` | Request: user agent → server | Sends applicable stored cookie-pairs with the request. |
 
-| Attribute | Purpose |
-|---|---|
-| `Secure` | Send the cookie over secure connections (HTTPS), subject to browser rules. |
-| `HttpOnly` | Prevent JavaScript from reading the cookie through APIs such as `document.cookie`. |
-| `SameSite` | Controls when the cookie is sent with cross-site requests; helps mitigate some CSRF scenarios. |
-| `Path` | Limits the request paths for which the browser sends the cookie. |
-| `Domain` | Controls which hosts can receive the cookie. Omitting it creates a host-only cookie. |
-| `Max-Age` / `Expires` | Controls the cookie lifetime. |
+HTTP remains stateless at the protocol level. An application may use a cookie value—often an opaque session identifier—to associate separate requests with application state.
 
-`Path` and `Domain` are scoping controls, not substitutes for server-side authorization. `SameSite` is useful defence-in-depth, not a complete CSRF strategy. Use HTTPS and consider `Secure`, `HttpOnly`, and an appropriate `SameSite` policy for session cookies.
+**Covered in the dedicated chapter, not repeated here:** cookie scope and lifetime (`Domain`, `Path`, `Expires`, `Max-Age`), `Secure`, `HttpOnly`, `SameSite`, browser cookie policies, server-side session storage, session renewal and invalidation, logout, and CSRF protection.
 
-HTTP remains stateless at the protocol level: each request must carry the context needed to process it. Cookies and server-side session stores are application mechanisms that let a website associate separate requests with a continuing user session.
+Continue to [08. Cookies and Sessions](../08-cookies-and-sessions/README.md) for the complete lifecycle, examples, and security considerations.
 
 ## 9. Caching headers: `Cache-Control`, `ETag`, and conditional requests
 
