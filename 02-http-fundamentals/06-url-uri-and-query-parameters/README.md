@@ -496,4 +496,4 @@ These notes explain the networking concepts that sit behind the URL and the HTTP
 
 ---
 
-← Previous [HTTP Headers](../05-http-headers/README.md) · Next → [JSON and Serialization](../07-json-and-serialization/README.md)
+← Previous [HTTP Headers](../05-http-headers/README.md) · Next → [JSON and Serialization](../07-json-anin-http-apis/README.md)
