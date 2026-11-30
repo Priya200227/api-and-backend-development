@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** HTTP Headers Explained: Data, Auth & Caching - [By Topictrick](https://youtu.be/ajfBQJ2xp1M?si=U2vUc8a04neGL3v_) , HTTP Headers and Cookies - [By Zach Gollwitzer](https://youtu.be/DxeSGUM16_4?si=Dj67zTyNMMW-pq33) , What Are HTTP Request Headers? - [By WsCube Cyber Security](https://youtu.be/crn9DxiSVHA?si=PJhBjIKuATCIeMh3)
+> **Section:** By Topictrick - [HTTP Headers Explained: Data, Auth & Caching](https://youtu.be/ajfBQJ2xp1M?si=U2vUc8a04neGL3v_) , By Zach Gollwitzer - [HTTP Headers and Cookies](https://youtu.be/DxeSGUM16_4?si=Dj67zTyNMMW-pq33) , By WsCube Cyber Security - [What Are HTTP Request Headers?](https://youtu.be/crn9DxiSVHA?si=PJhBjIKuATCIeMh3)
 > 
 > **Purpose:** Understand how HTTP header fields carry metadata and control information in requests and responses. Learn how headers describe message content, express client preferences, carry authentication credentials and cookies, control caching, support cross-origin browser requests, improve security, and help trace requests across services.
 
