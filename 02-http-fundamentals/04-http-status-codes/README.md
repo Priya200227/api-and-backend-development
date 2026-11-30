@@ -1,6 +1,13 @@
 # 04. HTTP Status Codes
 
-![HTTP status code families diagram](assets/status-code-classes.svg)
+> [!NOTE]
+>
+> **Section:** HTTP Status Codes - [By ByteByteGo](https://youtu.be/qmpUfWN7hh4?si=RkJXWjlUAxMV4RzA)
+>
+> **Purpose:** Understand how HTTP methods express the action a client requests on a resource, compare the semantics of commonly used methods, and learn the important properties of safety and idempotency so that APIs can be designed and called correctly.
+
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+
 ## 1. What is an HTTP status code?
 
 An HTTP status code is a three-digit number in a response that communicates the result of the request and the semantics of the response.
@@ -125,19 +132,12 @@ Do not retry every failure automatically.
 - **202 means the work is complete.** It means accepted for processing.
 - **500 and 503 are interchangeable.** 500 indicates an unexpected server condition; 503 indicates temporary inability to handle the request.
 
-## 10. Quick revision
-
-1. What does the first digit of a status code tell you?
-2. Compare 200, 201, 202, and 204.
-3. Explain 401 vs. 403.
-4. Compare 502 and 504.
-5. Why should a client avoid blindly retrying every 4xx or 5xx response?
 
 ## References
 
-- [RFC 9110 — Section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
-- [MDN — HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+- [RFC 9110 - Section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
+- [MDN - HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 
 ## Navigation
 
-[← Previous: HTTP Methods](../03-http-methods/README.md) · [HTTP Fundamentals](../README.md) · [Next: HTTP Headers →](../05-http-headers/README.md)
+← Previous: [HTTP Methods](../03-http-methods/README.md) · Nex → [HTTP Headers](../05-http-headers/README.md)
