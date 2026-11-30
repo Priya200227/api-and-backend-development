@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** HTTP Methods — [Postman Tutorial](https://youtu.be/geGsavlMVDQ?si=M5dpt3u4so8v8GuT)
+> **Section:** HTTP Methods - [Postman Tutorial](https://youtu.be/geGsavlMVDQ?si=M5dpt3u4so8v8GuT)
 >
 > **Purpose:** Understand how HTTP methods express the action a client requests on a resource, compare the semantics of commonly used methods, and learn the important properties of safety and idempotency so that APIs can be designed and called correctly.
 
@@ -41,7 +41,7 @@ HTTP method names are case-sensitive tokens. Standardized methods are convention
 
 The table summarizes standardized semantics in RFC 9110. It does not mean every server implements every method. General-purpose HTTP servers are required to support `GET` and `HEAD`; other methods are optional.
 
-## 3. GET and HEAD — retrieve a representation or its metadata
+## 3. GET and HEAD - retrieve a representation or its metadata
 
 ### GET
 
@@ -92,7 +92,7 @@ Last-Modified: Tue, 24 Nov 2026 10:30:00 GMT
 
 The response headers should describe what would have been sent for the corresponding `GET`, subject to the rules for `HEAD`. `HEAD` can be useful when a client needs metadata without downloading the representation.
 
-## 4. POST — ask a resource to process content
+## 4. POST - ask a resource to process content
 
 `POST` asks the target resource to process the enclosed content according to that resource's own semantics. A common API pattern is to send a new item to a collection endpoint so the server can create a resource and assign its identifier.
 
@@ -126,7 +126,7 @@ Content-Type: application/json
 
 For example, retrying an order-creation request after a timeout may create a second order if the first request succeeded but its response was lost. APIs that need safe retries may define an application-level idempotency-key mechanism. That mechanism is an API design feature, not a property automatically provided by `POST`.
 
-## 5. PUT vs. PATCH — replacement vs. partial modification
+## 5. PUT vs. PATCH - replacement vs. partial modification
 
 These methods are both used to modify resources, but they describe different intentions.
 
@@ -171,14 +171,14 @@ Content-Type: application/merge-patch+json
 In this example, only the price is being changed. The name and active fields remain as they were.
 
 PATCH does not have one universal body format. The `Content-Type` identifies the patch format, for example:
-- `application/merge-patch+json` — JSON Merge Patch.
-- `application/json-patch+json` — JSON Patch, a sequence of operations such as `add`, `remove`, and `replace`.
+- `application/merge-patch+json` - JSON Merge Patch.
+- `application/json-patch+json` - JSON Patch, a sequence of operations such as `add`, `remove`, and `replace`.
 
 PATCH is **not guaranteed to be idempotent**. Whether a particular patch is idempotent depends on the patch instructions and the API design. For example, setting a field to a fixed value can be idempotent; an operation that increments a number is not.
 
 When concurrent updates matter, a client can use a conditional request such as `If-Match` with an ETag so the patch is applied only if the resource has not changed since the client last retrieved it.
 
-## 6. DELETE — remove a resource's current representations
+## 6. DELETE - remove a resource's current representations
 
 `DELETE` asks the server to remove the association between the target resource and its current functionality. It does not require the server to physically erase a database row or permanently destroy every trace of the data.
 
@@ -305,14 +305,14 @@ If the server does not recognize the method or does not implement it, RFC 9110 s
 
 ### Official standards
 
-- [RFC 9110 — HTTP Semantics, Section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9)
-- [RFC 5789 — PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789.html)
-- [RFC 6902 — JavaScript Object Notation (JSON) Patch](https://www.rfc-editor.org/rfc/rfc6902.html)
-- [RFC 7396 — JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)
+- [RFC 9110 - HTTP Semantics, Section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9)
+- [RFC 5789 - PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789.html)
+- [RFC 6902 - JavaScript Object Notation (JSON) Patch](https://www.rfc-editor.org/rfc/rfc6902.html)
+- [RFC 7396 - JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)
 
 ### Official documentation
 
-- [MDN — HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
+- [MDN - HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
 
 ---
 
