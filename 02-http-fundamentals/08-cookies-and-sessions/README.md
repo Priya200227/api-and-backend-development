@@ -50,7 +50,7 @@ A **cookie** is a small piece of data stored by a user agent, commonly a browser
 
 Cookies are one mechanism for carrying state across HTTP requests. They do not change HTTP into a stateful protocol.
 
-![Cookie header exchange](../assets/08-cookies-and-sessions/01-cookie-header-round-trip.svg)
+![Cookie header exchange](../assets/08-cookies-and-sessions/01-cookie-header-round-trip.png)
 
 ## 2. The `Set-Cookie` and `Cookie` headers
 
@@ -102,7 +102,7 @@ Third-party cookie restrictions and partitioning behaviour can also vary across 
 
 A cookie contains a name-value pair plus optional attributes. The attributes influence where it is sent and how long the browser retains it.
 
-![Cookie scope and lifetime](../assets/08-cookies-and-sessions/03-cookie-scope-and-lifetime.svg)
+![Cookie scope and lifetime](../assets/08-cookies-and-sessions/03-cookie-scope-and-lifetime.png)
 
 ### Domain
 
@@ -150,7 +150,7 @@ A cookie without `Expires` or `Max-Age` is commonly called a **session cookie**.
 
 These attributes reduce specific risks. They are not interchangeable and none of them alone makes an application secure.
 
-![Cookie security attributes](../assets/08-cookies-and-sessions/04-cookie-security-attributes.svg)
+![Cookie security attributes](../assets/08-cookies-and-sessions/04-cookie-security-attributes.png)
 
 | Attribute | What it does | What it does not do |
 |---|---|---|
@@ -200,7 +200,7 @@ session_id (lookup key)
 
 The browser holds the opaque identifier, not the full trusted session record.
 
-![Server-side session architecture](../assets/08-cookies-and-sessions/02-server-side-session-architecture.svg)
+![Server-side session architecture](../assets/08-cookies-and-sessions/02-server-side-session-architecture.png)
 
 ### Why use an opaque session identifier?
 
@@ -278,7 +278,7 @@ The application must also invalidate the server-side session. Clearing the brows
 
 These concepts are related, but they describe different things.
 
-![Cookie session token comparison](../assets/08-cookies-and-sessions/05-cookie-session-token-comparison.svg)
+![Cookie session token comparison](../assets/08-cookies-and-sessions/05-cookie-session-token-comparison.png)
 
 | Concept | What it is | Typical role |
 |---|---|---|
@@ -325,7 +325,7 @@ Use the [REST API Authentication and Authorization](../../03-rest-api-fundamenta
 
 ## 8. Cookie and session security threats
 
-![Session and cookie threats](../assets/08-cookies-and-sessions/06-session-threats-and-defences.svg)
+![Session and cookie threats](../assets/08-cookies-and-sessions/06-session-threats-and-defences.png)
 
 ### Session hijacking
 
