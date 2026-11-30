@@ -55,7 +55,7 @@ The `example` namespace is used illustratively here.
 
 A bare ISBN such as `9780131103627` is an identifier string, but it is not automatically a URN. It must be represented through a registered URN namespace to be a URN, for example using the ISBN namespace where applicable.
 
-![URI URL and URN relationship](../assets/06-url-uri-query-parameters/01-uri-url-urn-relationship.svg)
+![URI URL and URN relationship](../assets/06-url-uri-query-parameters/01-uri-url-urn-relationship.png)
 
 ### Remember the relationship
 
@@ -74,7 +74,7 @@ Consider this example:
 https://api.example.com:8443/v1/products/42?currency=INR&include=reviews#reviews
 ```
 
-![URL anatomy](../assets/06-url-uri-query-parameters/02-url-anatomy.svg)
+![URL anatomy](../assets/06-url-uri-query-parameters/02-url-anatomy.png)
 
 | Component | Example | Meaning |
 |---|---|---|
@@ -172,7 +172,7 @@ Host: api.example.com
 
 The fragment `#reviews` is not included.
 
-![URL fragment versus HTTP request](../assets/06-url-uri-query-parameters/03-url-fragment-vs-http-request.svg)
+![URL fragment versus HTTP request](../assets/06-url-uri-query-parameters/03-url-fragment-vs-http-request.png)
 
 The browser uses the scheme and authority to determine how and where to connect. The path and query identify the target and carry application-specific input. The fragment is processed on the client side.
 
@@ -203,7 +203,7 @@ A relative reference is not itself a complete absolute URI. This distinction is 
 
 Path and query components are both parts of a URI, but API designers commonly use them for different purposes.
 
-![Path parameters versus query parameters](../assets/06-url-uri-query-parameters/04-path-vs-query-parameters.svg)
+![Path parameters versus query parameters](../assets/06-url-uri-query-parameters/04-path-vs-query-parameters.png)
 
 ### Path parameters
 
@@ -299,7 +299,7 @@ Search value: red & blue
 Encoded query value: q=red%20%26%20blue
 ```
 
-![Query parameters and percent encoding](../assets/06-url-uri-query-parameters/05-query-parameters-and-percent-encoding.svg)
+![Query parameters and percent encoding](../assets/06-url-uri-query-parameters/05-query-parameters-and-percent-encoding.png)
 
 ### Important: `+` vs. `%20`
 
