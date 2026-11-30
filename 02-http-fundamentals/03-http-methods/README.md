@@ -6,9 +6,6 @@
 >
 > **Purpose:**
 
-
-![HTTP methods diagram](assets/http-methods.svg)
-
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
 ## 1. What is an HTTP method?
