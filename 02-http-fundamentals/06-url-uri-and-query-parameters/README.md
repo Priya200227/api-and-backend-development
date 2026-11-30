@@ -1,5 +1,13 @@
 # 06. URL, URI and Query Parameters
 
+
+> [!NOTE]
+>
+> **Section:** 
+> 
+> **Purpose:**
+
+
 ![URI components diagram](assets/uri-components.svg)
 ## 1. URI vs. URL
 
