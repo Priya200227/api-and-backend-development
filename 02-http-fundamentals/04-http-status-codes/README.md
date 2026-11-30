@@ -14,7 +14,7 @@ An **HTTP status code** is a three-digit number in a response that communicates 
 
 Valid HTTP status codes range from **100 to 599**. The first digit identifies the broad response class; the last two digits identify a more specific status within that class.
 
-![HTTP status code classes](../assets/04-http-status-codes/01-status-code-classes.svg)
+![HTTP status code classes](../assets/04-http-status-codes/01-status-code-classes.png)
 
 The client is expected to understand the general class even if it does not recognize a particular status code. For example, an unknown `471` code is treated as belonging to the `4xx` client-error class.
 
@@ -173,7 +173,7 @@ HTTP does not prescribe this exact JSON error schema. The API defines its own er
 
 A client should not retry every failed request automatically. It should consider the status code, response headers, whether the failure is transient, and the semantics of the operation.
 
-![How to react to HTTP status codes](../assets/04-http-status-codes/03-status-code-retry-guide.svg)
+![How to react to HTTP status codes](../assets/04-http-status-codes/03-status-code-retry-guide.png)
 
 | Status / condition | Typical client action |
 |---|---|
