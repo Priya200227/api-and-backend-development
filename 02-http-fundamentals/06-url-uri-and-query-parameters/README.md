@@ -410,21 +410,13 @@ When checking a suspicious link, inspect the actual hostname from right to left.
 
 ## References
 
-### Standards
-
 - [RFC 3986 - URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
 - [RFC 8141 - Uniform Resource Names (URNs)](https://www.rfc-editor.org/rfc/rfc8141.html)
 - [WHATWG URL Standard](https://url.spec.whatwg.org/)
 
-### Official Python documentation
-
 - [Python - `urllib.parse`](https://docs.python.org/3/library/urllib.parse.html)
 
-### Technical references
-
-- [MDN - URI Reference and Components](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
-- [MDN - URI Query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query)
-- [MDN - URI Fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
+- [MDN - URI Reference and Components --> Refer URI fragment & URI query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
 
 ### Related Computer Networking notes
 
