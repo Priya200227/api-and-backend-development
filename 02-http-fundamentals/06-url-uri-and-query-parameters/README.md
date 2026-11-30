@@ -3,23 +3,10 @@
 > [!NOTE]
 >
 > **Section:** [Start here for the core distinction](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) - Cloud X Berry , [Primary video for URL anatomy](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) - Demystech , [For short conceptual reinforcement ](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) - Grind Concepts , [Quick Revision](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) - StudyITOps
-
+> 
 > **Purpose:** Understand the relationship between URI, URL and URN; learn how to read the components of an HTTP URL; distinguish path parameters from query parameters; and use percent-encoding safely when building API requests.
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
-
-## Learning resources
-
-The videos you collected fit together as follows:
-
-| Resource | What it contributes | Recommended use |
-|---|---|---|
-| [URL vs URI: The Most Confused Topic Finally Makes Sense - Cloud X Berry](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) | URI vs URL vs URN, identifiers vs locators, API URL terminology, and relative references. | Start here for the core distinction. |
-| [What is a URL? What is a URI? Every Part Explained Simply - Demystech](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) | Scheme, host, port, path, query, fragment, DNS lookup, percent-encoding and URL safety. | **Primary video** for URL anatomy and practical reading. |
-| [URI vs URL vs URN Explained Like You're 5 - Grind Concepts](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) | Simple conceptual distinction between URI, URL and URN, with examples. | Use as a short conceptual reinforcement. |
-| [Understanding URI and URL Structure - StudyITOps](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) | Concise overview of scheme, host, port, path, query and fragment. | Quick revision. |
-
-The videos are educational explanations, not normative specifications. Where a simplified analogy differs from the standards, the notes below follow the standards.
 
 ## 1. URI vs. URL vs. URN
 
