@@ -12,22 +12,22 @@ The videos you collected fit together as follows:
 
 | Resource | What it contributes | Recommended use |
 |---|---|---|
-| [URL vs URI: The Most Confused Topic Finally Makes Sense — Cloud X Berry](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) | URI vs URL vs URN, identifiers vs locators, API URL terminology, and relative references. | Start here for the core distinction. |
-| [What is a URL? What is a URI? Every Part Explained Simply — Demystech](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) | Scheme, host, port, path, query, fragment, DNS lookup, percent-encoding and URL safety. | **Primary video** for URL anatomy and practical reading. |
-| [URI vs URL vs URN Explained Like You're 5 — Grind Concepts](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) | Simple conceptual distinction between URI, URL and URN, with examples. | Use as a short conceptual reinforcement. |
-| [Understanding URI and URL Structure — StudyITOps](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) | Concise overview of scheme, host, port, path, query and fragment. | Quick revision. |
+| [URL vs URI: The Most Confused Topic Finally Makes Sense - Cloud X Berry](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) | URI vs URL vs URN, identifiers vs locators, API URL terminology, and relative references. | Start here for the core distinction. |
+| [What is a URL? What is a URI? Every Part Explained Simply - Demystech](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) | Scheme, host, port, path, query, fragment, DNS lookup, percent-encoding and URL safety. | **Primary video** for URL anatomy and practical reading. |
+| [URI vs URL vs URN Explained Like You're 5 - Grind Concepts](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) | Simple conceptual distinction between URI, URL and URN, with examples. | Use as a short conceptual reinforcement. |
+| [Understanding URI and URL Structure - StudyITOps](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) | Concise overview of scheme, host, port, path, query and fragment. | Quick revision. |
 
 The videos are educational explanations, not normative specifications. Where a simplified analogy differs from the standards, the notes below follow the standards.
 
 ## 1. URI vs. URL vs. URN
 
-### URI — Uniform Resource Identifier
+### URI - Uniform Resource Identifier
 
 A **URI** is a compact sequence of characters that identifies an abstract or physical resource.
 
 A resource could be a web page, API resource, image, document, book, or another item described by a particular application or scheme. URI is the broad identifier concept.
 
-### URL — Uniform Resource Locator
+### URL - Uniform Resource Locator
 
 A **URL** is a type of URI that identifies a resource and provides a way to locate or access it.
 
@@ -41,7 +41,7 @@ This tells a client to use the HTTPS scheme, contact the host `api.example.com`,
 
 A URL does not always have to contain a web host. For example, `mailto:help@example.com` uses the `mailto` scheme and identifies an email recipient.
 
-### URN — Uniform Resource Name
+### URN - Uniform Resource Name
 
 A **URN** is a URI assigned under the `urn` scheme and a registered URN namespace, with the intention of providing a persistent, location-independent identifier.
 
@@ -423,19 +423,19 @@ When checking a suspicious link, inspect the actual hostname from right to left.
 
 ### Standards
 
-- [RFC 3986 — URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
-- [RFC 8141 — Uniform Resource Names (URNs)](https://www.rfc-editor.org/rfc/rfc8141.html)
+- [RFC 3986 - URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
+- [RFC 8141 - Uniform Resource Names (URNs)](https://www.rfc-editor.org/rfc/rfc8141.html)
 - [WHATWG URL Standard](https://url.spec.whatwg.org/)
 
 ### Official Python documentation
 
-- [Python — `urllib.parse`](https://docs.python.org/3/library/urllib.parse.html)
+- [Python - `urllib.parse`](https://docs.python.org/3/library/urllib.parse.html)
 
 ### Technical references
 
-- [MDN — URI Reference and Components](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
-- [MDN — URI Query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query)
-- [MDN — URI Fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
+- [MDN - URI Reference and Components](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
+- [MDN - URI Query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query)
+- [MDN - URI Fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
 
 ### Related Computer Networking notes
 
