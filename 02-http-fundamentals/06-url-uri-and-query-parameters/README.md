@@ -2,6 +2,8 @@
 
 > [!NOTE]
 >
+> **Section:** [URL vs URI: The Most Confused Topic Finally Makes Sense](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) - Cloud X Berry , [What is a URL? What is a URI? Every Part Explained Simply](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) - Demystech , [URI vs URL vs URN Explained Like You're 5](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) - Grind Concepts , [Understanding URI and URL Structure](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) - StudyITOps
+
 > **Purpose:** Understand the relationship between URI, URL and URN; learn how to read the components of an HTTP URL; distinguish path parameters from query parameters; and use percent-encoding safely when building API requests.
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
