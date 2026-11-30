@@ -509,15 +509,9 @@ Use a real API endpoint for practice. Do not hard-code production credentials or
 ### Official HTTP specifications
 
 - [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
-- [RFC 9112 - HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [RFC 9113 - HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [RFC 9114 - HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
 - [RFC 10025 - Cookies: HTTP State Management Mechanism (July 2026; obsoletes RFC 6265)](https://auth48-transition.rfc-editor.org/authors/rfc10025.html)
 
 ### Official standards and security guidance
-
-- [W3C - Trace Context](https://www.w3.org/TR/trace-context/)
 - [IANA - HTTP Field Name Registry](https://www.iana.org/assignments/http-fields/http-fields.xhtml)
 - [OWASP - HTTP Security Response Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html)
 
