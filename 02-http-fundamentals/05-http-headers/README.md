@@ -1,6 +1,13 @@
 # 05. HTTP Headers
 
-![HTTP header groups diagram](assets/http-header-groups.svg)
+> [!NOTE]
+>
+> **Section:** HTTP Status Codes - [ByteByteGo](https://youtu.be/qmpUfWN7hh4?si=RkJXWjlUAxMV4RzA)
+>
+> **Purpose:**
+
+[← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
+
 ## 1. What are HTTP headers?
 
 HTTP header fields carry metadata and control information associated with a request or response. They can describe content, express preferences, carry credentials, influence caching, identify intermediaries, and support connection management.
@@ -118,21 +125,13 @@ Document custom fields clearly and define their behaviour, allowed values, and c
 - **Authorization headers make a request secure by themselves.** Transport security and correct authentication/authorization handling are still required.
 - **Every custom header should start with X-.** That is not a current requirement or general best practice.
 
-## 10. Quick revision
-
-1. What information do HTTP headers carry?
-2. Compare Accept and Content-Type.
-3. What is the purpose of ETag and If-None-Match?
-4. What is the role of Set-Cookie?
-5. Why should authorization credentials not be placed in a URL?
-
 ## References
 
 - [RFC 9110 — HTTP Semantics, Field Definitions](https://www.rfc-editor.org/rfc/rfc9110.html#section-6)
 - [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
 - [MDN — HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
 
-## Navigation
+---
 
-[← Previous: HTTP Status Codes](../04-http-status-codes/README.md) · [HTTP Fundamentals](../README.md) · [Next: URL, URI and Query Parameters →](../06-url-uri-and-query-parameters/README.md)
+← Previous [HTTP Status Codes](../04-http-status-codes/README.md) · Next → [URL, URI and Query Parameters](../06-url-uri-and-query-parameters/README.md)
 
