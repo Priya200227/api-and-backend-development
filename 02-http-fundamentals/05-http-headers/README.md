@@ -2,30 +2,11 @@
 
 > [!NOTE]
 >
+> **Section:** HTTP Headers Explained: Data, Auth & Caching - [By Topictrick](https://youtu.be/ajfBQJ2xp1M?si=U2vUc8a04neGL3v_) , HTTP Headers and Cookies - [By Zach Gollwitzer](https://youtu.be/DxeSGUM16_4?si=Dj67zTyNMMW-pq33) , What Are HTTP Request Headers? - [By WsCube Cyber Security](https://youtu.be/crn9DxiSVHA?si=PJhBjIKuATCIeMh3)
+> 
 > **Purpose:** Understand how HTTP header fields carry metadata and control information in requests and responses. Learn how headers describe message content, express client preferences, carry authentication credentials and cookies, control caching, support cross-origin browser requests, improve security, and help trace requests across services.
->
-> **Learning focus:** Read the header field, understand which side sends it, identify what behaviour it influences, and know what it does *not* guarantee.
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
-
-## Learning resources
-
-The videos cover different parts of the topic. Use them in this order rather than treating every video as a separate complete course.
-
-| Resource | Best use in this chapter |
-|---|---|
-| [HTTP Headers \| HTTP Basics (5/7) — Krishna Iyer](https://youtu.be/BkHfzQhk3MI?si=_KfQGD8Gvhc59-Hj) | Introductory explanation of header fields and examples such as `User-Agent`, `Content-Type`, `Authorization`, `Content-Length`, and `Date`. |
-| [HTTP Headers: Real-time Example — Chirag Bhalodia](https://youtu.be/1KGXwxbp7wY?si=v_HPuSwazYu4Rstg) | Visual walkthrough of HTTP/1.1 request and response message structure. Its general/request/response/entity classification is historical; see Section 3 below. |
-| [What Are HTTP Headers? — WsCube Cyber Security](https://youtu.be/ySuHRML7fr8?si=mHO7uLzf7cjNlelj) | Header purpose, common fields, connection management, content coding, and security awareness. A few older explanations need the protocol-version clarifications in this README. |
-| [HTTP Headers and Cookies — Zach Gollwitzer](https://youtu.be/DxeSGUM16_4?si=Dj67zTyNMMW-pq33) | Browser DevTools, request vs. response headers, `Set-Cookie`, `Cookie`, cookie expiry, and how cookies can carry a session identifier. |
-| [HTTP Headers Explained: Data, Auth & Caching — Topictrick](https://youtu.be/ajfBQJ2xp1M?si=U2vUc8a04neGL3v_) | `Content-Type` vs. `Accept`, bearer tokens, `Cache-Control`, ETags, conditional requests, `Location`, custom fields, and correlation IDs. |
-| [What Are HTTP Request Headers? — WsCube Cyber Security](https://youtu.be/crn9DxiSVHA?si=PJhBjIKuATCIeMh3) | `Accept`, `Accept-Encoding`, `Authorization`, `Cookie`, `Host`, conditional request fields, `Origin`, `Referer`, and `User-Agent`. |
-
-**Primary application-oriented resource:** Topictrick.  
-**Best cookie/session supplement:** Zach Gollwitzer.  
-**Best request-header supplement:** WsCube's request-header video.
-
-The videos use some older terminology and simplified explanations. Where they conflict with modern HTTP specifications, this README follows the current standards.
 
 ## 1. What are HTTP headers?
 
