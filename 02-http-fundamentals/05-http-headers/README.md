@@ -47,7 +47,7 @@ Headers are not usually the main business payload. The body may contain the actu
 
 ## 2. Where headers appear in an HTTP message
 
-![Where HTTP headers appear](../assets/05-http-headers/01-header-position-in-http-message.svg)
+![Where HTTP headers appear](../assets/05-http-headers/01-header-position-in-http-message.png)
 
 For an HTTP/1.1 message, the simplified layout is:
 
@@ -94,7 +94,7 @@ This is a **historical classification** used in older HTTP teaching material. It
 
 Modern HTTP specifications define fields according to their individual semantics. In practical work, it is more useful to group fields by purpose, such as:
 
-![HTTP header fields grouped by purpose](../assets/05-http-headers/02-http-header-fields-by-purpose.svg)
+![HTTP header fields grouped by purpose](../assets/05-http-headers/02-http-header-fields-by-purpose.png)
 
 - **Request context and preferences:** `Host`, `Accept`, `Accept-Language`, `Origin`.
 - **Representation and content:** `Content-Type`, `Content-Encoding`, `Content-Length`.
@@ -182,7 +182,7 @@ The server may also return fields such as `Date`, `Vary`, `Server`, and tracing-
 
 Content negotiation lets a client communicate which representations it can accept. The server chooses an appropriate representation when it supports the requested preferences.
 
-![Content negotiation and content coding](../assets/05-http-headers/03-content-negotiation-and-encoding.svg)
+![Content negotiation and content coding](../assets/05-http-headers/03-content-negotiation-and-encoding.png)
 
 Example request:
 
@@ -248,7 +248,7 @@ A `401 Unauthorized` response must include at least one `WWW-Authenticate` chall
 
 Cookies provide a way for a browser to retain small pieces of state and send them with later matching requests. A common use is carrying an opaque session identifier.
 
-![Cookie and server-side session lifecycle](../assets/05-http-headers/04-cookie-and-session-lifecycle.svg)
+![Cookie and server-side session lifecycle](../assets/05-http-headers/04-cookie-and-session-lifecycle.png)
 
 ### `Set-Cookie`: response from server to browser
 
@@ -292,7 +292,7 @@ HTTP remains stateless at the protocol level: each request must carry the contex
 
 Caching can reduce latency, bandwidth use, and repeated server work. HTTP fields describe how a response may be stored, reused, or revalidated.
 
-![ETag conditional cache validation](../assets/05-http-headers/05-etag-conditional-cache-validation.svg)
+![ETag conditional cache validation](../assets/05-http-headers/05-etag-conditional-cache-validation.png)
 
 ### `Cache-Control`
 
@@ -359,7 +359,7 @@ ETag-based validation is generally more precise than date-only validation. HTTP 
 
 When browser JavaScript requests a resource from a different origin, the browser's same-origin policy restricts what the script can read. Cross-Origin Resource Sharing (CORS) is a mechanism through which a server can state which browser origins may access a response.
 
-![Origin, CORS and authentication](../assets/05-http-headers/06-origin-cors-vs-authentication.svg)
+![Origin, CORS and authentication](../assets/05-http-headers/06-origin-cors-vs-authentication.png)
 
 A browser request may include:
 
@@ -390,7 +390,7 @@ One of the videos explains `Connection` as though it tells TCP when to establish
 - `Connection` is a hop-by-hop field. It is not a general end-to-end instruction.
 - HTTP/2 and HTTP/3 prohibit connection-specific fields such as `Connection`, `Keep-Alive`, `Proxy-Connection`, `Transfer-Encoding`, and `Upgrade` (with a narrow `TE: trailers` exception).
 
-![Connection-related fields across HTTP versions](../assets/05-http-headers/07-http-header-fields-by-version.svg)
+![Connection-related fields across HTTP versions](../assets/05-http-headers/07-http-header-fields-by-version.png)
 
 ### `Content-Length` vs. `Transfer-Encoding`
 
@@ -430,7 +430,7 @@ For distributed tracing, the W3C Trace Context standard defines:
 - `traceparent`: carries the trace ID, parent ID, and trace flags.
 - `tracestate`: carries additional vendor-specific tracing context.
 
-![Distributed tracing with traceparent](../assets/05-http-headers/08-distributed-tracing-traceparent.svg)
+![Distributed tracing with traceparent](../assets/05-http-headers/08-distributed-tracing-traceparent.png)
 
 A custom field such as `X-Correlation-ID` may also be used by an organization, but its format and behaviour must be documented. Do not put secrets or personal data in tracing fields, and validate or replace untrusted incoming identifiers according to the system's trust boundary.
 
