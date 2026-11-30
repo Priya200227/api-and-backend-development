@@ -2,9 +2,9 @@
 
 > [!NOTE]
 >
-> **Section:** [Start here for the core distinction](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) - Cloud X Berry , [Primary video for URL anatomy](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) - Demystech , [For short conceptual reinforcement ](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) - Grind Concepts , [Quick Revision](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) - StudyITOps
-> 
-> **Purpose:** Understand the relationship between URI, URL and URN; learn how to read the components of an HTTP URL; distinguish path parameters from query parameters; and use percent-encoding safely when building API requests.
+> **Section:** [Start here for the core distinction](https://youtu.be/TyfdM3EmJuc?si=G8z99EzCP1Ew_7tZ) - Cloud X Berry · [Primary video for URL anatomy](https://youtu.be/igCgjWZC2fM?si=dU-OLv-7hxmgZBYG) - Demystech · [Short conceptual reinforcement](https://youtu.be/rGzMLQ3aQLw?si=AkBoxpVShZ7A8IIC) - Grind Concepts · [Quick revision](https://youtu.be/9gd8RnTSIwY?si=kDkDN-W4c7N11WBO) - StudyITOps
+>
+> **Purpose:** Understand the relationship between URI, URL and URN; learn to read the components of an HTTP URL; distinguish path parameters from query parameters; and understand how a URL connects to DNS resolution, transport ports, network routing, TLS and the HTTP request target.
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
@@ -44,7 +44,7 @@ The `example` namespace is used illustratively here.
 
 A bare ISBN such as `9780131103627` is an identifier string, but it is not automatically a URN. It must be represented through a registered URN namespace to be a URN, for example using the ISBN namespace where applicable.
 
-![URI URL and URN relationship](../assets/06-url-uri-query-parameters/01-uri-url-urn-relationship.png)
+![URI URL and URN relationship](../assets/06-url-uri-query-parameters/01-uri-url-urn-relationship.svg)
 
 ### Remember the relationship
 
@@ -63,7 +63,7 @@ Consider this example:
 https://api.example.com:8443/v1/products/42?currency=INR&include=reviews#reviews
 ```
 
-![URL anatomy](../assets/06-url-uri-query-parameters/02-url-anatomy.png)
+![URL anatomy](../assets/06-url-uri-query-parameters/02-url-anatomy.svg)
 
 | Component | Example | Meaning |
 |---|---|---|
@@ -80,12 +80,19 @@ https://api.example.com:8443/v1/products/42?currency=INR&include=reviews#reviews
 The scheme is the part before the colon:
 
 ```text
-https://
+https:
 ```
 
 Examples include `http`, `https`, `mailto`, and `file`. For HTTP APIs, the most common schemes are `http` and `https`.
 
 The scheme identifies the URI scheme whose rules determine how the identifier is interpreted and used. It does not always mean a network protocol in the same way for every scheme.
+
+For an HTTPS URL, TLS protects the HTTP communication in transit. The URL's `https` scheme signals secure HTTP access; it does not by itself prove that a connection or certificate is valid.
+
+**Computer Networking deep dive:**
+- [TLS Fundamentals](https://github.com/Priya200227/computer-networking/tree/main/06-security/01-tls)
+- [TLS Certificates](https://github.com/Priya200227/computer-networking/tree/main/06-security/02-tls-certificate)
+- [TLS 1.3 Handshake](https://github.com/Priya200227/computer-networking/tree/main/06-security/04-tls-1.3-handshake)
 
 ### Authority, host and port
 
@@ -106,13 +113,32 @@ api.example.com:8443
 
 User information is omitted from the example. Avoid putting usernames or passwords inside URLs; URLs may be copied, logged or exposed in places where credentials should not appear.
 
-For common HTTP(S) URLs, the default ports are usually HTTP `80` and HTTPS `443`. The port can be omitted when the default applies.
+For common HTTP(S) URLs, the default ports are usually HTTP `80` and HTTPS `443`. The port can be omitted when the default applies. Here, `8443` is explicitly specified, so the client attempts to reach that port.
+
+**Computer Networking deep dive:**
+- [Ports and Sockets](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/08-ports-and-sockets) explains how an IP address, transport protocol and port identify a network endpoint.
+- [TCP](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/02-tcp-transport) explains the transport used by HTTP/1.1 and HTTP/2.
+- [UDP](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/01-udp-transport) is relevant to QUIC, which HTTP/3 uses.
 
 ### Hostname and DNS
 
 A hostname is a human-readable name. DNS can resolve a hostname to IP address information so a client can establish network communication.
 
-For a deeper connection to your Computer Networking work, revisit [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure), which connects the URL and target with the network request journey.
+For this example:
+
+```text
+api.example.com
+       |
+       | DNS lookup
+       v
+IP address information
+```
+
+DNS resolution is needed when the host is a domain name and a usable answer is not already available from a cache or other source. If the URL contains an IP address literal instead of a hostname, a DNS lookup for that host is not needed.
+
+**Computer Networking deep dive:**
+- [DNS Fundamentals - How DNS Works](https://github.com/Priya200227/computer-networking/tree/main/04-dns/01-how-dns-works) explains the resolver, DNS hierarchy, authoritative answers and caching.
+- [Major DNS Record Types](https://github.com/Priya200227/computer-networking/tree/main/04-dns/02-major-dns-records) explains A, AAAA, CNAME and other records used by DNS.
 
 ### Path
 
@@ -144,7 +170,28 @@ The fragment begins with `#`:
 
 A fragment can identify a section, location or view within the representation. In normal HTTP retrieval, the fragment is handled by the client and is not sent as part of the HTTP request target.
 
-## 3. What is sent to the server?
+## 3. From URL to network connection
+
+A URL is an identifier and locator; it is not a complete description of every packet's route through the network.
+
+For a typical HTTPS request to a hostname, the high-level journey can involve:
+
+1. **Parse the URL:** identify the scheme, host, port, path, query and fragment.
+2. **Resolve the hostname:** obtain IP address information through DNS, if resolution is needed.
+3. **Establish transport:** connect to the destination endpoint. HTTP/1.1 and HTTP/2 commonly use TCP; HTTP/3 uses QUIC over UDP.
+4. **Establish security:** for HTTPS, establish the relevant TLS/QUIC security context and authenticate the server.
+5. **Forward packets:** IP routing delivers packets toward the destination. Local-link delivery may involve a default gateway and address resolution.
+6. **Send the HTTP request:** the request carries the method, request target and headers, with an optional body.
+7. **Process and respond:** the server or an intermediary processes the request and returns a response.
+
+The exact operations and ordering vary with connection reuse, caches, proxies, protocol version and deployment. For example, a browser may reuse an existing connection and skip a new DNS lookup or handshake.
+
+**Computer Networking deep dive:**
+- [Routing and Packet Travel](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/07-routing-and-packet-travel) covers IP forwarding, next hops and packet travel.
+- [ARP](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/06-arp) covers IPv4 address-to-MAC resolution on a local link.
+- [Default Gateway](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/04-default-gateway) explains how a host reaches destinations outside its local subnet.
+
+## 4. What is sent to the server?
 
 A browser can display the complete URL:
 
@@ -161,13 +208,17 @@ Host: api.example.com
 
 The fragment `#reviews` is not included.
 
-![URL fragment versus HTTP request](../assets/06-url-uri-query-parameters/03-url-fragment-vs-http-request.png)
+![URL fragment versus HTTP request](../assets/06-url-uri-query-parameters/03-url-fragment-vs-http-request.svg)
 
 The browser uses the scheme and authority to determine how and where to connect. The path and query identify the target and carry application-specific input. The fragment is processed on the client side.
 
 This is important when inspecting requests in browser Developer Tools or Postman: do not expect the fragment to appear in the request sent to the server.
 
-## 4. Absolute URLs and relative references
+**Computer Networking deep dive:**
+- [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure) explains the HTTP/1.1 request line, request target, headers, blank line and optional body.
+- [HTTP Overview](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/02-http-overview) connects HTTP to the application layer and compares HTTP versions.
+
+## 5. Absolute URLs and relative references
 
 A complete HTTP URL is an absolute identifier:
 
@@ -188,11 +239,11 @@ A client or application can resolve a relative reference against a base URL to o
 
 A relative reference is not itself a complete absolute URI. This distinction is useful when reading links in HTML, API responses and OpenAPI documents.
 
-## 5. Path parameters vs. query parameters
+## 6. Path parameters vs. query parameters
 
 Path and query components are both parts of a URI, but API designers commonly use them for different purposes.
 
-![Path parameters versus query parameters](../assets/06-url-uri-query-parameters/04-path-vs-query-parameters.png)
+![Path parameters versus query parameters](../assets/06-url-uri-query-parameters/04-path-vs-query-parameters.svg)
 
 ### Path parameters
 
@@ -233,7 +284,7 @@ GET /products?category=books&sort=price&page=2
 
 The distinction is a design convention, not a universal rule enforced by HTTP. The API contract defines how each path segment and query parameter is interpreted.
 
-## 6. Query parameter behaviour
+## 7. Query parameter behaviour
 
 ### Key-value conventions
 
@@ -265,7 +316,7 @@ An API may interpret this as a list, but this is not guaranteed by generic URI s
 
 API documentation should define default values, permitted values and data types, pagination limits, case-sensitivity, repeated-value behaviour, and handling of invalid or conflicting parameters.
 
-## 7. Percent-encoding
+## 8. Percent-encoding
 
 URI syntax allows a defined set of characters directly. Other data octets can be represented using **percent-encoding**:
 
@@ -288,7 +339,7 @@ Search value: red & blue
 Encoded query value: q=red%20%26%20blue
 ```
 
-![Query parameters and percent encoding](../assets/06-url-uri-query-parameters/05-query-parameters-and-percent-encoding.png)
+![Query parameters and percent encoding](../assets/06-url-uri-query-parameters/05-query-parameters-and-percent-encoding.svg)
 
 ### Important: `+` vs. `%20`
 
@@ -309,7 +360,7 @@ Do not blindly replace `+` with a space in every URI context. Interpret it accor
 
 Percent-encoding changes how data is represented. It does not hide or protect the data. Never put passwords, API keys, access tokens or other sensitive information in URLs. URLs can appear in browser history, server logs, proxy logs, analytics and referrer information.
 
-## 8. Working with URLs in Python
+## 9. Working with URLs in Python
 
 Since you are learning APIs with Python, use the standard library module `urllib.parse` to parse and build URLs.
 
@@ -371,7 +422,7 @@ print(query_string)
 
 Use URL parsing and encoding functions instead of manually concatenating untrusted input into URL strings.
 
-## 9. URL design and security considerations
+## 10. URL design and security considerations
 
 - Use meaningful and stable resource paths.
 - Keep resource identifiers and collection filters conceptually clear.
@@ -392,11 +443,13 @@ Consider:
 https://secure.example.com.attacker.com/login
 ```
 
-The hostname is `secure.example.com.attacker.test`. The registered domain in this example is `attacker.com`, not `example.com`.
+The hostname is `secure.example.com.attacker.com`. The registered domain in this example is `attacker.com`, not `example.com`.
 
 When checking a suspicious link, inspect the actual hostname from right to left. Do not trust a familiar-looking word merely because it appears at the beginning of the host.
 
-## 10. Common misconceptions
+**Additional Computer Networking context:** [Proxies and Reverse Proxies](https://github.com/Priya200227/computer-networking/tree/main/08-application-traffic-and-reliability/01-proxies-and-reverse-proxies) explains how an intermediary can receive a request for a public hostname and forward it to an internal backend. A URL's host is the address the client targets; it does not necessarily expose the final internal server topology.
+
+## 11. Common misconceptions
 
 - **URI and URL are identical terms.** URL is a type of URI.
 - **Every URL contains a host.** Some schemes, such as `mailto`, do not use a web host.
@@ -407,20 +460,39 @@ When checking a suspicious link, inspect the actual hostname from right to left.
 - **Repeated query parameters always mean a list.** The API contract decides how they are interpreted.
 - **`+` and `%20` mean the same thing in every context.** `+` represents a space in form-style encoding, not universally in all URI components.
 - **Percent-encoding protects secrets.** It is encoding, not encryption.
+- **The URL describes the complete packet route.** It identifies a resource and provides access information; DNS, transport, IP routing and intermediaries determine how communication reaches the service.
 
 ## References
 
+### Standards
 - [RFC 3986 - URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
 - [RFC 8141 - Uniform Resource Names (URNs)](https://www.rfc-editor.org/rfc/rfc8141.html)
 - [WHATWG URL Standard](https://url.spec.whatwg.org/)
 
+### Official Python documentation
 - [Python - `urllib.parse`](https://docs.python.org/3/library/urllib.parse.html)
 
-- [MDN - URI Reference and Components --> Refer URI fragment & URI query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
+### Technical references
+- [MDN - URI Reference and Components](https://developer.mozilla.org/en-US/docs/Web/URI/Reference)
+- [MDN - URI Query](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query)
+- [MDN - URI Fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
 
-### Related Computer Networking notes
+## Related Computer Networking Notes
 
-- [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure)
+These notes explain the networking concepts that sit behind the URL and the HTTP request. They are cross-references, not material that needs to be copied into this chapter.
+
+| Networking concept | Why it connects to this chapter |
+|---|---|
+| [DNS Fundamentals](https://github.com/Priya200227/computer-networking/tree/main/04-dns/01-how-dns-works) | Resolves a hostname into IP address information; explains recursive resolvers, authoritative DNS and caching. |
+| [Major DNS Record Types](https://github.com/Priya200227/computer-networking/tree/main/04-dns/02-major-dns-records) | Explains A, AAAA and CNAME records used in name resolution. |
+| [Ports and Sockets](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/08-ports-and-sockets) | Explains how a destination port identifies the transport endpoint. |
+| [TCP](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/02-tcp-transport) | Explains reliable, ordered transport used by HTTP/1.1 and HTTP/2. |
+| [UDP](https://github.com/Priya200227/computer-networking/tree/main/03-transport-layer/01-udp-transport) | Provides the underlying datagram transport for QUIC and HTTP/3. |
+| [Routing and Packet Travel](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/07-routing-and-packet-travel) | Explains how IP packets move between networks and reach remote destinations. |
+| [ARP](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/06-arp) and [Default Gateway](https://github.com/Priya200227/computer-networking/tree/main/02-ip-addressing-and-routing/04-default-gateway) | Explain local-link next-hop delivery for IPv4 traffic. |
+| [TLS Fundamentals](https://github.com/Priya200227/computer-networking/tree/main/06-security/01-tls), [TLS Certificates](https://github.com/Priya200227/computer-networking/tree/main/06-security/02-tls-certificate), and [TLS 1.3 Handshake](https://github.com/Priya200227/computer-networking/tree/main/06-security/04-tls-1.3-handshake) | Explain how HTTPS authenticates the server and protects communication. |
+| [HTTP Overview](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/02-http-overview) and [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure) | Explain where the request target appears in the HTTP message and how HTTP versions communicate. |
+| [Proxies and Reverse Proxies](https://github.com/Priya200227/computer-networking/tree/main/08-application-traffic-and-reliability/01-proxies-and-reverse-proxies) | Explains how an intermediary can receive and forward requests between clients and backend services. |
 
 ---
 
