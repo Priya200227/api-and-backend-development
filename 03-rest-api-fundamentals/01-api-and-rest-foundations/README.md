@@ -1,6 +1,10 @@
 # 01. Understanding APIs and REST
 
-> **Purpose:** Understand what an API exposes as a software contract, how clients and services communicate, what REST means as an architectural style, and how resources, URIs, representations and HTTP fit together.
+> [!NOTE]
+>
+> **Section:** What Is REST API? - [By ByteByteGo](https://youtu.be/-mN3VyJuCjM?si=u-4FWkPW2dTGArYJ)
+> 
+>**Purpose:** Understand what an API exposes as a software contract, how clients and services communicate, what REST means as an architectural style, and how resources, URIs, representations, and HTTP fit together.
 
 [← Back to REST API Fundamentals](../README.md)
 
@@ -9,8 +13,6 @@
 Modern applications rarely work in isolation. A website, mobile application, scheduled Python job or another backend service may need to use data or functionality owned by a different system. An **API (Application Programming Interface)** provides a defined way for software components to interact without needing to know each other's internal implementation.
 
 **REST (Representational State Transfer)** is an architectural style for distributed hypermedia systems. It describes constraints that shape how components interact. REST APIs commonly use HTTP, identify resources with URIs and transfer representations such as JSON, but neither HTTP nor JSON alone makes an API RESTful.
-
-This chapter establishes the vocabulary and mental models used throughout the REST API Fundamentals section. The next chapter examines REST's architectural constraints in detail.
 
 ## 1. What is an API?
 
@@ -102,7 +104,8 @@ These terms are related, but they operate at different levels.
 
 ![API, REST, HTTP, JSON, FastAPI and Postman have different roles](../assets/01-api-and-rest-foundations/02-api-rest-http-json-and-tools.png)
 
-**Important:** HTTP and JSON are common in REST-style APIs, but they do not prove RESTfulness. A service can use HTTP and JSON while still being designed around application-specific RPC-style operations rather than REST constraints. Likewise, a REST representation does not have to be JSON; the representation format depends on what the service supports and what the client can accept.
+> [!IMPORTANT]
+> HTTP and JSON are common in REST-style APIs, but they do not prove RESTfulness. A service can use HTTP and JSON while still being designed around application-specific RPC-style operations rather than REST constraints. Likewise, a REST representation does not have to be JSON; the representation format depends on what the service supports and what the client can accept.
 
 ## 5. Resources, URIs and representations
 
@@ -147,7 +150,7 @@ The URI identifies the resource; the JSON document is a representation of that r
 | **Representation** | A transferable description of the resource's state, such as a JSON object. |
 | **Database record** | One possible internal storage structure. It is not the definition of the API resource. |
 
-HTTP deliberately separates identifying a resource from the method semantics used to interact with it. The method communicates the intended operation; the target URI identifies the resource. Detailed URI syntax is covered in [HTTP Fundamentals — URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md), and message details are covered in [HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
+HTTP deliberately separates identifying a resource from the method semantics used to interact with it. The method communicates the intended operation; the target URI identifies the resource. Detailed URI syntax is covered in [HTTP Fundamentals - URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md), and message details are covered in [HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
 
 ## 6. A typical API request–response interaction
 
@@ -164,7 +167,7 @@ A simplified interaction looks like this:
 
 This is a conceptual application flow, not a mandatory REST processing sequence. Actual implementations can add gateways, middleware, queues, caches and other components, and the exact order of checks varies by application.
 
-## 7. REST architectural constraints — a preview
+## 7. REST architectural constraints - a preview
 
 REST is defined by a set of architectural constraints. Learn their names now; the next chapter explains the rationale, implications and trade-offs of each one.
 
@@ -246,22 +249,22 @@ This is API consumption, not API implementation. We will implement APIs with Pyt
 
 ### What comes next?
 
-In [02. REST Architectural Constraints](../02-rest-architectural-constraints/README.md), we will examine the six constraints in detail, including why statelessness, cacheability, a uniform interface, layering and hypermedia matter — and what trade-offs they introduce.
+In [02. REST Architectural Constraints](../02-rest-architectural-constraints/README.md), we will examine the six constraints in detail, including why statelessness, cacheability, a uniform interface, layering and hypermedia matter - and what trade-offs they introduce.
 
 ## References
 
 ### Primary and technical references
 
-- [Roy T. Fielding — Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 3986 — URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
-- [Requests — Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
+- [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 3986 - URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
+- [Requests - Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
 
 ### Video learning sources
 
-- [Caleb Curry — REST API Crash Course: Introduction + Full Python API Tutorial](https://youtu.be/qbLc5a9jdXo)
-- [ByteByteGo — What Is REST API? Examples and How To Use It](https://www.youtube.com/@ByteByteGo)
-- [Rayhan's Tech Realm — REST APIs Explained (in 5 minutes)](https://youtu.be/HV5u-HjEFvY)
+- [Caleb Curry - REST API Crash Course: Introduction + Full Python API Tutorial](https://youtu.be/qbLc5a9jdXo)
+- [ByteByteGo - What Is REST API? Examples and How To Use It](https://www.youtube.com/@ByteByteGo)
+- [Rayhan's Tech Realm - REST APIs Explained (in 5 minutes)](https://youtu.be/HV5u-HjEFvY)
 
 ---
 
