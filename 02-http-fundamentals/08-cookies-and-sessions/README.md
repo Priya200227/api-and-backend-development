@@ -1,4 +1,4 @@
-# 08. Cookies and Sessions
+# Cookies and Sessions
 
 > [!NOTE]
 >
@@ -464,13 +464,6 @@ Keep the token in a secure secret store or environment variable. Never place it 
 - [HTTP Headers](../05-http-headers/README.md) - `Cookie` and `Set-Cookie` fields.
 - [HTTP Status Codes](../04-http-status-codes/README.md) - `401`, `403` and other response outcomes.
 - [REST API Authentication and Authorization](../../03-rest-api-fundamentals/09-api-authentication-and-authorization/README.md) - deeper API token and permission design.
-
-### Related Computer Networking notes
-
-- [TLS Fundamentals](https://github.com/Priya200227/computer-networking/tree/main/06-security/01-tls)
-- [TLS Certificates](https://github.com/Priya200227/computer-networking/tree/main/06-security/02-tls-certificate)
-- [TLS 1.3 Handshake](https://github.com/Priya200227/computer-networking/tree/main/06-security/04-tls-1.3-handshake)
-- [HTTP Request and Response Structure](https://github.com/Priya200227/computer-networking/tree/main/05-http-and-web/03-http-request-response-structure)
 
 ---
 
