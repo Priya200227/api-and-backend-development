@@ -36,7 +36,7 @@ An API contract describes the interaction that consumers can rely on. Depending 
 
 The implementation can change internally as long as the externally visible contract remains compatible with its consumers.
 
-![An API contract connects independent clients to a service without exposing its database](../assets/01-api-and-rest-foundations/01-api-contract-and-client-server.svg)
+![An API contract connects independent clients to a service without exposing its database](../assets/01-api-and-rest-foundations/01-api-contract-and-client-server.png)
 
 ### Why use an API instead of connecting every client directly to a database?
 
@@ -100,7 +100,7 @@ These terms are related, but they operate at different levels.
 | **FastAPI** | A Python framework used to implement APIs. | Define routes, request models and response handling. |
 | **Postman** | A client tool used to send requests and inspect API responses. | Send `GET /books/42` and inspect the result. |
 
-![API, REST, HTTP, JSON, FastAPI and Postman have different roles](../assets/01-api-and-rest-foundations/02-api-rest-http-json-and-tools.svg)
+![API, REST, HTTP, JSON, FastAPI and Postman have different roles](../assets/01-api-and-rest-foundations/02-api-rest-http-json-and-tools.png)
 
 **Important:** HTTP and JSON are common in REST-style APIs, but they do not prove RESTfulness. A service can use HTTP and JSON while still being designed around application-specific RPC-style operations rather than REST constraints. Likewise, a REST representation does not have to be JSON; the representation format depends on what the service supports and what the client can accept.
 
@@ -136,7 +136,7 @@ Example JSON representation:
 
 The URI identifies the resource; the JSON document is a representation of that resource. The client receives the representation, not the server's database row or internal object itself.
 
-![A URI identifies a conceptual resource while JSON is one possible representation](../assets/01-api-and-rest-foundations/03-resource-uri-and-representation.svg)
+![A URI identifies a conceptual resource while JSON is one possible representation](../assets/01-api-and-rest-foundations/03-resource-uri-and-representation.png)
 
 ### Resource vs representation vs database record
 
@@ -160,7 +160,7 @@ A simplified interaction looks like this:
 5. The service sends an HTTP response. It includes a status code and headers, and may include a representation or error body.
 6. The client interprets the response and decides what to do next.
 
-![Simplified API request and response flow](../assets/01-api-and-rest-foundations/04-api-request-response-flow.svg)
+![Simplified API request and response flow](../assets/01-api-and-rest-foundations/04-api-request-response-flow.png)
 
 This is a conceptual application flow, not a mandatory REST processing sequence. Actual implementations can add gateways, middleware, queues, caches and other components, and the exact order of checks varies by application.
 
@@ -177,7 +177,7 @@ REST is defined by a set of architectural constraints. Learn their names now; th
 | **Layered system** | A client need not know whether it communicates with the origin service directly or through intermediaries. |
 | **Code-on-demand** | A server can optionally extend client functionality by transferring executable code. This is the only optional REST constraint. |
 
-![The six REST architectural constraints at a glance](../assets/01-api-and-rest-foundations/05-rest-architectural-constraints-at-a-glance.svg)
+![The six REST architectural constraints at a glance](../assets/01-api-and-rest-foundations/05-rest-architectural-constraints-at-a-glance.png)
 
 Do not reduce REST to “stateless + JSON + noun-based URLs”. Those are incomplete shortcuts. In particular, the uniform interface and hypermedia constraints are often simplified or omitted in introductory explanations.
 
