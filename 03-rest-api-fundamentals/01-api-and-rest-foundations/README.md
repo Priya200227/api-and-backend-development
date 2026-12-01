@@ -54,17 +54,7 @@ An API creates a controlled boundary between consumers and the system that owns 
 
 An API does not automatically make a system secure, modular or microservice-based. Those qualities depend on the architecture and the way the API is implemented.
 
-## 2. The client–server model
-
-In a common API interaction, one component acts as the **client** and initiates a request. Another component acts as the **server** and responds.
-
-- **Client:** initiates a request for data or an operation.
-- **Server:** receives the request, applies the relevant application rules and returns a response.
-- **Data store:** may persist or retrieve information used by the server. It is an internal implementation detail and is not necessarily involved in every request.
-
-For example, a Python reporting job can act as a client of a sales API. The sales API can then act as a client when it calls an internal inventory service. A component's role depends on the interaction; the same system can be a client in one interaction and a server in another.
-
-The client does not need to know whether the service uses MySQL, PostgreSQL, a cache, files or another internal system. It needs to understand the API contract.
+REST builds on the client–server architectural style. The general client–server model is introduced in API Fundamentals. Its role as a REST architectural constraint is covered in the next chapter.
 
 ## 3. What does REST mean?
 
