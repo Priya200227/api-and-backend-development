@@ -4,7 +4,7 @@
 > 
 > **Purpose:** Build a clear mental model of APIs-from the interface and contract between software components to the architecture, request lifecycle, API styles, and communication patterns used to exchange data and functionality.
 >
-> **Scope:** This section introduces API concepts broadly. Detailed HTTP semantics and REST architectural constraints are covered in the following sections, rather than being compressed into this introduction.
+> This section introduces API concepts broadly. Detailed HTTP semantics and REST architectural constraints are covered in the following sections.
 
 [← Back to API Repository](https://github.com/Priya200227/api-and-backend-development/tree/main)
 
