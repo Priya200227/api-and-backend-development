@@ -1,4 +1,4 @@
-# 01. Understanding APIs and REST
+# Understanding APIs and REST
 
 > [!NOTE]
 >
@@ -217,7 +217,8 @@ What happens here:
 - `raise_for_status()` raises an exception for an unsuccessful HTTP 4xx or 5xx response.
 - `response.json()` parses a JSON response body into Python objects.
 
-**Important:** Successfully parsing JSON does not mean the HTTP request succeeded. Check the HTTP status separately. This distinction is also covered in [JSON in HTTP APIs](../../02-http-fundamentals/07-json-in-http-apis/README.md).
+> [!IMPORTANT]
+> Successfully parsing JSON does not mean the HTTP request succeeded. Check the HTTP status separately. This distinction is also covered in [JSON in HTTP APIs](../../02-http-fundamentals/07-json-in-http-apis/README.md).
 
 This is API consumption, not API implementation. We will implement APIs with Python and FastAPI in the later FastAPI section rather than mixing framework-specific code into this foundations chapter.
 
