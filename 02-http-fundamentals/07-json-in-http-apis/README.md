@@ -8,21 +8,11 @@
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
-## Learning resources
-
-### Primary standards and documentation
-
-- [RFC 8259 — The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [Python — `json` module](https://docs.python.org/3/library/json.html)
-- [Requests — Quickstart](https://docs.python-requests.org/en/latest/user/quickstart/)
-- [FastAPI — Request Body](https://fastapi.tiangolo.com/tutorial/body/)
-
 ### Your existing Python chapter
 
 For the deeper JSON and Python serialization lessons, use:
 
-[Python Learning — 11. JSON & Serialization](https://github.com/Priya200227/python-learning/tree/main/11_json_%26_serialization)
+[Python Learning - 11. JSON & Serialization](https://github.com/Priya200227/python-learning/tree/main/11_json_%26_serialization)
 
 That chapter already covers JSON syntax and types, `json.dump()`, `json.load()`, `json.dumps()`, `json.loads()`, nested structures, custom object conversion, Pickle, and related security concerns. Those topics are intentionally not repeated here.
 
@@ -321,7 +311,7 @@ Also, not every response contains JSON. For example, a `204 No Content` response
 
 ![Python Requests JSON exchange](../assets/07-json-in-http-apis/05-python-requests-json-exchange.png)
 
-Official reference: [Requests — Quickstart: JSON Response Content and POST Requests](https://docs.python-requests.org/en/latest/user/quickstart/).
+Official reference: [Requests - Quickstart: JSON Response Content and POST Requests](https://docs.python-requests.org/en/latest/user/quickstart/).
 
 ## 7. Common HTTP and JSON response patterns
 
@@ -337,7 +327,7 @@ Official reference: [Requests — Quickstart: JSON Response Content and POST Req
 
 The HTTP status communicates the protocol-level outcome; the response body provides application-specific details if included.
 
-For a standardized format for describing HTTP API errors, see [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html). An API is not required to use that format unless its contract says so.
+For a standardized format for describing HTTP API errors, see [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html). An API is not required to use that format unless its contract says so.
 
 Related chapter: [HTTP Status Codes](../04-http-status-codes/README.md).
 
@@ -380,29 +370,14 @@ This chapter focuses on the right-hand column. Use the Python repository for the
 
 ## References
 
-### Standards
+- [RFC 8259 - The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
+- [IANA - Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml)
 
-- [RFC 8259 — The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
-- [IANA — Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml)
-
-### Official Python and framework documentation
-
-- [Python — `json` module](https://docs.python.org/3/library/json.html)
-- [Requests — Quickstart](https://docs.python-requests.org/en/latest/user/quickstart/)
-- [FastAPI — Request Body](https://fastapi.tiangolo.com/tutorial/body/)
-
-### Related chapters in this learning path
-
-- [HTTP Request and Response](../02-http-request-response/README.md)
-- [HTTP Status Codes](../04-http-status-codes/README.md)
-- [HTTP Headers](../05-http-headers/README.md)
-- [URL, URI and Query Parameters](../06-url-uri-and-query-parameters/README.md)
-
-### Related Python learning notes
-
-- [Python Learning — 11. JSON & Serialization](https://github.com/Priya200227/python-learning/tree/main/11_json_%26_serialization)
+- [Python - `json` module](https://docs.python.org/3/library/json.html)
+- [Requests - Quickstart](https://docs.python-requests.org/en/latest/user/quickstart/)
+- [FastAPI - Request Body](https://fastapi.tiangolo.com/tutorial/body/)
 
 ---
 
