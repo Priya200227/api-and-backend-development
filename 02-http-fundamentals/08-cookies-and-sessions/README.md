@@ -2,41 +2,18 @@
 
 > [!NOTE]
 >
-> **Purpose:** Understand how browsers store and return cookies, how applications use session identifiers to maintain user state across separate HTTP requests, how server-side sessions are created and invalidated, and how cookies, sessions and access tokens differ. Learn the cookie attributes and security controls that protect browser-based authentication.
->
-> **Scope:** This chapter focuses on browser cookies, server-side sessions, session-based authentication, token-based authentication at a conceptual level, and the related security risks. It builds on the `Cookie` and `Set-Cookie` header introduction in [05. HTTP Headers](../05-http-headers/README.md).
+> **Section:** HTTP Headers and Cookies [Start Here](https://youtu.be/DxeSGUM16_4?si=hV3wKH_YIi7z_gfZ), HTTP Cookies Crash Course - [Deep Dive](https://youtu.be/sovAIX4doOE?si=UfBw6uLSvS4HhieP), Difference between Cookies, Sessions and Tokens - [Finish Here](https://www.youtube.com/@vdespa)
+> 
+> **Purpose:** Understand how browsers store and send cookies, how server-side sessions use session identifiers to maintain user state across HTTP requests, how sessions are created and invalidated, and how cookies, sessions and access tokens differ, including the security attributes and controls that protect browser-based authentication. It builds on the `Cookie` and `Set-Cookie` header introduction in [05. HTTP Headers](../05-http-headers/README.md).
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
-## Learning resources and how to use them
-
-The three videos cover complementary parts of this topic.
-
-| Resource | Best use | Topics from the transcript |
-|---|---|---|
-| [HTTP Headers and Cookies — Zach Gollwitzer](https://youtu.be/DxeSGUM16_4?si=hV3wKH_YIi7z_gfZ) | Start here | HTTP request/response headers, `Set-Cookie`, `Cookie`, browser storage, cookie expiry |
-| [HTTP Cookies Crash Course — Hussein Nasser](https://youtu.be/sovAIX4doOE?si=UfBw6uLSvS4HhieP) | Deep dive | Cookie creation, Domain and Path, Expires and Max-Age, SameSite, HttpOnly, Secure, third-party cookies, tracking and cookie security |
-| [Difference between Cookies, Session and Tokens — Valentin Despa](https://www.youtube.com/@vdespa) | Finish here | Login flow, server-side session ID, server-side state, token-based access, JWT, and the differences between sessions and tokens |
-
-### Suggested viewing order
-
-1. Watch Zach Gollwitzer first to understand the two HTTP headers and their round trip.
-2. Watch Hussein Nasser for cookie creation, scope, lifetime, attributes and security.
-3. Watch Valentin Despa to connect cookies to server-side sessions and compare session-based authentication with access tokens.
-
-Useful transcript locations:
-
-- **Zach Gollwitzer:** HTTP headers around 0:25–7:15; `Set-Cookie` and `Cookie` around 7:15–14:41; cookie expiry around 14:46–17:15.
-- **Hussein Nasser:** cookie creation around 4:14–14:31; cookie properties around 14:46–44:07; cookie types around 44:07–1:02:00; security around 1:02:01–1:09:17.
-- **Valentin Despa:** login and server-side session around 0:01–5:58; token-based access around 6:06–9:22; session-cookie vs token comparison around 9:23–11:25.
-
-Hussein's demonstrations use browser JavaScript and a Node/Express server. Use the video to understand browser behaviour, not as a requirement to learn JavaScript or Express for this repository. The practical HTTP client example in this chapter uses Python.
-
-**Terminology correction to remember while watching:** a browser does not send a cookie to every request on the internet. It sends a stored cookie only when its host/domain, path, secure-transport, SameSite and other browser rules allow it. Browser privacy features can impose additional restrictions.
+> [!IMPORTANT]
+> **Terminology correction to remember while watching:** a browser does not send a cookie to every request on the internet. It sends a stored cookie only when its host/domain, path, secure-transport, SameSite and other browser rules allow it. Browser privacy features can impose additional restrictions.
 
 ## 1. Why do cookies exist?
 
-HTTP is a **stateless application protocol**. The meaning of one request does not automatically depend on a previous request. A server does not inherently remember that a particular browser signed in, added a product to a cart, or selected a language.
+HTTP is a **stateless application protocol**. One request does not automatically depend on a previous request. A server does not inherently remember that a particular browser signed in, added a product to a cart, or selected a language.
 
 Web applications often need continuity across requests:
 
@@ -458,7 +435,7 @@ Keep the token in a secure secret store or environment variable. Never place it 
 ## 10. Common misconceptions
 
 - **“HTTP is stateful because cookies exist.”** HTTP remains stateless; cookies are an application mechanism for carrying state between requests.
-- **“A cookie and a session are the same thing.”** A cookie is stored by the browser; a server-side session is application state held by the server.
+- **“A cookie and a session are the same thing.”** The browser stores a cookie; a server-side session is application state held by the server.
 - **“A session cookie is the same as a login session.”** A session cookie is a cookie without an explicit persistent expiry. A login session has its own server-side lifecycle.
 - **“Cookies are sent with every request.”** They are sent only when their scope and browser policies permit the request.
 - **“The cookie contains the trusted user profile.”** A common design stores only an opaque session ID in the cookie and keeps trusted session data on the server.
@@ -467,48 +444,26 @@ Keep the token in a secure secret store or environment variable. Never place it 
 - **“SameSite completely prevents CSRF.”** It is defense in depth; use suitable CSRF controls and keep safe HTTP methods free from state changes.
 - **“CORS is an authentication mechanism.”** It is a browser cross-origin access control mechanism, not user authentication or authorization.
 - **“Every token is a JWT, and every JWT is encrypted.”** Tokens can be opaque; signed JWTs are not necessarily encrypted.
-- **“A token-based design never stores state on the server.”** Some token systems use lookup, introspection, revocation or other server-side state.
-
-## 11. Quick revision
-
-1. Why is HTTP called stateless?
-2. What is the difference between `Set-Cookie` and `Cookie`?
-3. When will a browser send a stored cookie with a request?
-4. What is the difference between a session cookie and a server-side login session?
-5. What does `HttpOnly` protect against, and what does it not prevent?
-6. Why should session IDs be regenerated after login?
-7. Why must logout invalidate server-side state?
-8. How does CSRF exploit automatic cookie transmission?
-9. What is the difference between a cookie, a session and an access token?
-10. Why is a signed JWT not necessarily confidential?
+- **“A token-based design never stores state on the server.”** Some token systems use lookup, introspection, revocation, or other server-side state.
 
 ## References
 
-### Standards
+- [RFC 6265 - HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265.html) - published cookie specification.
+- [IETF Cookies: HTTP State Management Mechanism](https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html) - Internet-Draft; work in progress, not a published RFC.
+- [RFC 6750 - OAuth 2.0 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750.html)
+- [RFC 7519 - JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519.html)
 
-- [RFC 6265 — HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265.html) — published cookie specification.
-- [IETF HTTPbis Cookie specification work](https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html) — Internet-Draft; work in progress, not a published RFC.
-- [RFC 6750 — OAuth 2.0 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750.html)
-- [RFC 7519 — JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519.html)
+- [MDN - Using HTTP Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
+- [MDN - Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+- [MDN - Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cookie)
+- [OWASP - Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 
-### Official browser and web documentation
-
-- [MDN — Using HTTP Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-- [MDN — Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
-- [MDN — Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cookie)
-
-### Security guidance
-
-- [OWASP — Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-- [OWASP — Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
-- [OWASP — Cross-Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
-- [OWASP — Cookie Theft Mitigation](https://cheatsheetseries.owasp.org/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.html)
 
 ### Related chapters in this repository
 
-- [HTTP Headers](../05-http-headers/README.md) — `Cookie` and `Set-Cookie` fields.
-- [HTTP Status Codes](../04-http-status-codes/README.md) — `401`, `403` and other response outcomes.
-- [REST API Authentication and Authorization](../../03-rest-api-fundamentals/09-api-authentication-and-authorization/README.md) — deeper API token and permission design.
+- [HTTP Headers](../05-http-headers/README.md) - `Cookie` and `Set-Cookie` fields.
+- [HTTP Status Codes](../04-http-status-codes/README.md) - `401`, `403` and other response outcomes.
+- [REST API Authentication and Authorization](../../03-rest-api-fundamentals/09-api-authentication-and-authorization/README.md) - deeper API token and permission design.
 
 ### Related Computer Networking notes
 
