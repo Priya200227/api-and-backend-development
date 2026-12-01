@@ -467,4 +467,4 @@ Keep the token in a secure secret store or environment variable. Never place it 
 
 ---
 
-← Previous [JSON in HTTP APIs](../07-json-in-http-apis/README.md) · Next → **HTTP Fundamentals complete**
+← Previous [JSON in HTTP APIs](../07-json-in-http-apis/README.md) · Next → [Rest API Fundamentals](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
