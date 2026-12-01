@@ -1,4 +1,4 @@
-# 02. HTTP Fundamentals
+# HTTP Fundamentals
 
 > [!NOTE]
 >
