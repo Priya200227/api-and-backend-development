@@ -62,7 +62,7 @@ A few distinctions matter:
 - The message body is optional.
 - HTTP/2 and HTTP/3 do not send the HTTP/1.1 textual message layout on the wire; they use binary framing and header compression.
 
-## 3. Header categories: old teaching model vs. modern HTTP
+## 3. Header categories
 
 This is a **historical classification** used: 
 
