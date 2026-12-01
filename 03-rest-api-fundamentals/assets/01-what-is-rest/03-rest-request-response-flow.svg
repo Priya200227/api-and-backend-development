@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Simplified REST-style API request and response flow</title>
+  <desc id="desc">A client sends an HTTP request to an API server. The server processes the request through illustrative stages such as validation, authentication and authorization, business logic and optional database or cache access, then returns an HTTP response with status, headers and optional content.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#edf2f7"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#0f172a" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <style>
+      .h;font:700 42px Arial,sans-serif;fill:#0f172a}.sub{font:400 21px Arial,sans-serif;fill:#475569}
+      .cap{font:700 17px Arial,sans-serif;letter-spacing:1.4px;fill:#64748b}.title{font:700 26px Arial,sans-serif;fill:#0f172a}
+      .body{font:400 19px Arial,sans-serif;fill:#334155}.small{font:400 17px Arial,sans-serif;fill:#64748b}
+      .line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="url(#bg)"/>
+  <text x="100" y="100" class="h">A simplified API request–response flow</text>
+  <text x="100" y="143" class="sub">The client asks for a resource or action; the API processes the request and returns an HTTP response.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="230" width="300" height="570" rx="26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="500" y="200" width="650" height="640" rx="28" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>
+    <rect x="1260" y="230" width="240" height="570" rx="26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+  <text x="145" y="285" class="cap">CONSUMER</text>
+  <text x="145" y="335" class="title">Client</text>
+  <text x="145" y="380" class="body">Browser, mobile app,</text><text x="145" y="410" class="body">Python script or</text><text x="145" y="440" class="body">another service.</text>
+  <rect x="140" y="500" width="220" height="175" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="165" y="540" class="cap" fill="#1d4ed8">HTTP REQUEST</text>
+  <text x="165" y="585" class="title">GET /books/42</text>
+  <text x="165" y="625" class="small">Method + target + fields</text>
+  <text x="165" y="652" class="small">+ optional request body</text>
+
+  <text x="545" y="250" class="cap" fill="#1d4ed8">API SERVER</text>
+  <text x="545" y="295" class="title">Illustrative processing steps</text>
+  <g>
+    <rect x="560" y="335" width="530" height="78" rx="15" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="560" y="435" width="530" height="78" rx="15" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+    <rect x="560" y="535" width="530" height="78" rx="15" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+    <rect x="560" y="635" width="530" height="78" rx="15" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  </g>
+  <text x="590" y="384" class="title">1. Validate input</text>
+  <text x="590" y="484" class="title">2. Authenticate / authorize</text>
+  <text x="590" y="584" class="title">3. Run business logic</text>
+  <text x="590" y="684" class="title">4. Access data or cache (if needed)</text>
+  <path d="M825 413 V425 M825 513 V525 M825 613 V625" class="line"/>
+  <text x="825" y="765" text-anchor="middle" class="small">Exact processing depends on the application.</text>
+
+  <text x="1300" y="285" class="cap">RESULT</text>
+  <text x="1300" y="335" class="title">Response</text>
+  <text x="1300" y="390" class="body">Status code</text>
+  <text x="1300" y="425" class="body">Headers</text>
+  <text x="1300" y="460" class="body">Optional body</text>
+  <rect x="1295" y="520" width="170" height="155" rx="16" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="1320" y="565" class="cap" fill="#15803d">EXAMPLE</text>
+  <text x="1320" y="610" class="title">200 OK</text>
+  <text x="1320" y="645" class="small">JSON content</text>
+
+  <path d="M400 585 H490" class="line"/><text x="445" y="555" class="small" text-anchor="middle">request</text>
+  <path d="M1160 585 H1250" class="line"/><text x="1205" y="555" class="small" text-anchor="middle">response</text>
+  <path d="M1375 820 V885 H250 V820" stroke="#94a3b8" stroke-width:3" stroke-dasharray="9 9" fill="none" marker-end="url(#arrow)"/>
+  <text x="800" y="925" text-anchor="middle" class="cap">CLIENT RECEIVES AND INTERPRETS THE HTTP RESPONSE</text>
+  <rect x="100" y="980" width="1400" height="85" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="140" y="1032" class="body">Note: This is a practical application flow, not a sequence mandated by REST. Some steps may be absent, reordered or handled by other components.</text>
+</svg>
