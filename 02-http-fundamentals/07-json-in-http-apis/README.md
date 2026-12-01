@@ -2,9 +2,9 @@
 
 > [!NOTE]
 >
-> **Purpose:** Understand how JSON is used as a data representation in HTTP APIs; how request and response bodies carry JSON; how `Content-Type` and `Accept` describe and negotiate representations; and how to send, receive, parse and validate JSON API data using Python.
->
-> **Scope:** This chapter focuses on JSON *inside HTTP communication*. It does not repeat the full JSON syntax, Python serialization/deserialization functions, nested data structures, custom object conversion, or Pickle lessons already covered in the Python repository.
+> **Section:** JSON API - [By Adrian Wydmański](https://youtu.be/N-4prIh7t38?si=5TT75UL4yKg7Zlan)
+> 
+> **Purpose:** Understand how JSON is exchanged in HTTP APIs, how request/response bodies and HTTP headers handle JSON representations, and how to send, receive, parse, and validate JSON API data using Python, building on the serialization fundamentals covered in the Python repository. 
 
 [← Back to HTTP Fundamentals Repository](https://github.com/Priya200227/api-and-backend-development/tree/main/02-http-fundamentals)
 
@@ -361,7 +361,7 @@ This chapter focuses on the right-hand column. Use the Python repository for the
 ## References
 
 - [RFC 8259 - The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
-- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html
+- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
 - [Python - `json` module](https://docs.python.org/3/library/json.html)
 
 ---
