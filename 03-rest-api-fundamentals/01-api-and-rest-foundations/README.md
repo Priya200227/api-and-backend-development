@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** What Is REST API? - [By ByteByteGo](https://youtu.be/-mN3VyJuCjM?si=u-4FWkPW2dTGArYJ)
+> **Section:** What Is REST API? - [By ByteByteGo](https://youtu.be/-mN3VyJuCjM?si=u-4FWkPW2dTGArYJ) , REST APIs Explained (in 5 minutes) - [By Rayhan's Tech Realm](https://youtu.be/HV5u-HjEFvY)
 > 
 >**Purpose:** Understand what an API exposes as a software contract, how clients and services communicate, what REST means as an architectural style, and how resources, URIs, representations, and HTTP fit together.
 
@@ -248,26 +248,10 @@ This is API consumption, not API implementation. We will implement APIs with Pyt
 - **FastAPI:** a Python framework for implementing APIs.
 - **Postman:** a tool for sending requests and inspecting responses.
 
-### What comes next?
-
-In [02. REST Architectural Constraints](../02-rest-architectural-constraints/README.md), we will examine the six constraints in detail, including why statelessness, cacheability, a uniform interface, layering and hypermedia matter - and what trade-offs they introduce.
-
 ## References
 
-### Primary and technical references
-
 - [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
-- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 3986 - URI: Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
-- [Requests - Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
-
-### Video learning sources
-
-- [Caleb Curry - REST API Crash Course: Introduction + Full Python API Tutorial](https://youtu.be/qbLc5a9jdXo)
-- [ByteByteGo - What Is REST API? Examples and How To Use It](https://www.youtube.com/@ByteByteGo)
-- [Rayhan's Tech Realm - REST APIs Explained (in 5 minutes)](https://youtu.be/HV5u-HjEFvY)
+- [Requests - Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/) - Section 8
 
 ---
-
-> **Scope note:** This chapter introduces APIs and REST vocabulary. REST constraints, resource modeling, method semantics, request/response design, validation, pagination, idempotency, caching, API security, versioning and OpenAPI are developed in their dedicated chapters. HTTP protocol details and Python JSON serialization are linked to their existing learning repositories rather than repeated here.
-
+Next → [Rest Architectural Constraints](../02-rest-architectural-constraints/README.md)
