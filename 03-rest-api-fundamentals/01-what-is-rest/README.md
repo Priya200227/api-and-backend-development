@@ -1,4 +1,4 @@
-# 01 - What Is REST?
+# What is REST?
 
 ## What is an API?
 An **Application Programming Interface (API)** is a defined interface that allows software components to request data or functionality from one another. A mobile app may request a profile; a Python script may retrieve sales data; a payment service may request a transaction.
