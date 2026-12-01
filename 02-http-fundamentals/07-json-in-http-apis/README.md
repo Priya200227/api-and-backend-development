@@ -357,29 +357,13 @@ This chapter focuses on the right-hand column. Use the Python repository for the
 - **`json=` and `data=` mean the same thing in Requests.** They have different encoding behaviour.
 - **JSON is automatically secure.** JSON is a representation format, not encryption, authentication or authorization.
 
-## 10. Quick revision
-
-1. What is the difference between HTTP and JSON?
-2. Where does JSON normally appear in an HTTP message?
-3. What is the difference between `Content-Type` and `Accept`?
-4. What does `application/json` identify?
-5. Why are JSON parsing and API validation separate?
-6. What does Requests do when you pass `json=payload`?
-7. Why should you check the HTTP status separately from calling `response.json()`?
-8. Why should a client not assume that a `204 No Content` response contains JSON?
 
 ## References
 
 - [RFC 8259 - The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
-- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
-- [IANA - Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml)
-
+- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html
 - [Python - `json` module](https://docs.python.org/3/library/json.html)
-- [Requests - Quickstart](https://docs.python-requests.org/en/latest/user/quickstart/)
-- [FastAPI - Request Body](https://fastapi.tiangolo.com/tutorial/body/)
 
 ---
 
 ← Previous [URL, URI and Query Parameters](../06-url-uri-and-query-parameters/README.md) · Next → [Cookies and Sessions](../08-cookies-and-sessions/README.md)
-
