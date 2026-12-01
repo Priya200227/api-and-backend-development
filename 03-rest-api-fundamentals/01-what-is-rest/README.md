@@ -1,4 +1,4 @@
-# 01 — What Is REST?
+# 01 - What Is REST?
 
 ## What is an API?
 An **Application Programming Interface (API)** is a defined interface that allows software components to request data or functionality from one another. A mobile app may request a profile; a Python script may retrieve sales data; a payment service may request a transaction.
@@ -82,7 +82,7 @@ REST is not automatically more secure or faster than every alternative. Performa
 - JSON is common, but not mandatory.
 
 ## References
-- [Postman — What Is a REST API?](https://blog.postman.com/rest-api-examples/)
+- [Postman - What Is a REST API?](https://blog.postman.com/rest-api-examples/)
 - [Roy Fielding's dissertation](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
 - [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [Requests Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
