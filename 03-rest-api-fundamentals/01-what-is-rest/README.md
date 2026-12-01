@@ -1,4 +1,4 @@
-# 01 — What Is REST?
+# 01 - What Is REST?
 
 > [!NOTE]
 >
@@ -160,7 +160,7 @@ REST is not automatically more secure or faster than every alternative. Performa
 
 ## References
 
-- [Roy Fielding — Architectural Styles and the Design of Network-based Software Architectures (2000)](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
-- [Postman — What Is a REST API?](https://blog.postman.com/rest-api-examples/)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [Python Requests — Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
+- [Roy Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000)](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
+- [Postman - What Is a REST API?](https://blog.postman.com/rest-api-examples/)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [Python Requests - Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
