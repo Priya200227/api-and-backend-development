@@ -1,6 +1,12 @@
 # 02. HTTP Fundamentals
 
-> A practical, standards-aware guide to the protocol that powers communication across the Web.
+> [!NOTE]
+>
+> **Purpose:** Build a practical understanding of HTTP as an application-layer protocol, covering its request–response model, message structure, methods, status codes, headers, URI components, JSON exchange, and browser cookies and sessions, so you can understand how clients and servers communicate over the Web.
+>
+> This section focuses on HTTP concepts and browser-level state mechanisms. Detailed REST constraints and API resource design, FastAPI routing, request validation, dependency injection, and application-specific authentication implementation are covered in later sections.
+
+[← Back to API Repository](https://github.com/Priya200227/api-and-backend-development/tree/main)
 
 ## Overview
 
@@ -10,19 +16,6 @@ HTTP is not the same as REST, JSON, a browser, or an API. **HTTP** is a communic
 
 This section builds from HTTP's request–response model through message structure, methods, status codes, fields, URI components, JSON in HTTP messages, and browser cookies and sessions.
 
-## Learning objectives
-
-After completing this section, you should be able to:
-
-- Explain HTTP's role at the application layer and describe its request–response model.
-- Read the important parts of HTTP requests and responses, while recognising that HTTP versions use different wire formats.
-- Choose and reason about HTTP methods, including their safety and idempotency properties.
-- Interpret status-code classes and common individual status codes.
-- Explain how request and response fields carry metadata and control information, including content negotiation, caching, authentication, and cookies.
-- Parse a URI and distinguish its scheme, authority, path, query, and fragment components.
-- Explain how JSON is carried in HTTP message bodies, how `Content-Type` and `Accept` are used, and how to exchange API JSON using Python.
-- Explain how browsers store and return cookies, how server-side sessions maintain application state, and how cookies, sessions, and access tokens differ.
-- Recognise important cookie and session security controls and common risks in browser-based authentication.
 
 ## Learning path
 
@@ -82,25 +75,14 @@ HTTP/1.1 uses textual start-lines and header fields. HTTP/2 and HTTP/3 use diffe
 | Cookie and session | A cookie is browser-stored data that may be returned with matching requests; a session is application-managed state, commonly stored server-side and referenced by a session identifier. |
 | Session and access token | A session commonly refers to server-managed state; an access token is a credential used to access protected resources. They are different concepts and can be used in different architectures. |
 
-## Recommended study workflow
-
-1. Read each chapter and inspect its examples.
-2. Reconstruct the diagrams and request flows from memory.
-3. Use browser developer tools or Postman to inspect real HTTP requests and responses.
-4. Change one request component at a time and observe how the response changes.
-5. For cookie behaviour, inspect both `Set-Cookie` responses and later matching `Cookie` requests in the browser's Network and Storage/Application panels.
-6. Keep a glossary of terms that are easy to mix up, such as method vs. endpoint, `Content-Type` vs. `Accept`, and cookie vs. session.
-
 ## References: standards and documentation
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9112 — HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
-- [RFC 9113 — HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
-- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
-- [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
-- [RFC 3986 — URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
-- [RFC 8259 — The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
-- [RFC 6265 — HTTP State Management Mechanism (Cookies)](https://www.rfc-editor.org/rfc/rfc6265.html)
-- [MDN — HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)
-
-> **Scope note:** This section focuses on HTTP concepts and browser-level state mechanisms. Detailed REST constraints and API resource design, FastAPI routing, request validation, dependency injection, and application-specific authentication implementation are covered in later sections.
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9112 - HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [RFC 9113 - HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [RFC 9114 - HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [RFC 3986 - URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
+- [RFC 8259 - The JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
+- [RFC 6265 - HTTP State Management Mechanism (Cookies)](https://www.rfc-editor.org/rfc/rfc6265.html)
+- [MDN - HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)
