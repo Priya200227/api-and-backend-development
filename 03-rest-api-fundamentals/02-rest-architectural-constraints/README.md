@@ -12,7 +12,7 @@
 
 REST (Representational State Transfer) is an architectural style defined by a set of constraints. These constraints shape how components interact in a distributed system. They are not a checklist of coding conventions or a particular framework configuration.
 
-> [!IMPORTANT ]
+> [!IMPORTANT]
 >
 > An architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
 
