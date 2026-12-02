@@ -10,7 +10,7 @@
 
 ## Overview
 
-Modern applications rarely work in isolation. A website, mobile application, scheduled Python job or another backend service may need to use data or functionality owned by a different system. An **API (Application Programming Interface)** provides a defined way for software components to interact without needing to know each other's internal implementation.
+Modern applications rarely work in isolation. A website, mobile application, scheduled Python job, or another backend service may need to use data or functionality owned by a different system. An **API (Application Programming Interface)** provides a defined way for software components to interact without needing to know each other's internal implementation.
 
 **REST (Representational State Transfer)** is an architectural style for distributed hypermedia systems. It describes constraints that shape how components interact. REST APIs commonly use HTTP, identify resources with URIs and transfer representations such as JSON, but neither HTTP nor JSON alone makes an API RESTful.
 
