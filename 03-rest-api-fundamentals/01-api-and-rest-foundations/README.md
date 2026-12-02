@@ -60,7 +60,16 @@ REST builds on the client–server architectural style. The general client–ser
 
 **REST** stands for **Representational State Transfer**. Roy T. Fielding described REST as an architectural style in his 2000 doctoral dissertation, *Architectural Styles and the Design of Network-based Software Architectures*.
 
-REST is defined by architectural constraints, not by a particular programming language, framework, data format or list of URL conventions. The constraints are intended to produce properties such as separation of concerns, visibility, scalability and evolvability, while involving trade-offs.
+REST is defined by architectural constraints, not by a particular programming language, framework, data format, or list of URL conventions. The constraints are intended to produce properties such as separation of concerns, visibility, scalability and evolvability, while involving trade-offs.
+
+> [!TIP]
+>
+> An architecture describes how the major components of a software system are organized and how they interact. A constraint is a rule or condition that those components and their interactions must satisfy.
+>
+> So, architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
+
+> REST is not a collection of coding tips. It is an architectural style defined by constraints.
+
 
 ### REST is
 
