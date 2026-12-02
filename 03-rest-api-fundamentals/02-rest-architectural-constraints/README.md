@@ -14,9 +14,9 @@ REST (Representational State Transfer) is an architectural style defined by a se
 
 > [!IMPORTANT]
 >
-> An architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
+> An *architectural constraint* is a design-level rule that shapes how a software is structured and how its components communicate.
 
-Roy T. Fielding derives REST by combining architectural styles and adding constraints that support scalability, visibility, reliability, independent evolution and efficient interaction across the Web. The six constraints are:
+Roy T. Fielding derives REST by combining architectural styles and adding constraints that support scalability, visibility, reliability, independent evolution, and efficient interaction across the Web. The six constraints are:
 
 1. Client–server
 2. Stateless
