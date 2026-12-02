@@ -68,7 +68,7 @@ REST is defined by architectural constraints, not by a particular programming la
 >
 > So, architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
 > 
-> *REST is not a collection of coding tips. It is an architectural style defined by constraints* covered in detail - [REST Architectural Constraints](../02-rest-architectural-constraints/README.md)
+> *REST is not a collection of coding tips. It is an architectural style defined by constraints.* covered in detail - [REST Architectural Constraints](../02-rest-architectural-constraints/README.md)
 
 
 ### REST is
@@ -111,7 +111,7 @@ These terms are related, but they operate at different levels.
 >
 > RPC stands for Remote Procedure Call - it is a communication approach where one software component requests that another component execute a particular function or procedure remotely.
 >
-> IBM describes RPC in essentially these terms: a process calls a procedure on a remote system, supplies its parameters and receives the results.
+> IBM describes RPC in essentially these terms: *a process calls a procedure on a remote system, supplies its parameters and receives the results.*
 
 ## 5. Resources, URIs and representations
 
@@ -224,7 +224,12 @@ What happens here:
 - `response.json()` parses a JSON response body into Python objects.
 
 > [!IMPORTANT]
+> 
 > Successfully parsing JSON does not mean the HTTP request succeeded. Check the HTTP status separately. This distinction is also covered in [JSON in HTTP APIs](../../02-http-fundamentals/07-json-in-http-apis/README.md).
+
+> [!TIP]
+>
+> response.json() reads the JSON response body and converts it into Python objects, such as a dictionary or list. This conversion is called parsing.
 
 This is API consumption, not API implementation. We will implement APIs with Python and FastAPI in the later FastAPI section.
 
@@ -253,6 +258,10 @@ This is API consumption, not API implementation. We will implement APIs with Pyt
 - **JSON:** one possible representation format, not a REST requirement.
 - **FastAPI:** a Python framework for implementing APIs.
 - **Postman:** a tool for sending requests and inspecting responses.
+
+> [!NOTE]
+>
+> A web service whose API conforms to REST's architectural constraints is commonly called a RESTful web service. Its exposed API is commonly called a RESTful API.
 
 ## References
 
