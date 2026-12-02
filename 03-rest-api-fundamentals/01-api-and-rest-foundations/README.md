@@ -6,7 +6,7 @@
 > 
 >**Purpose:** Understand what an API exposes as a software contract, how clients and services communicate, what REST means as an architectural style, and how resources, URIs, representations, and HTTP fit together.
 
-[← Back to REST API Fundamentals Repo]((https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals))
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
