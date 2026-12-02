@@ -56,7 +56,7 @@ An API does not automatically make a system secure, modular or microservice-base
 
 REST builds on the client–server architectural style. The general client–server model is introduced in API Fundamentals. Its role as a REST architectural constraint is covered in the next chapter.
 
-## 3. What does REST mean?
+## 2. What does REST mean?
 
 **REST** stands for **Representational State Transfer**. Roy T. Fielding described REST as an architectural style in his 2000 doctoral dissertation, *Architectural Styles and the Design of Network-based Software Architectures*.
 
@@ -88,7 +88,7 @@ REST is defined by architectural constraints, not by a particular programming la
 
 An API that follows the REST constraints is commonly called a **RESTful API**. In practice, many APIs described as “REST APIs” follow some REST-inspired conventions without implementing every REST constraint. Be precise about that distinction when evaluating an API.
 
-## 4. REST, HTTP, JSON and the tools around them
+## 3. REST, HTTP, JSON and the tools around them
 
 These terms are related, but they operate at different levels.
 
@@ -113,7 +113,7 @@ These terms are related, but they operate at different levels.
 >
 > IBM describes RPC in essentially these terms: *a process calls a procedure on a remote system, supplies its parameters and receives the results.*
 
-## 5. Resources, URIs and representations
+## 4. Resources, URIs and representations
 
 REST is resource-oriented. A **resource** is a conceptual item or concept that can be identified and interacted with. Examples include a user, book, order, product, collection of records or even a time-dependent service such as the current weather.
 
@@ -158,7 +158,7 @@ The URI identifies the resource; the JSON document is a representation of that r
 
 HTTP deliberately separates identifying a resource from the method semantics used to interact with it. The method communicates the intended operation; the target URI identifies the resource. Detailed URI syntax is covered in [HTTP Fundamentals - URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md), and message details are covered in [HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
 
-## 6. A typical API request–response interaction
+## 5. A typical API request–response interaction
 
 A simplified interaction looks like this:
 
@@ -173,7 +173,7 @@ A simplified interaction looks like this:
 
 This is a conceptual application flow, not a mandatory REST processing sequence. Actual implementations can add gateways, middleware, queues, caches and other components, and the exact order of checks varies by application.
 
-## 7. REST architectural constraints - a preview
+## 6. REST architectural constraints - a preview
 
 REST is defined by a set of architectural constraints. Learn their names now; the next chapter explains the rationale, implications and trade-offs of each one.
 
@@ -190,7 +190,7 @@ REST is defined by a set of architectural constraints. Learn their names now; th
 
 Do not reduce REST to “stateless + JSON + noun-based URLs”. Those are incomplete shortcuts. In particular, the uniform interface and hypermedia constraints are often simplified or omitted in introductory explanations.
 
-## 8. Consume a REST-style API using Python
+## 7. Consume a REST-style API using Python
 
 The `requests` library can act as an HTTP client. This example sends a GET request to a public practice API and reads the JSON representation returned by the service.
 
@@ -233,7 +233,7 @@ What happens here:
 
 This is API consumption, not API implementation. We will implement APIs with Python and FastAPI in the later FastAPI section.
 
-## 9. Common misconceptions
+## 8. Common misconceptions
 
 | Misconception | Correct understanding |
 |---|---|
@@ -245,7 +245,7 @@ This is API consumption, not API implementation. We will implement APIs with Pyt
 | “Stateless means the server stores no data.” | A server can store resource data. Statelessness concerns client-specific interaction context between requests. |
 | “An API automatically makes the system secure.” | The service still needs appropriate authentication, authorization, validation and other security controls. |
 
-## 10. Quick revision
+## 9. Quick revision
 
 - **API:** a defined interface/contract for software interaction.
 - **Client:** initiates a request.
