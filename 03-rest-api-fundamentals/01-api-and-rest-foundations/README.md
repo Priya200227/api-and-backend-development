@@ -104,13 +104,20 @@ These terms are related, but they operate at different levels.
 ![API, REST, HTTP, JSON, FastAPI and Postman have different roles](../assets/01-api-and-rest-foundations/02-api-rest-http-json-and-tools.png)
 
 > [!IMPORTANT]
-> HTTP and JSON are common in REST-style APIs, but they do not prove RESTfulness. A service can use HTTP and JSON while still being designed around application-specific RPC-style operations rather than REST constraints. Likewise, a REST representation does not have to be JSON; the representation format depends on what the service supports and what the client can accept.
+> 
+> HTTP and JSON are commonly used by REST-style APIs, but their presence does not make an API RESTful. Some APIs use HTTP and JSON to expose operation-oriented endpoints, where clients request specific functions or actions from the server. This is commonly called RPC-style API design. REST, in contrast, organizes interactions around resources and a uniform interface. REST representations also do not have to use JSON; other supported media types can be used.
+
+> [!TIP]
+>
+> RPC stands for Remote Procedure Call - it is a communication approach where one software component requests that another component execute a particular function or procedure remotely.
+>
+> IBM describes RPC in essentially these terms: a process calls a procedure on a remote system, supplies its parameters and receives the results.
 
 ## 5. Resources, URIs and representations
 
 REST is resource-oriented. A **resource** is a conceptual item or concept that can be identified and interacted with. Examples include a user, book, order, product, collection of records or even a time-dependent service such as the current weather.
 
-A resource is not necessarily one database row. It is an abstraction exposed by the service. Its internal storage and implementation are hidden behind the interface.
+A resource is not necessarily one database row. It is an abstraction the service exposes. Its internal storage and implementation are hidden behind the interface.
 
 ### Resource identifier
 
