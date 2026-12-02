@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand the six architectural constraints that define REST, why each one exists, how they shape resource interactions and system architecture, and the benefits and trade-offs they introduce.
 
-[← Back to REST API Fundamentals](../README.md) · [← Previous: API and REST Foundations](../01-api-and-rest-foundations/README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
@@ -23,7 +23,7 @@ Roy T. Fielding derives REST by combining architectural styles and adding constr
 
 The first five are required by Fielding's REST style. Code-on-demand is the only optional constraint. The uniform interface also contains four specific interface constraints, including hypermedia as the engine of application state (HATEOAS).
 
-![The six REST architectural constraints: five required constraints and optional code-on-demand](../assets/02-rest-architectural-constraints/01-six-rest-constraints-overview.svg)
+![The six REST architectural constraints: five required constraints and optional code-on-demand](../assets/02-rest-architectural-constraints/01-six-rest-constraints-overview.png)
 
 > [!IMPORTANT]
 > A system does not become fully RESTful simply because it uses HTTP, JSON, stateless requests or noun-based URLs. REST is defined by the constraints working together. In particular, the uniform-interface constraint includes HATEOAS; it is not just a convention of naming endpoints.
@@ -64,7 +64,7 @@ Authorization: Bearer <access-token>
 
 A later request is independently understandable. It might be handled by a different server instance without needing a session record held by the previous instance.
 
-![In a stateless interaction, each request carries its own context while resource data can remain stored on the server](../assets/02-rest-architectural-constraints/02-stateless-request-context.svg)
+![In a stateless interaction, each request carries its own context while resource data can remain stored on the server](../assets/02-rest-architectural-constraints/02-stateless-request-context.png)
 
 ### Stateless does not mean the server stores no data
 
@@ -111,7 +111,7 @@ In this example:
 
 A fresh cached response can be reused without contacting the origin. When it is no longer fresh, a cache may validate it with the origin before deciding whether it can reuse the stored response.
 
-![A cache checks for a reusable response, contacts the origin on a miss or when validation is needed, and reuses eligible responses](../assets/02-rest-architectural-constraints/03-cacheable-responses.svg)
+![A cache checks for a reusable response, contacts the origin on a miss or when validation is needed, and reuses eligible responses](../assets/02-rest-architectural-constraints/03-cacheable-responses.png)
 
 ### Benefits and trade-offs
 
@@ -131,7 +131,7 @@ A uniform interface improves decoupling and visibility: clients can interact thr
 
 Fielding describes four parts of the uniform interface:
 
-![The four parts of the REST uniform interface](../assets/02-rest-architectural-constraints/04-uniform-interface-four-parts.svg)
+![The four parts of the REST uniform interface](../assets/02-rest-architectural-constraints/04-uniform-interface-four-parts.png)
 
 ### 4.1 Identification of resources
 
@@ -206,7 +206,7 @@ A request might travel through:
 
 The client uses the API interface without needing to know which intermediaries are involved or how the origin service is deployed.
 
-![A layered REST system can route requests through intermediaries before they reach the origin service](../assets/02-rest-architectural-constraints/05-layered-system-intermediaries.svg)
+![A layered REST system can route requests through intermediaries before they reach the origin service](../assets/02-rest-architectural-constraints/05-layered-system-intermediaries.png)
 
 ### Why use layers?
 
@@ -225,7 +225,7 @@ Code-on-demand allows a server to extend a client's functionality by transferrin
 
 A familiar web example is a browser downloading a JavaScript file from a server and executing it to add behaviour to a page. The client does not need to have every piece of that functionality built into its original installation.
 
-![Code-on-demand lets a server deliver executable code that extends the client's capabilities](../assets/02-rest-architectural-constraints/06-code-on-demand-optional.svg)
+![Code-on-demand lets a server deliver executable code that extends the client's capabilities](../assets/02-rest-architectural-constraints/06-code-on-demand-optional.png)
 
 ### Why is it optional?
 
