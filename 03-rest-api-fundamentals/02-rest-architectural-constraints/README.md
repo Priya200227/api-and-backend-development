@@ -2,8 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** [Roy T. Fielding — REST Architectural Style](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm), Chapter 5  
-> **Supplementary videos:** [9 Must-Know REST API Design Principles — ByteMonk](https://youtu.be/pJ83mmqcvoQ?si=gPtItpGSWgbWlPe2) · [REST API Design Like a Senior Engineer — System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT)
+> **Section:** 9 Must-Know REST API Design Principles - [By ByteMonk](https://youtu.be/pJ83mmqcvoQ?si=gPtItpGSWgbWlPe2) , REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT)
 >
 > **Purpose:** Understand the six architectural constraints that define REST, why each one exists, how they shape resource interactions and system architecture, and the benefits and trade-offs they introduce.
 
@@ -20,7 +19,7 @@ Roy T. Fielding derives REST by combining architectural styles and adding constr
 3. Cache
 4. Uniform interface
 5. Layered system
-6. Code-on-demand — **optional**
+6. Code-on-demand - **optional**
 
 The first five are required by Fielding's REST style. Code-on-demand is the only optional constraint. The uniform interface also contains four specific interface constraints, including hypermedia as the engine of application state (HATEOAS).
 
@@ -48,7 +47,7 @@ This separation allows clients and servers to evolve independently. For example,
 | **Client portability** | Different clients can consume the same service. |
 | **Server simplicity** | The server does not need to implement every presentation concern of every client. |
 
-This builds on the general client–server model introduced in [01 — API and REST Foundations](../01-api-and-rest-foundations/README.md). Here, the important point is that this separation is one of REST's architectural constraints, not merely a common way to deploy an application.
+This builds on the general client–server model introduced in [01 - API and REST Foundations](../01-api-and-rest-foundations/README.md). Here, the important point is that this separation is one of REST's architectural constraints, not merely a common way to deploy an application.
 
 ## 2. Stateless constraint
 
@@ -122,7 +121,7 @@ A fresh cached response can be reused without contacting the origin. When it is 
 | Lower latency for cache hits. | Cache rules must respect freshness and validation requirements. |
 | Less network traffic and origin load. | Personal or sensitive responses must not be exposed through an inappropriate shared cache. |
 
-Not every response should be cached. The service and HTTP caching rules determine whether a response may be stored and reused. Detailed cache directives and validators are covered in [HTTP Fundamentals — HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md); REST API performance and caching strategies are expanded in [09 — API Performance and Caching](../09-api-performance-and-caching/README.md).
+Not every response should be cached. The service and HTTP caching rules determine whether a response may be stored and reused. Detailed cache directives and validators are covered in [HTTP Fundamentals - HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md); REST API performance and caching strategies are expanded in [09 - API Performance and Caching](../09-api-performance-and-caching/README.md).
 
 ## 4. Uniform-interface constraint
 
@@ -144,7 +143,7 @@ For example:
 /v1/books/42
 ```
 
-This identifies the book resource. The identifier refers to the conceptual resource, not to a particular database table or row. Resource modeling and URI design are covered in [03 — Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md).
+This identifies the book resource. The identifier refers to the conceptual resource, not to a particular database table or row. Resource modeling and URI design are covered in [03 - Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md).
 
 ### 4.2 Manipulation of resources through representations
 
@@ -167,7 +166,7 @@ In an HTTP-based API, relevant information can include:
 
 For example, `Content-Type: application/json` identifies the format of a JSON request body. A response status such as `200 OK` or `404 Not Found` communicates the result according to HTTP semantics.
 
-This does not mean every message must repeat a complete API manual. It means the message uses defined semantics and metadata so the recipient can interpret it correctly. Message structure and field semantics are covered in [05 — API Request–Response Contract](../05-api-request-response-contract/README.md) and [HTTP Fundamentals — HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
+This does not mean every message must repeat a complete API manual. It means the message uses defined semantics and metadata so the recipient can interpret it correctly. Message structure and field semantics are covered in [05 - API Request–Response Contract](../05-api-request-response-contract/README.md) and [HTTP Fundamentals - HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
 
 ### 4.4 Hypermedia as the engine of application state (HATEOAS)
 
@@ -285,15 +284,15 @@ Try answering these without looking back at the chapter:
 
 ### Primary source
 
-- [Roy T. Fielding — Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: Representational State Transfer](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+- [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: Representational State Transfer](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
 
 ### Relevant standards
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
-- [RFC 8288 — Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [RFC 8288 - Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html)
 
 ---
 
-Next → [03 — Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
+Next → [03 - Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
 
