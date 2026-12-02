@@ -294,5 +294,5 @@ Try answering these without looking back at the chapter:
 
 ---
 
-Next → [03 - Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
+← Previous [API and REST Foundations](../01-api-and-rest-foundations/README.md) · Next → [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
 
