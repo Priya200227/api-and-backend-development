@@ -18,7 +18,7 @@ REST (Representational State Transfer) is an architectural style defined by a se
 
 Roy T. Fielding derives REST by combining architectural styles and adding constraints that support scalability, visibility, reliability, independent evolution, and efficient interaction across the Web. The six constraints are:
 
-1. Client–server
+1. Client-server
 2. Stateless
 3. Cache
 4. Uniform interface
@@ -32,9 +32,9 @@ The first five are required by Fielding's REST style. Code-on-demand is the only
 > [!IMPORTANT]
 > A system does not become fully RESTful simply because it uses HTTP, JSON, stateless requests or noun-based URLs. REST is defined by the constraints working together. In particular, the uniform-interface constraint includes HATEOAS; it is not just a convention of naming endpoints.
 
-## 1. Client–server constraint
+## 1. Client-server constraint
 
-The client–server constraint separates **user-interface concerns** from **data-storage and server-side processing concerns**.
+The client-server constraint separates **user-interface concerns** from **data-storage and server-side processing concerns**.
 
 - The **client** handles the user-facing experience and initiates requests.
 - The **server** exposes resources and handles the data and application responsibilities behind the interface.
@@ -51,7 +51,7 @@ This separation allows clients and servers to evolve independently. For example,
 | **Client portability** | Different clients can consume the same service. |
 | **Server simplicity** | The server does not need to implement every presentation concern of every client. |
 
-This builds on the general client–server model introduced in [01 - API and REST Foundations](../01-api-and-rest-foundations/README.md). Here, the important point is that this separation is one of REST's architectural constraints, not merely a common way to deploy an application.
+This builds on the general client-server model introduced in [01 - API and REST Foundations](../01-api-and-rest-foundations/README.md). Here, the important point is that this separation is one of REST's architectural constraints, not merely a common way to deploy an application.
 
 ## 2. Stateless constraint
 
@@ -170,7 +170,7 @@ In an HTTP-based API, relevant information can include:
 
 For example, `Content-Type: application/json` identifies the format of a JSON request body. A response status such as `200 OK` or `404 Not Found` communicates the result according to HTTP semantics.
 
-This does not mean every message must repeat a complete API manual. It means the message uses defined semantics and metadata so the recipient can interpret it correctly. Message structure and field semantics are covered in [05 - API Request–Response Contract](../05-api-request-response-contract/README.md) and [HTTP Fundamentals - HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
+This does not mean every message must repeat a complete API manual. It means the message uses defined semantics and metadata so the recipient can interpret it correctly. Message structure and field semantics are covered in [05 - API Request-Response Contract](../05-api-request-response-contract/README.md) and [HTTP Fundamentals - HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
 
 ### 4.4 Hypermedia as the engine of application state (HATEOAS)
 
@@ -243,7 +243,7 @@ The constraints are not independent features to select casually. Together, they 
 
 | Constraint | Main architectural effect | Main trade-off to remember |
 |---|---|---|
-| Client–server | Separates presentation from server-side data and processing concerns. | Requires a clear interface between the components. |
+| Client-server | Separates presentation from server-side data and processing concerns. | Requires a clear interface between the components. |
 | Stateless | Makes requests independently understandable and reduces server-held client context. | Requests may repeat context that otherwise could be stored in a session. |
 | Cache | Allows eligible responses to be reused, reducing repeated communication. | Reused data can become stale if freshness and validation are handled poorly. |
 | Uniform interface | Simplifies and decouples interactions through consistent semantics. | A generic interface may be less efficient than application-specific operations. |
@@ -265,7 +265,7 @@ The constraints are not independent features to select casually. Together, they 
 ## 9. Quick revision
 
 - **REST has six architectural constraints.**
-- **Five are required:** client–server, stateless, cache, uniform interface and layered system.
+- **Five are required:** client-server, stateless, cache, uniform interface and layered system.
 - **One is optional:** code-on-demand.
 - **Stateless:** every request carries the context required to understand it; the server does not depend on hidden client-session context from earlier requests.
 - **Cache:** responses indicate whether they can be stored and reused.
@@ -281,7 +281,7 @@ Try answering these without looking back at the chapter:
 2. What information allows a cache to decide whether it can reuse a response?
 3. What are the four parts of the uniform-interface constraint?
 4. Why is adding links to a JSON response not automatically sufficient for HATEOAS?
-5. How is the REST layered-system constraint different from a controller–service–repository code structure?
+5. How is the REST layered-system constraint different from a controller-service-repository code structure?
 6. Which REST constraint is optional, and why?
 
 ## References
