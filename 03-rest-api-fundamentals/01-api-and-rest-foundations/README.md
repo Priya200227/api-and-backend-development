@@ -6,7 +6,7 @@
 > 
 >**Purpose:** Understand what an API exposes as a software contract, how clients and services communicate, what REST means as an architectural style, and how resources, URIs, representations, and HTTP fit together.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo]((https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals))
 
 ## Overview
 
@@ -68,7 +68,7 @@ REST is defined by architectural constraints, not by a particular programming la
 >
 > So, architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
 > 
-> *REST is not a collection of coding tips. It is an architectural style defined by constraints* covered in detail - [REST Architectural Constraints](02-rest-architectural-constraints/README.md)
+> *REST is not a collection of coding tips. It is an architectural style defined by constraints* covered in detail - [REST Architectural Constraints](../02-rest-architectural-constraints/README.md)
 
 
 ### REST is
