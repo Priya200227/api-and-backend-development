@@ -67,8 +67,8 @@ REST is defined by architectural constraints, not by a particular programming la
 > An architecture describes how the major components of a software system are organized and how they interact. A constraint is a rule or condition that those components and their interactions must satisfy.
 >
 > So, architectural constraint is a design-level rule that shapes how a software is structured and how its components communicate.
-
-> REST is not a collection of coding tips. It is an architectural style defined by constraints.
+> 
+> *REST is not a collection of coding tips. It is an architectural style defined by constraints* covered in detail - [REST Architectural Constraints](02-rest-architectural-constraints/README.md)
 
 
 ### REST is
