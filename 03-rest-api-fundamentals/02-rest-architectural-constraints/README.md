@@ -30,6 +30,7 @@ The first five are required by Fielding's REST style. Code-on-demand is the only
 ![The six REST architectural constraints: five required constraints and optional code-on-demand](../assets/02-rest-architectural-constraints/01-six-rest-constraints-overview.png)
 
 > [!IMPORTANT]
+> 
 > A system does not become fully RESTful simply because it uses HTTP, JSON, stateless requests or noun-based URLs. REST is defined by the constraints working together. In particular, the uniform-interface constraint includes HATEOAS; it is not just a convention of naming endpoints.
 
 ## 1. Client-server constraint
