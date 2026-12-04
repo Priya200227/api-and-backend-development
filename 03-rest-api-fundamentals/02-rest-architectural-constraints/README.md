@@ -274,17 +274,6 @@ The constraints are not independent features to select casually. Together, they 
 - **Layered system:** components can communicate through intermediaries without knowing the complete system topology.
 - **Code-on-demand:** a server may transfer executable code for the client to run; this is not required.
 
-## 10. Self-check
-
-Try answering these without looking back at the chapter:
-
-1. Why can a REST server store order records but still be stateless?
-2. What information allows a cache to decide whether it can reuse a response?
-3. What are the four parts of the uniform-interface constraint?
-4. Why is adding links to a JSON response not automatically sufficient for HATEOAS?
-5. How is the REST layered-system constraint different from a controller-service-repository code structure?
-6. Which REST constraint is optional, and why?
-
 ## References
 
 ### Primary source
