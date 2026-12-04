@@ -126,7 +126,7 @@ A fresh cached response can be reused without contacting the origin. When it is 
 | Lower latency for cache hits. | Cache rules must respect freshness and validation requirements. |
 | Less network traffic and origin load. | Personal or sensitive responses must not be exposed through an inappropriate shared cache. |
 
-Not every response should be cached. The service and HTTP caching rules determine whether a response may be stored and reused. Detailed cache directives and validators are covered in [HTTP Fundamentals - HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md); REST API performance and caching strategies are expanded in [09 - API Performance and Caching](../09-api-performance-and-caching/README.md).
+Not every response should be cached. The service and HTTP caching rules determine whether a response may be stored and reused. Detailed cache directives and validators are covered in Section 9 - [HTTP Fundamentals - HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md); REST API performance and caching strategies are expanded in [09 - API Performance and Caching](../09-api-performance-and-caching/README.md).
 
 ## 4. Uniform-interface constraint
 
