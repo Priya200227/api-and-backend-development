@@ -276,15 +276,8 @@ The constraints are not independent features to select casually. Together, they 
 
 ## References
 
-### Primary source
-
 - [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: Representational State Transfer](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
-
-### Relevant standards
-
-- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
-- [RFC 8288 - Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html)
 
 ---
 
