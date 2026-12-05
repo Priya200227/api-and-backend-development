@@ -38,7 +38,7 @@ These are related but different steps:
 
 A JSON body can be syntactically valid and still contain an invalid quantity. The API should distinguish these cases so the consumer knows what to fix.
 
-![Request validation flow: parse, validate fields and rules, then process or return an error](../assets/05-validation-and-error-handling/01-validation-flow.svg)
+![Request validation flow: parse, validate fields and rules, then process or return an error](../assets/05-validation-and-error-handling/01-validation-flow.png)
 
 ## 3. Choose an appropriate error status
 
@@ -90,7 +90,7 @@ The standard members have distinct purposes:
 
 Keep the HTTP response status authoritative. Clients should use structured fields for machine decisions rather than trying to interpret the wording of `detail`.
 
-![Problem Details response: status, standard members and field-level extension](../assets/05-validation-and-error-handling/02-problem-details-response.svg)
+![Problem Details response: status, standard members and field-level extension](../assets/05-validation-and-error-handling/02-problem-details-response.png)
 
 ## 5. Error-handling practices
 
