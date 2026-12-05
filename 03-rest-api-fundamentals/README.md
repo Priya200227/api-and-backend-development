@@ -1,7 +1,5 @@
 # REST API Fundamentals
 
-> A practical guide to designing REST-style APIs, from architectural constraints and resource modeling to security, documentation, reliability, and versioning.
-
 > [!NOTE]
 >
 > **Purpose:** Learn how to design and evolve REST-style APIs by applying REST's architectural constraints, modeling resources, choosing suitable HTTP methods, and defining predictable API behaviour before implementing APIs with FastAPI.
