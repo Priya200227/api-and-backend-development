@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (2:05:15–2:11:19: API documentation, OpenAPI, schemas, design-first/code-first and generated tooling).
+> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (2:05:15-2:11:19: API documentation, OpenAPI, schemas, design-first/code-first and generated tooling).
 >
 > **Purpose:** Understand why APIs need clear documentation, what the OpenAPI Specification describes, how schemas document request and response data, and how tools such as Swagger UI and ReDoc present an API to its consumers.
 >
