@@ -240,20 +240,8 @@ Use a custom action only when the behaviour cannot be expressed cleanly through 
 
 ![Resource-oriented path patterns compared with operation-oriented paths](../assets/03-resource-modeling-and-uri-design/06-resource-oriented-path-naming.png)
 
-## 8. A practical URI design checklist
 
-Before finalizing a resource path, ask:
-
-- Does the path identify a domain resource rather than an implementation detail or database table?
-- Is the collection name clear and consistent with the rest of the API?
-- Does an individual resource have a stable identifier?
-- Is a nested path useful because the parent provides real context?
-- Can an important child resource also be addressed without an unnecessarily long ancestor chain?
-- Have mutable values such as usernames or display names been separated from stable identity?
-- Is a relationship being exposed as a resource only when its own data, lifecycle or behaviour justifies it?
-- Are action-oriented paths reserved for operations that do not fit the resource model cleanly?
-
-## 9. Common misconceptions
+## 8. Common misconceptions
 
 | Misconception | Correct understanding |
 |---|---|
@@ -265,7 +253,7 @@ Before finalizing a resource path, ask:
 | REST forbids every verb in a URI. | Prefer resource-oriented paths, but deliberate custom methods can be used for actions that do not fit standard resource operations. |
 | A username is always a good resource ID. | Usernames can change. Prefer a stable identifier when identity must persist. |
 
-## 10. Quick revision
+## 9. Quick revision
 
 - **Resource modeling:** deciding which domain concepts an API exposes as resources.
 - **Entity:** a concept that needs its own identity.
