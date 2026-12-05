@@ -55,9 +55,9 @@ Authorization can be based on roles, attributes or explicit access lists:
 
 | Model | Permission is based on | Example |
 |---|---|---|
-| **RBAC** — Role-Based Access Control | The caller's assigned role | A moderator can remove reported comments. |
-| **ABAC** — Attribute-Based Access Control | Attributes of the caller, resource or context | Only followers can view a private post. |
-| **ACL** — Access Control List | A list of callers allowed to access a resource | Only selected users can view a private story. |
+| **RBAC** - Role-Based Access Control | The caller's assigned role | A moderator can remove reported comments. |
+| **ABAC** - Attribute-Based Access Control | Attributes of the caller, resource or context | Only followers can view a private post. |
+| **ACL** - Access Control List | A list of callers allowed to access a resource | Only selected users can view a private story. |
 
 Whichever model is used, permission checks must happen on the server. Hiding a button in the frontend is not an access-control mechanism.
 
@@ -67,7 +67,7 @@ The following examples are especially relevant when designing resource-oriented 
 
 | Risk | Example | Basic defence |
 |---|---|---|
-| **BOLA** — Broken Object Level Authorization | A caller changes `/orders/42` to `/orders/43` and can read another customer's order. | Check that the caller may access the specific object on every relevant request. |
+| **BOLA** - Broken Object Level Authorization | A caller changes `/orders/42` to `/orders/43` and can read another customer's order. | Check that the caller may access the specific object on every relevant request. |
 | **Broken object-property authorization / mass assignment** | A profile update accepts `"role": "admin"`, or a response exposes a private field. | Allow only approved writable fields and return only fields the caller may read. |
 | **Broken Function Level Authorization** | A normal user calls an admin-only endpoint. | Check permissions for the requested operation, not just whether the caller is logged in. |
 | **Unrestricted resource consumption** | Automated callers repeatedly trigger expensive operations or oversized requests. | Apply rate limits and sensible limits to page sizes, uploads and expensive operations. |
