@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** [REST API Design Like a Senior Engineer](https://youtu.be/BvtIqaiabJA) - By System Design Lab (33:17–34:59: filtering and sorting; 1:04:10–1:12:17: pagination).
+> **Section:** [REST API Design Like a Senior Engineer](https://youtu.be/BvtIqaiabJA) - By System Design Lab (33:17-34:59: filtering and sorting; 1:04:10-1:12:17: pagination).
 >
 > **Purpose:** Learn how to design collection endpoints that let clients filter, sort and retrieve large result sets in manageable pages.
 
