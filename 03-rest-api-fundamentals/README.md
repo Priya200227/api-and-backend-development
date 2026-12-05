@@ -1,4 +1,4 @@
-# 03. REST API Fundamentals
+# REST API Fundamentals
 
 > A practical guide to designing REST-style APIs, from architectural constraints and resource modeling to security, documentation, reliability, and versioning.
 
@@ -15,19 +15,6 @@
 REST (Representational State Transfer) is an architectural style for distributed systems. REST API design organizes interactions around identifiable resources and a consistent interface, commonly implemented using HTTP.
 
 This section moves from the foundations of REST to the practical decisions involved in designing an API that other applications can use reliably. It also introduces selected concerns that arise as APIs grow, such as retries, caching, security, and backward compatibility.
-
-## Learning objectives
-
-After completing this section, you should be able to:
-
-- Explain REST's architectural constraints and why they matter.
-- Identify API resources and design clear, stable URI paths.
-- Apply HTTP methods to collection and individual resources.
-- Design predictable validation and error responses.
-- Add filtering, sorting, and pagination to collection endpoints.
-- Distinguish authentication from authorization and recognize common API security risks.
-- Understand how OpenAPI describes an API.
-- Recognize common approaches to idempotency, retries, caching, and versioning.
 
 ## Learning path
 
@@ -61,8 +48,8 @@ You do not need to master every advanced API concern before starting FastAPI. Le
 
 ## References
 
-- [Roy Fielding — Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [Roy Fielding - Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
 
