@@ -59,7 +59,7 @@ A practical design sequence is:
 
 For example, a mobile feed may need each post's caption, creation time and a small author summary. The API response should be designed around that consumer need rather than returning every column from several database tables.
 
-This does not mean every screen should get a custom endpoint or that every related object must be embedded. It means the contract should have a clear consumer purpose. Detailed response optimization, batching and over-fetching are discussed in [Chapter 09 — API Performance and Caching](../09-api-performance-and-caching/README.md).
+This does not mean every screen should get a custom endpoint or that every related object must be embedded. It means the contract should have a clear consumer purpose. Detailed response optimization, batching and over-fetching are discussed in [Chapter 09 - API Performance and Caching](../09-api-performance-and-caching/README.md).
 
 ## 3. Define the request contract
 
@@ -206,7 +206,7 @@ while the database stores the text in a column named `body`. The service maps be
 
 Do not automatically expose every database column. Internal fields may be implementation details, security-sensitive values, or simply irrelevant to consumers. Equally, do not make an API field change just because an internal column is renamed.
 
-The API contract should change when the externally visible capability or agreement needs to change—not merely because the provider refactors a table or changes an internal data structure. This separation helps consumers and providers evolve independently.
+The API contract should change when the externally visible capability or agreement needs to change-not merely because the provider refactors a table or changes an internal data structure. This separation helps consumers and providers evolve independently.
 
 ## 7. Document each operation consistently
 
@@ -222,7 +222,7 @@ A useful operation-level contract entry should answer these questions:
 | Examples | Representative request and response examples that match the documented schemas. |
 | Compatibility | Any promises about optional fields, deprecation or changes that may affect existing consumers. Detailed evolution is in [Chapter 11](../11-versioning-and-backward-compatibility/README.md). |
 
-An API description format such as OpenAPI can make these details machine-readable, but the specification itself is covered later in [Chapter 12 — API Documentation and OpenAPI](../12-api-documentation-and-openapi/README.md).
+An API description format such as OpenAPI can make these details machine-readable, but the specification itself is covered later in [Chapter 12 - API Documentation and OpenAPI](../12-api-documentation-and-openapi/README.md).
 
 ## 8. Common contract-design mistakes
 
@@ -254,14 +254,14 @@ An API description format such as OpenAPI can make these details machine-readabl
 
 ### Standards and specifications
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) — response semantics and the `Location` header.
-- [RFC 3339 — Date and Time on the Internet: Timestamps](https://www.rfc-editor.org/rfc/rfc3339.html), as updated by [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) — Internet date-time representation and timestamp extensions.
-- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) — machine-readable description of HTTP API operations, parameters, request/response schemas and security requirements.
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) - response semantics and the `Location` header.
+- [RFC 3339 - Date and Time on the Internet: Timestamps](https://www.rfc-editor.org/rfc/rfc3339.html), as updated by [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) - Internet date-time representation and timestamp extensions.
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) - machine-readable description of HTTP API operations, parameters, request/response schemas and security requirements.
 
 ### API design guidance
 
-- [Microsoft — Web API Design Best Practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) — resource representations, consumer needs, response formats and API design guidance.
-- [Microsoft — RESTful Web API Implementation Best Practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation) — separate request/response models from stored data and document the API for consumers.
+- [Microsoft - Web API Design Best Practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) - resource representations, consumer needs, response formats and API design guidance.
+- [Microsoft - RESTful Web API Implementation Best Practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation) - separate request/response models from stored data and document the API for consumers.
 
 ---
 
