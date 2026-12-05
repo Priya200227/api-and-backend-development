@@ -34,7 +34,7 @@ Resource modeling asks:
 - How are the concepts related?
 - Which resources should be addressable independently?
 
-A resource is an API-level abstraction. It is not automatically a database table, database row, Python class or screen in the user interface.
+A resource is an API-level abstraction. It is not automatically a database table, database row, Python class, or screen in the user interface.
 
 ### Do not start by copying database tables
 
