@@ -16,7 +16,7 @@ The contract is the agreement at the API boundary. It describes the information 
 
 This chapter focuses on designing that agreement. It does **not** repeat the HTTP message format, the complete header catalogue, JSON serialization, HTTP method definitions, or the full status-code reference; those topics already have dedicated chapters.
 
-![An API contract separates the consumer-visible agreement from provider internals](../assets/05-api-request-response-contract/01-api-contract-boundary.svg)
+![An API contract separates the consumer-visible agreement from provider internals](../assets/05-api-request-response-contract/01-api-contract-boundary.png)
 
 ## 1. What belongs in an API operation contract?
 
@@ -74,7 +74,7 @@ The request may use several locations for data. Choose each location according t
 | **Headers** | Carry message metadata, representation preferences, credentials or other request context. | `Accept`, `Content-Type`, `Authorization`. |
 | **Body** | Carries the submitted representation or data needed for the requested operation. | A new post's caption and upload reference. |
 
-![Choose request input locations by the role of the data](../assets/05-api-request-response-contract/02-request-contract-data-placement.svg)
+![Choose request input locations by the role of the data](../assets/05-api-request-response-contract/02-request-contract-data-placement.png)
 
 Do not put a value in the body simply because it is data, or in the query simply because it is easy to add. Decide what the value represents and document its role. For detailed header and URI syntax, use the relevant [HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md) and [URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md) chapters.
 
@@ -161,7 +161,7 @@ The contract communicates that a post was created, provides its identifier and d
 
 A response does not always need a body. For example, an API may document `204 No Content` for an operation whose successful result needs no representation. For long-running work, a `202 Accepted` response may provide a job or operation resource that the consumer can check later. The precise status-code semantics are covered in [HTTP Status Codes](../../02-http-fundamentals/04-http-status-codes/README.md).
 
-![A response contract defines the outcome, useful headers and optional representation](../assets/05-api-request-response-contract/03-response-contract-outcomes.svg)
+![A response contract defines the outcome, useful headers and optional representation](../assets/05-api-request-response-contract/03-response-contract-outcomes.png)
 
 ### Keep response fields predictable
 
@@ -181,7 +181,7 @@ A response may refer to related resources in different ways. The appropriate cho
 | **Link/reference** | `"author_url": "/v1/users/user_7"` | The consumer needs a clear way to navigate to the related resource without copying its fields into every response. |
 | **Embedded summary** | `"author": {"id": "user_7", "display_name": "Jane"}` | The consumer routinely needs a small, stable subset of related information with the parent representation. |
 
-![Three ways to represent related data in a response](../assets/05-api-request-response-contract/04-related-data-representation-choices.svg)
+![Three ways to represent related data in a response](../assets/05-api-request-response-contract/04-related-data-representation-choices.png)
 
 Avoid embedding an entire related object by default. That can duplicate data and couple the parent response to fields the consumer may not need. Conversely, returning only an identifier can force extra requests when the consumer always needs a small summary. Choose deliberately and document the shape.
 
@@ -202,7 +202,7 @@ For example, the API may expose:
 
 while the database stores the text in a column named `body`. The service maps between the API representation and its internal data model.
 
-![The API representation maps through application logic to an internal database model](../assets/05-api-request-response-contract/05-api-model-vs-database-model.svg)
+![The API representation maps through application logic to an internal database model](../assets/05-api-request-response-contract/05-api-model-vs-database-model.png)
 
 Do not automatically expose every database column. Internal fields may be implementation details, security-sensitive values, or simply irrelevant to consumers. Equally, do not make an API field change just because an internal column is renamed.
 
