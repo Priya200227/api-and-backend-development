@@ -4,7 +4,7 @@
 >
 > **Purpose:** Understand the six constraints that define REST and the practical role each one plays in how distributed components interact.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
