@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (37:48–39:07: validation errors; 1:02:45–1:03:58: API error handling).
+> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (37:48-39:07: validation errors; 1:02:45-1:03:58: API error handling).
 >
 > **Purpose:** Learn how an API checks incoming data, chooses suitable responses when a request cannot be processed, and returns consistent error details that help consumers correct problems.
 
