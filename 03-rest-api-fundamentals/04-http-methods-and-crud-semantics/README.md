@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Mastering HTTP Methods: A REST API Deep Dive - [By ByteMonk](https://youtu.be/KF-3jtGH6Yk?si=x-aREb0jChuKeqZV) (method use cases); REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (28:52–33:16, 35:06–36:40 and 42:17–43:50).
+> **Section:** Mastering HTTP Methods: A REST API Deep Dive - [By ByteMonk](https://youtu.be/KF-3jtGH6Yk?si=x-aREb0jChuKeqZV) (method use cases); REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (28:52-33:16, 35:06-36:40 and 42:17-43:50).
 >
 > **Purpose:** Learn how to apply HTTP methods to REST resources, map common CRUD operations to collection and item endpoints, and choose between POST, PUT, PATCH, DELETE and resource-oriented actions when designing an API.
 
@@ -12,7 +12,7 @@
 
 > [!NOTE]
 >
-> This chapter focuses on method selection in REST API design. The full HTTP method definitions, safety, idempotency, HEAD, OPTIONS and other protocol details are already covered in [HTTP Fundamentals – HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
+> This chapter focuses on method selection in REST API design. The full HTTP method definitions, safety, idempotency, HEAD, OPTIONS and other protocol details are already covered in [HTTP Fundamentals - HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
 
 In the previous chapter, we designed resources and their URI paths. Now we decide **what a client can do at each resource**.
 
@@ -95,7 +95,7 @@ Content-Type: application/json
 
 The important distinction is not simply “POST creates, PUT updates.” `POST` asks the target resource to process the submitted content according to its semantics. `PUT` asks that the target resource's state be created or replaced with the state defined by the request content.
 
-For the complete normative definitions, see [RFC 9110 – POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) and [RFC 9110 – PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4).
+For the complete normative definitions, see [RFC 9110 - POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) and [RFC 9110 - PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4).
 
 ## 4. PUT or PATCH when changing a resource?
 
@@ -123,7 +123,7 @@ Content-Type: application/merge-patch+json
 
 This is a partial modification example. The API must define the supported patch format and how the server handles omitted, null or invalid fields. `PATCH` does not define one universal JSON body format. Common formats include [JSON Merge Patch (RFC 7396)](https://www.rfc-editor.org/rfc/rfc7396.html) and [JSON Patch (RFC 6902)](https://www.rfc-editor.org/rfc/rfc6902.html).
 
-For the complete HTTP semantics of `PUT` and `PATCH`, including safety, idempotency and conditional requests, refer to [HTTP Fundamentals – HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md). Concurrency protection with ETags and `If-Match` is covered later in [Idempotency, Retries and Concurrency](../08-idempotency-retries-and-concurrency/README.md).
+For the complete HTTP semantics of `PUT` and `PATCH`, including safety, idempotency and conditional requests, refer to [HTTP Fundamentals - HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md). Concurrency protection with ETags and `If-Match` is covered later in [Idempotency, Retries and Concurrency](../08-idempotency-retries-and-concurrency/README.md).
 
 ## 5. When an operation does not fit ordinary CRUD
 
@@ -161,7 +161,7 @@ Some operations are imperative and do not naturally create or modify a separatel
 POST /orders/42:cancel
 ```
 
-This is a design convention, not a universal HTTP requirement. Use custom methods sparingly, keep the target resource clear, document the request and response contract, and use `POST` for operations that change state. Google's [AIP-136 – Custom Methods](https://google.aip.dev/136) provides one formal set of guidelines for this pattern.
+This is a design convention, not a universal HTTP requirement. Use custom methods sparingly, keep the target resource clear, document the request and response contract, and use `POST` for operations that change state. Google's [AIP-136 - Custom Methods](https://google.aip.dev/136) provides one formal set of guidelines for this pattern.
 
 ![Decision guide for choosing a resource operation](../assets/04-http-methods-and-crud-semantics/05-method-selection-decision-guide.png)
 
@@ -203,24 +203,24 @@ When designing an endpoint, work through these questions in order:
 
 ### HTTP standards
 
-- [RFC 9110 – HTTP Semantics, Section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9)
-- [RFC 5789 – PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789.html)
-- [RFC 7396 – JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)
-- [RFC 6902 – JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html)
+- [RFC 9110 - HTTP Semantics, Section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9)
+- [RFC 5789 - PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789.html)
+- [RFC 7396 - JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)
+- [RFC 6902 - JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html)
 
 ### API design guidance
 
-- [Google AIP-121 – Resource-oriented design](https://google.aip.dev/121)
-- [Google AIP-136 – Custom methods](https://google.aip.dev/136)
+- [Google AIP-121 - Resource-oriented design](https://google.aip.dev/121)
+- [Google AIP-136 - Custom methods](https://google.aip.dev/136)
 - [Microsoft REST API Guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md)
 
 ### Related chapters
 
-- [HTTP Fundamentals – HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md) – full HTTP method definitions and properties.
-- [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md) – how to identify resources, collections, items and relationships.
-- [Idempotency, Retries and Concurrency](../08-idempotency-retries-and-concurrency/README.md) – safe retries, idempotency keys and concurrent updates.
+- [HTTP Fundamentals - HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md) - full HTTP method definitions and properties.
+- [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md) - how to identify resources, collections, items and relationships.
+- [Idempotency, Retries and Concurrency](../08-idempotency-retries-and-concurrency/README.md) - safe retries, idempotency keys and concurrent updates.
 
 ---
 
-← Previous [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md) · Next → [API Request–Response Contract](../05-api-request-response-contract/README.md)
+← Previous [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md) · Next → [API Request-Response Contract](../05-api-request-response-contract/README.md)
 
