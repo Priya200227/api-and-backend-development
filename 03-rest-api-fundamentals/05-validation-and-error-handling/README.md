@@ -6,7 +6,7 @@
 >
 > **Purpose:** Learn how an API checks incoming data, chooses suitable responses when a request cannot be processed, and returns consistent error details that help consumers correct problems.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
