@@ -2,9 +2,9 @@
 
 > [!NOTE]
 >
-> **Purpose:** Learn how to apply HTTP methods to REST resources and choose a suitable method for common create, read, update and delete operations.
+> **Purpose:** Learn how to apply HTTP methods to REST resources and choose a suitable method for common create, read, update, and delete operations.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
