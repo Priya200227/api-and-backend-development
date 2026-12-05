@@ -8,6 +8,8 @@
 >
 > **Scope:** This section builds on the general API concepts in [API Fundamentals](../01-api-fundamentals/README.md) and the protocol concepts in [HTTP Fundamentals](../02-http-fundamentals/README.md). It focuses on applying those concepts to REST API design. It does not repeat HTTP message anatomy, the full HTTP method or status-code reference, JSON fundamentals, or URI syntax. Framework-specific implementation is covered later in the FastAPI section.
 
+[← Back to API and Backend Development](https://github.com/Priya200227/api-and-backend-development)
+
 ---
 
 ## Overview
@@ -34,8 +36,8 @@ This section moves from the foundations of REST to the practical decisions invol
 
 ## How to use this section
 
-1. Follow the chapters in order. Chapters 01–08 establish the main REST API design concepts.
-2. Treat Chapters 09–11 as important next-level topics; revisit them while building and improving practical API projects.
+1. Follow the chapters in order. Chapters 01-08 establish the main REST API design concepts.
+2. Treat Chapters 09-11 as important next-level topics; revisit them while building and improving practical API projects.
 3. Use the examples and diagrams to understand the design decisions rather than memorizing endpoint patterns.
 4. Keep the related HTTP and API Fundamentals chapters as references instead of repeating their material here.
 5. Apply these concepts when you begin implementing APIs with Python and FastAPI.
@@ -52,8 +54,3 @@ You do not need to master every advanced API concern before starting FastAPI. Le
 - [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
-
----
-
-[← Back to API and Backend Development](https://github.com/Priya200227/api-and-backend-development)
-
