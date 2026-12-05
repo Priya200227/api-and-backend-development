@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (1:40:22–2:04:59: authentication, authorization and API security).
+> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (1:40:22-2:04:59: authentication, authorization and API security).
 >
 > **Purpose:** Understand how an API identifies callers, decides what they are allowed to access, and protects resources from common authentication and authorization mistakes.
 
