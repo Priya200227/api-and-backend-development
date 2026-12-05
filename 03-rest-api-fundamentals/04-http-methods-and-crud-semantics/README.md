@@ -5,12 +5,14 @@
 > **Section:** Mastering HTTP Methods: A REST API Deep Dive - [By ByteMonk](https://youtu.be/KF-3jtGH6Yk?si=x-aREb0jChuKeqZV) (method use cases); REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (28:52–33:16, 35:06–36:40 and 42:17–43:50).
 >
 > **Purpose:** Learn how to apply HTTP methods to REST resources, map common CRUD operations to collection and item endpoints, and choose between POST, PUT, PATCH, DELETE and resource-oriented actions when designing an API.
->
-> **Scope:** This chapter focuses on method selection in REST API design. The full HTTP method definitions, safety, idempotency, HEAD, OPTIONS and other protocol details are already covered in [HTTP Fundamentals – HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
 
 [← Back to REST API Fundamentals](../README.md)
 
 ## Overview
+
+> [!NOTE]
+>
+> This chapter focuses on method selection in REST API design. The full HTTP method definitions, safety, idempotency, HEAD, OPTIONS and other protocol details are already covered in [HTTP Fundamentals – HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
 
 In the previous chapter, we designed resources and their URI paths. Now we decide **what a client can do at each resource**.
 
