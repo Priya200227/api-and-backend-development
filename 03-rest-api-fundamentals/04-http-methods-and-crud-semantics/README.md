@@ -6,7 +6,7 @@
 >
 > **Purpose:** Learn how to apply HTTP methods to REST resources, map common CRUD operations to collection and item endpoints, and choose between POST, PUT, PATCH, DELETE and resource-oriented actions when designing an API.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
