@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** REST API Design Like a Senior Engineer — [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (37:48–39:07: validation errors; 1:02:45–1:03:58: API error handling).
+> **Section:** REST API Design Like a Senior Engineer - [System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (37:48–39:07: validation errors; 1:02:45–1:03:58: API error handling).
 >
 > **Purpose:** Learn how an API checks incoming data, chooses suitable responses when a request cannot be processed, and returns consistent error details that help consumers correct problems.
 
@@ -12,7 +12,7 @@
 
 An API should not accept every value a client sends. **Validation** checks whether incoming data meets the API's expected format, field rules and business requirements. **Error handling** communicates clearly when a request cannot be completed.
 
-This chapter focuses on the API-design decisions. The full HTTP status-code reference is already covered in [HTTP Fundamentals — Status Codes](../../02-http-fundamentals/04-http-status-codes/README.md), and JSON message structure is covered in [JSON in HTTP APIs](../../02-http-fundamentals/07-json-in-http-apis/README.md).
+This chapter focuses on the API-design decisions. The full HTTP status-code reference is already covered in [HTTP Fundamentals - Status Codes](../../02-http-fundamentals/04-http-status-codes/README.md), and JSON message structure is covered in [JSON in HTTP APIs](../../02-http-fundamentals/07-json-in-http-apis/README.md).
 
 ## 1. What should an API validate?
 
@@ -58,7 +58,7 @@ The boundary between `400` and `422`, or between `409` and `422`, depends on the
 
 A status code tells the client the broad outcome. A structured error body can explain what happened and, where appropriate, identify the field that needs attention.
 
-[RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) defines a standard format. A validation response can look like this:
+[RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) defines a standard format. A validation response can look like this:
 
 ```http
 HTTP/1.1 422 Unprocessable Content
@@ -110,9 +110,9 @@ Keep the HTTP response status authoritative. Clients should use structured field
 
 ## References
 
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) — request error status codes.
-- [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) — standard error response format.
-- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — server-side validation guidance.
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) - request error status codes.
+- [RFC 9457 - Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) - standard error response format.
+- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) - server-side validation guidance.
 
 ---
 
