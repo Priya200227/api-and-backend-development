@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (12:37–14:36: request and response examples; 35:06–37:47: creation response and where request data belongs; 57:58–1:02:44: consumer-first response design, related data and naming conventions; 1:20:37–1:24:44: separation of API, business and database models); REST API Crash Course - [By Caleb Curry](https://youtu.be/qbLc5a9jdXo?si=f9FjraGGjwuY187Y) (API endpoints, consumers and consistent interfaces).
+> **Section:** REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (12:37-14:36: request and response examples; 35:06-37:47: creation response and where request data belongs; 57:58-1:02:44: consumer-first response design, related data and naming conventions; 1:20:37-1:24:44: separation of API, business and database models); REST API Crash Course - [By Caleb Curry](https://youtu.be/qbLc5a9jdXo?si=f9FjraGGjwuY187Y) (API endpoints, consumers and consistent interfaces).
 >
 > **Purpose:** Learn how to define the inputs, outputs, data shapes and expected outcomes that consumers can rely on for each REST operation. Design request and response contracts around consumer needs, keep public API representations separate from internal database models, and make field names and meanings consistent.
 
