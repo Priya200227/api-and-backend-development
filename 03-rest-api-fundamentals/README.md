@@ -32,14 +32,6 @@ This section moves from the foundations of REST to the practical decisions invol
 | 10 | [API Performance and Caching](10-api-performance-and-caching/README.md) | How can APIs reduce repeated work, unnecessary requests, and excess data transfer? |
 | 11 | [Versioning and Backward Compatibility](11-versioning-and-backward-compatibility/README.md) | How can an API evolve without unexpectedly breaking existing clients? |
 
-## How to use this section
-
-1. Follow the chapters in order. Chapters 01-08 establish the main REST API design concepts.
-2. Treat Chapters 09-11 as important next-level topics; revisit them while building and improving practical API projects.
-3. Use the examples and diagrams to understand the design decisions rather than memorizing endpoint patterns.
-4. Keep the related HTTP and API Fundamentals chapters as references instead of repeating their material here.
-5. Apply these concepts when you begin implementing APIs with Python and FastAPI.
-
 ## API-wide consistency checklist
 
 A well-designed API should behave predictably across all its endpoints.
@@ -67,6 +59,14 @@ Refer to the relevant chapters for details:
 - [API Documentation and OpenAPI](08-api-documentation-and-openapi/README.md)
 - [Versioning and Backward Compatibility](11-versioning-and-backward-compatibility/README.md)
   
+## How to use this section
+
+1. Follow the chapters in order. Chapters 01-08 establish the main REST API design concepts.
+2. Treat Chapters 09-11 as important next-level topics; revisit them while building and improving practical API projects.
+3. Use the examples and diagrams to understand the design decisions rather than memorizing endpoint patterns.
+4. Keep the related HTTP and API Fundamentals chapters as references instead of repeating their material here.
+5. Apply these concepts when you begin implementing APIs with Python and FastAPI.
+
 ## How this connects to FastAPI
 
 REST Fundamentals focuses on **what to design and why**. FastAPI focuses on **how to implement that design in Python**. The concepts in this section will later connect to FastAPI routes, request and response models, Pydantic validation, dependencies, security, and generated OpenAPI documentation.
