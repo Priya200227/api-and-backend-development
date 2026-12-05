@@ -122,6 +122,8 @@ There is no single best strategy for every endpoint. Choose based on how clients
 - **Cursor:** continues from a server-issued position; useful for feeds, but does not jump to arbitrary page numbers.
 - Always use a stable order and apply **filter → sort → paginate**.
 
+> [!NOTE]
+>
 > **FastAPI connection:** Later, values such as `limit`, `offset`, `cursor`, filters and sort options will become typed query parameters. FastAPI helps declare and validate those inputs; the application and data layer implement the actual query and pagination logic.
 
 ## References
