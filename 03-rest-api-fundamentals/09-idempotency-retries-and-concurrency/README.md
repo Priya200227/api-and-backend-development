@@ -53,7 +53,7 @@ The server records the key with enough context to recognize the operation and it
 3. Same key with a different request: reject it rather than treating it as the original action.
 4. Same key while the first request is still running: return a documented in-progress/conflict response or otherwise coordinate the duplicate.
 
-![Idempotency key prevents duplicate effects when a request is retried](../assets/09-idempotency-retries-and-concurrency/01-idempotency-key-and-retry-flow.svg)
+![Idempotency key prevents duplicate effects when a request is retried](../assets/09-idempotency-retries-and-concurrency/01-idempotency-key-and-retry-flow.png)
 
 **Design points:** keys should be unique per logical action, scoped to the caller and operation, and retained for a documented period. The API should explain its key format, expiry and duplicate-request behaviour. A key does not provide protection unless the server actually implements and documents this behaviour. The current IETF draft suggests `422 Unprocessable Content` when a key is reused with a different request fingerprint and `409 Conflict` while the original request is still running; these are draft recommendations, not universal API behaviour.
 
@@ -103,7 +103,7 @@ Content-Type: application/json
 
 The server applies the update only if the current representation still matches `"v7"`. If another client has already changed it, the condition fails and the server responds with `412 Precondition Failed`. The client should fetch the latest representation, reconcile its change and submit an updated request. Treat the ETag as an opaque validator: `"v7"` is only an example, not a required numbering format.
 
-![ETag and If-Match prevent one client from overwriting a newer update](../assets/09-idempotency-retries-and-concurrency/02-etag-if-match-prevent-lost-updates.svg)
+![ETag and If-Match prevent one client from overwriting a newer update](../assets/09-idempotency-retries-and-concurrency/02-etag-if-match-prevent-lost-updates.png)
 
 Related status codes:
 
