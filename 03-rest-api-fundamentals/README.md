@@ -40,6 +40,33 @@ This section moves from the foundations of REST to the practical decisions invol
 4. Keep the related HTTP and API Fundamentals chapters as references instead of repeating their material here.
 5. Apply these concepts when you begin implementing APIs with Python and FastAPI.
 
+## API-wide consistency checklist
+
+A well-designed API should behave predictably across all its endpoints.
+Follow consistent conventions when designing new resources and operations.
+
+| Area | Convention |
+|---|---|
+| Resource naming | Use clear, consistent resource names and collection/item URI patterns. |
+| HTTP methods | Use methods according to their intended semantics: GET, POST, PUT, PATCH and DELETE. |
+| Path and query parameters | Use paths to identify resources and query parameters to filter, sort and paginate collections. |
+| Request and response fields | Use consistent property naming and keep field meanings and data types predictable. |
+| Date and time | Use a consistent, documented format, such as RFC 3339 timestamps with time-zone information. |
+| Pagination | Follow the same query parameter names and response structure across collection endpoints. |
+| Status codes and errors | Return meaningful HTTP status codes and a consistent error structure. |
+| API documentation | Keep OpenAPI documentation aligned with the actual API behaviour. |
+
+Use this checklist when adding new endpoints. These are API design conventions,
+not additional REST architectural constraints.
+
+Refer to the relevant chapters for details:
+- [Resource Modeling and URI Design](03-resource-modeling-and-uri-design/README.md)
+- [HTTP Methods and CRUD Semantics](04-http-methods-and-crud-semantics/README.md)
+- [Validation and Error Handling](05-validation-and-error-handling/README.md)
+- [Collection Queries and Pagination](06-collection-queries-and-pagination/README.md)
+- [API Documentation and OpenAPI](08-api-documentation-and-openapi/README.md)
+- [Versioning and Backward Compatibility](11-versioning-and-backward-compatibility/README.md)
+  
 ## How this connects to FastAPI
 
 REST Fundamentals focuses on **what to design and why**. FastAPI focuses on **how to implement that design in Python**. The concepts in this section will later connect to FastAPI routes, request and response models, Pydantic validation, dependencies, security, and generated OpenAPI documentation.
