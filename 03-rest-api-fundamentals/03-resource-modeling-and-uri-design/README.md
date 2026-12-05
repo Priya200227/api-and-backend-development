@@ -2,9 +2,9 @@
 
 > [!NOTE]
 >
-> **Purpose:** Learn how to identify the resources an API should expose and give them clear, stable and consistent URI paths.
+> **Purpose:** Learn how to identify the resources an API should expose and give them clear, stable, and consistent URI paths.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
