@@ -27,7 +27,7 @@ This chapter applies method semantics to REST resource design. It is not a secon
 
 Start by identifying the resource the client wants to interact with. Then select the method whose standardized semantics match the intended operation.
 
-![HTTP methods applied to collection and item resources](../assets/04-http-methods-and-crud-semantics/01-methods-on-collection-and-item-resources.svg)
+![HTTP methods applied to collection and item resources](../assets/04-http-methods-and-crud-semantics/01-methods-on-collection-and-item-resources.png)
 
 For a simple orders API, the same resource model supports these operations:
 
@@ -59,7 +59,7 @@ Do not mechanically translate `INSERT`, `SELECT`, `UPDATE` and `DELETE` SQL stat
 
 The key design question is **who chooses the URI of the new resource?**
 
-![POST versus PUT when creating a resource](../assets/04-http-methods-and-crud-semantics/02-post-versus-put-resource-creation.svg)
+![POST versus PUT when creating a resource](../assets/04-http-methods-and-crud-semantics/02-post-versus-put-resource-creation.png)
 
 ### POST to a collection
 
@@ -99,7 +99,7 @@ For the complete normative definitions, see [RFC 9110 – POST](https://www.rfc-
 
 Both methods can change a resource, but their request contracts are different.
 
-![PUT replacement compared with PATCH partial modification](../assets/04-http-methods-and-crud-semantics/03-put-versus-patch-contract.svg)
+![PUT replacement compared with PATCH partial modification](../assets/04-http-methods-and-crud-semantics/03-put-versus-patch-contract.png)
 
 | Design question | `PUT` | `PATCH` |
 |---|---|---|
@@ -127,7 +127,7 @@ For the complete HTTP semantics of `PUT` and `PATCH`, including safety, idempote
 
 Not every user action maps neatly to creating, reading, replacing or deleting a main resource. Do not immediately invent an action endpoint. First ask whether the action creates or changes a meaningful resource or relationship.
 
-![Resource-oriented actions and custom action endpoints](../assets/04-http-methods-and-crud-semantics/04-resource-actions-and-custom-methods.svg)
+![Resource-oriented actions and custom action endpoints](../assets/04-http-methods-and-crud-semantics/04-resource-actions-and-custom-methods.png)
 
 ### Prefer a resource when the action creates a meaningful thing
 
@@ -161,7 +161,7 @@ POST /orders/42:cancel
 
 This is a design convention, not a universal HTTP requirement. Use custom methods sparingly, keep the target resource clear, document the request and response contract, and use `POST` for operations that change state. Google's [AIP-136 – Custom Methods](https://google.aip.dev/136) provides one formal set of guidelines for this pattern.
 
-![Decision guide for choosing a resource operation](../assets/04-http-methods-and-crud-semantics/05-method-selection-decision-guide.svg)
+![Decision guide for choosing a resource operation](../assets/04-http-methods-and-crud-semantics/05-method-selection-decision-guide.png)
 
 ## 6. A practical method-selection workflow
 
