@@ -49,6 +49,7 @@ You do not need to master every advanced API concern before starting FastAPI. Le
 ## References
 
 - [Roy Fielding - Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
+- [Postman Blog](https://blog.postman.com/rest-api-examples/?utm_campaign=global_growth_user_fy26q4_ytbftrad&utm_medium=social_sharing&utm_source=youtube&utm_content=23009)
 - [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
