@@ -38,7 +38,7 @@ A resource is an API-level abstraction. It is not automatically a database table
 
 A database schema describes how data is stored. An API resource model describes the concepts and relationships that consumers need to work with. They influence each other, but they do not have to be identical.
 
-For example, a database might split a user's profile across `users`, `user_settings` and `user_photos` tables. The API may still expose one `users/{user_id}` resource, with a separate photo resource only when photos have an independent lifecycle or need their own access rules.
+For example, a database might split a user's profile across `users`, `user_settings,` and `user_photos` tables. The API may still expose one `users/{user_id}` resource, with a separate photo resource only when photos have an independent lifecycle or need their own access rules.
 
 ## 2. Start with the domain: entities, attributes and relationships
 
@@ -78,7 +78,7 @@ A **relationship** describes how entities are connected.
 
 A relationship does not always need its own resource. Consider whether the relationship has data or behaviour of its own. If a like records `created_at`, can be independently removed, or has its own permissions or lifecycle, modelling it as a resource can make sense. If it is only a simple association, exposing a separate full resource may add unnecessary complexity.
 
-![Classifying domain concepts as entities, attributes and relationships](../assets/03-resource-modeling-and-uri-design/02-entities-attributes-and-relationships.svg)
+![Classifying domain concepts as entities, attributes and relationships](../assets/03-resource-modeling-and-uri-design/02-entities-attributes-and-relationships.png)
 
 ## 3. Build a resource model from the application
 
@@ -92,7 +92,7 @@ Use this repeatable workflow:
 6. **Assign stable identifiers:** Choose identifiers that do not change when descriptive fields change.
 7. **Design URI paths:** Define collection, item and nested paths for the resources consumers need to access.
 
-![Resource modeling workflow from domain concepts to URI paths](../assets/03-resource-modeling-and-uri-design/01-resource-modeling-workflow.svg)
+![Resource modeling workflow from domain concepts to URI paths](../assets/03-resource-modeling-and-uri-design/01-resource-modeling-workflow.png)
 
 ### Example: a photo-sharing application
 
@@ -108,7 +108,7 @@ Imagine the application supports user profiles, posts, comments, likes and follo
 | Like | Relationship; sometimes a resource | It connects a user and a post. A timestamp or independent lifecycle can justify treating the like as a resource. |
 | Follow | Relationship; sometimes a resource | It connects two users and may have its own status or creation time. |
 
-![Example resource model for users, posts, comments, likes and follows](../assets/03-resource-modeling-and-uri-design/03-photo-sharing-resource-model.svg)
+![Example resource model for users, posts, comments, likes and follows](../assets/03-resource-modeling-and-uri-design/03-photo-sharing-resource-model.png)
 
 The resource model is a view of the API domain. It is not a required database schema. A many-to-many relationship may be implemented through a join table, but API consumers do not need to know that storage detail.
 
@@ -169,7 +169,7 @@ Plural nouns are a widely used API design convention, not a special requirement 
 
 This chapter focuses on the resource paths. Query parameters can further shape a collection request (for example, choosing a filter or sort order), but they do not usually define a different resource. That topic is covered in [Collection Queries and Pagination](../07-collection-queries-and-pagination/README.md).
 
-![Collection and item resource URI patterns](../assets/03-resource-modeling-and-uri-design/04-collection-item-uri-patterns.svg)
+![Collection and item resource URI patterns](../assets/03-resource-modeling-and-uri-design/04-collection-item-uri-patterns.png)
 
 ## 6. Model relationships with nested resource paths
 
@@ -217,7 +217,7 @@ Shorter path when the comment is independently identified:
 
 There is no universal REST rule that limits a URI to one nested level. Treat shallow nesting as a design guideline: include the parent when it provides useful scope or context, but give an independently addressable resource a stable path of its own.
 
-![Nested collections and direct item resource paths](../assets/03-resource-modeling-and-uri-design/05-nested-and-canonical-resource-paths.svg)
+![Nested collections and direct item resource paths](../assets/03-resource-modeling-and-uri-design/05-nested-and-canonical-resource-paths.png)
 
 ## 7. Name paths after resources, not routine operations
 
@@ -238,7 +238,7 @@ This is a design convention, not an absolute ban on verbs in every URI. The mean
 
 Use a custom action only when the behaviour cannot be expressed cleanly through the normal resource model. Prefer a resource or relationship model when the action creates or changes a meaningful piece of domain state. Google AIP-136 documents one established custom-method pattern; other API styles may choose different conventions.
 
-![Resource-oriented path patterns compared with operation-oriented paths](../assets/03-resource-modeling-and-uri-design/06-resource-oriented-path-naming.svg)
+![Resource-oriented path patterns compared with operation-oriented paths](../assets/03-resource-modeling-and-uri-design/06-resource-oriented-path-naming.png)
 
 ## 8. A practical URI design checklist
 
@@ -289,5 +289,5 @@ Before finalizing a resource path, ask:
 
 ---
 
-Next → [HTTP Methods and CRUD Semantics](../04-http-methods-and-crud-semantics/README.md)
+← Previous [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md) · Next → [HTTP Methods and CRUD Semantics](../04-http-methods-and-crud-semantics/README.md)
 
