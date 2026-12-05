@@ -2,184 +2,87 @@
 
 > [!NOTE]
 >
-> **Section:** 9 Must-Know REST API Design Principles - [By ByteMonk](https://youtu.be/pJ83mmqcvoQ?si=gPtItpGSWgbWlPe2) , REST API Design Like a Senior Engineer - [By System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT)
->
-> **Purpose:** Understand the six architectural constraints that define REST, why each one exists, how they shape resource interactions and system architecture, and the benefits and trade-offs they introduce.
+> **Purpose:** Understand the six constraints that define REST and the practical role each one plays in how distributed components interact.
 
-[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
+[← Back to REST API Fundamentals](../README.md)
 
 ## Overview
 
-REST (Representational State Transfer) is an architectural style defined by a set of constraints. These constraints shape how components interact in a distributed system. They are not a checklist of coding conventions or a particular framework configuration.
+REST is an architectural style defined by six constraints. The first five are required; **code-on-demand is optional**.
 
-> [!IMPORTANT]
->
-> An *architectural constraint* is a design-level rule that shapes how a software is structured and how its components communicate.
-
-Roy T. Fielding derives REST by combining architectural styles and adding constraints that support scalability, visibility, reliability, independent evolution, and efficient interaction across the Web. The six constraints are:
-
-1. Client-server
+1. Client–server
 2. Stateless
 3. Cache
 4. Uniform interface
 5. Layered system
-6. Code-on-demand - **optional**
-
-The first five are required by Fielding's REST style. Code-on-demand is the only optional constraint. The uniform interface also contains four specific interface constraints, including hypermedia as the engine of application state (HATEOAS).
+6. Code-on-demand (optional)
 
 ![The six REST architectural constraints: five required constraints and optional code-on-demand](../assets/02-rest-architectural-constraints/01-six-rest-constraints-overview.png)
 
-> [!IMPORTANT]
-> 
-> A system does not become fully RESTful simply because it uses HTTP, JSON, stateless requests or noun-based URLs. REST is defined by the constraints working together. In particular, the uniform-interface constraint includes HATEOAS; it is not just a convention of naming endpoints.
+These are architectural rules, not a checklist of framework settings. Using HTTP, JSON or noun-based paths does not by itself make an API RESTful.
 
-## 1. Client-server constraint
+## 1. Client–server
 
-The client-server constraint separates **user-interface concerns** from **data-storage and server-side processing concerns**.
+The client–server constraint separates user-interface concerns from server-side data and application responsibilities.
 
-- The **client** handles the user-facing experience and initiates requests.
-- The **server** exposes resources and handles the data and application responsibilities behind the interface.
-- The client does not need to know how the server stores or processes its data. The server does not need to know how the client presents that data.
+- A client handles the user-facing experience and initiates requests.
+- A server exposes resources and processes requests.
+- Both can evolve independently as long as they continue to follow the agreed interface.
 
-This separation allows clients and servers to evolve independently. For example, a web application and a mobile application can use the same API while maintaining different user interfaces.
+A web app and a mobile app, for example, can use the same API while presenting different user experiences.
 
-### Why this constraint matters
+The general client–server model is covered in [API Fundamentals](../../01-api-fundamentals/03-client-server-architecture/README.md). Here, the important point is that this separation is one of REST's required constraints.
 
-| Benefit | Explanation |
-|---|---|
-| **Separation of concerns** | Presentation logic is separated from data and service responsibilities. |
-| **Independent evolution** | The client and server can be changed separately when the API contract remains compatible. |
-| **Client portability** | Different clients can consume the same service. |
-| **Server simplicity** | The server does not need to implement every presentation concern of every client. |
+## 2. Stateless
 
-This builds on the general client-server model introduced in [01 - API and REST Foundations](../01-api-and-rest-foundations/README.md). Here, the important point is that this separation is one of REST's architectural constraints, not merely a common way to deploy an application.
+**Each request must contain the information needed to understand and process it.** The server must not depend on hidden client-session context retained from previous requests.
 
-## 2. Stateless constraint
-
-**Every request must contain the information required to understand and process it.** The server must not depend on hidden client-specific session context retained from previous requests.
-
-For example, a request to retrieve an order should identify the target order and include the request context required by the service. The server should not need to remember what the client requested in an earlier interaction to understand the current request.
+For example, a request to retrieve an order identifies the order and carries the context required by the service:
 
 ```http
 GET /v1/orders/42 HTTP/1.1
-Host: api.example.com
-Accept: application/json
 Authorization: Bearer <access-token>
+Accept: application/json
 ```
 
-A later request is independently understandable. It might be handled by a different server instance without needing a session record held by the previous instance.
+The server can understand this request independently of an earlier request.
 
 ![In a stateless interaction, each request carries its own context while resource data can remain stored on the server](../assets/02-rest-architectural-constraints/02-stateless-request-context.png)
 
-### Stateless does not mean the server stores no data
+**Stateless does not mean the server stores no data.** The server can store orders, products and user profiles. The constraint concerns hidden client-specific interaction state between requests.
 
-This distinction is essential:
+A cookie or token does not automatically determine whether an API is stateless. What matters is whether the server relies on previously stored client-session context to understand the next request.
 
-| State type | Example | Is it allowed? |
-|---|---|---|
-| **Resource state** | An order record, product details or a user's saved profile in a database. | Yes. The server can store and manage resource state. |
-| **Client/session interaction state** | A server-side session record that remembers which step a particular client reached and is required to interpret its next request. | This conflicts with the strict REST stateless constraint. |
-| **Request context** | The target URI, method, headers, credentials and any representation needed for the current operation. | The request carries the information needed to process it. |
+## 3. Cache
 
-A cookie or token does not automatically make an API stateful or stateless. What matters is whether the server must rely on hidden, previously stored client-session context. For example, an opaque session ID that points to a server-side session record is a common stateful pattern. A credential sent with each request can be compatible with stateless interaction, provided the request is independently understandable.
-
-### Benefits and trade-offs
-
-**Benefits:** requests can be understood independently, partial failures are easier to recover from, and servers do not need to retain per-client interaction context between requests. This can simplify scaling across multiple server instances.
-
-**Trade-off:** requests may repeat information that could otherwise have been kept in a server-side session, increasing the amount of data transferred. Clients also have more responsibility for maintaining their application state.
-
-## 3. Cache constraint
-
-A response should indicate whether it can be reused by a cache. If a response is cacheable, a client cache or an intermediary cache can reuse it for a later equivalent request instead of always contacting the origin server.
-
-A cache can exist in a browser, a reverse proxy or a content delivery network (CDN). Caching can reduce repeated network communication, response latency and load on the origin service.
-
-### A simple HTTP example
-
-A public product catalogue might return:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-Cache-Control: public, max-age=60
-ETag: "catalog-v4"
-
-{"products": [{"id": 42, "name": "Keyboard"}]}
-```
-
-In this example:
-
-- `Cache-Control: public` indicates that a shared cache may store the response, subject to HTTP caching rules.
-- `max-age=60` gives the response a freshness lifetime of 60 seconds.
-- `ETag` is a validator that can help a cache check whether a stored representation is still current.
-
-A fresh cached response can be reused without contacting the origin. When it is no longer fresh, a cache may validate it with the origin before deciding whether it can reuse the stored response.
-
-![A cache checks for a reusable response, contacts the origin on a miss or when validation is needed, and reuses eligible responses](../assets/02-rest-architectural-constraints/03-cacheable-responses.png)
-
-### Benefits and trade-offs
-
-| Benefit | Trade-off / risk |
-|---|---|
-| Fewer repeated requests reach the origin. | A cached response can become stale. |
-| Lower latency for cache hits. | Cache rules must respect freshness and validation requirements. |
-| Less network traffic and origin load. | Personal or sensitive responses must not be exposed through an inappropriate shared cache. |
-
-Not every response should be cached. The service and HTTP caching rules determine whether a response may be stored and reused. Detailed cache directives and validators are covered in Section 9 - [HTTP Fundamentals - HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md); REST API performance and caching strategies are expanded in [09 - API Performance and Caching](../09-api-performance-and-caching/README.md).
-
-## 4. Uniform-interface constraint
-
-The **uniform interface** is the central constraint that distinguishes REST from many other network-based architectural styles. It gives clients and servers a consistent way to interact with resources, regardless of how those resources are implemented internally.
-
-A uniform interface improves decoupling and visibility: clients can interact through a shared set of interface semantics rather than needing a different custom operation for every server implementation. The trade-off is that a generic interface may be less optimized for a specific application than a purpose-built RPC interface.
-
-Fielding describes four parts of the uniform interface:
-
-![The four parts of the REST uniform interface](../assets/02-rest-architectural-constraints/04-uniform-interface-four-parts.png)
-
-### 4.1 Identification of resources
-
-Each resource involved in an interaction is identified by a resource identifier, commonly a URI in web systems.
+Responses should indicate whether they can be reused by a cache. Eligible responses can be reused by a browser cache, proxy or CDN instead of repeatedly contacting the origin server.
 
 For example:
 
-```text
-/v1/books/42
+```http
+Cache-Control: public, max-age=60
 ```
 
-This identifies the book resource. The identifier refers to the conceptual resource, not to a particular database table or row. Resource modeling and URI design are covered in [03 - Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md).
+This allows a shared cache to store the response for reuse while it is fresh, subject to HTTP caching rules.
 
-### 4.2 Manipulation of resources through representations
+Caching can reduce repeated requests and improve response times, but an unsuitable cached response can be stale or expose data to the wrong users.
 
-Clients interact with resources by exchanging **representations** of their state. A representation is a transferable description of a resource; it is not the server's internal object or database record.
+Detailed cache headers are covered in [HTTP Fundamentals - HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md). API-level performance and caching are covered later in [API Performance and Caching](../10-api-performance-and-caching/README.md).
 
-For example, a client may receive a JSON representation of a book, or send a representation describing the intended state of a resource. The server interprets the request and applies the corresponding change according to the interface semantics.
+## 4. Uniform interface
 
-The exact representation format is not fixed by REST. JSON is common, but other media types can be used when supported.
+The uniform interface gives clients and servers a consistent way to interact with resources. Fielding describes four parts:
 
-### 4.3 Self-descriptive messages
+| Part | Meaning |
+|---|---|
+| **Resource identification** | Each resource involved in an interaction is identified, commonly by a URI. |
+| **Manipulation through representations** | Clients exchange representations to read or request changes to resource state. |
+| **Self-descriptive messages** | Messages carry the information needed to interpret them, using defined methods, status codes, fields and media types. |
+| **HATEOAS** | Responses provide hypermedia controls that help clients discover relevant next actions or state transitions. |
 
-A message must carry enough information for its recipient to understand how to process it, without relying on hidden context from an earlier exchange.
+![The four parts of the REST uniform interface](../assets/02-rest-architectural-constraints/04-uniform-interface-four-parts.png)
 
-In an HTTP-based API, relevant information can include:
-
-- The request method and target URI.
-- Message fields such as `Content-Type` and `Accept`.
-- The response status code.
-- The representation's media type and other applicable metadata.
-
-For example, `Content-Type: application/json` identifies the format of a JSON request body. A response status such as `200 OK` or `404 Not Found` communicates the result according to HTTP semantics.
-
-This does not mean every message must repeat a complete API manual. It means the message uses defined semantics and metadata so the recipient can interpret it correctly. Message structure and field semantics are covered in [05 - API Request-Response Contract](../05-api-request-response-contract/README.md) and [HTTP Fundamentals - HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md).
-
-### 4.4 Hypermedia as the engine of application state (HATEOAS)
-
-**HATEOAS** means **Hypermedia as the Engine of Application State**.
-
-A server's response provides links or other hypermedia controls that indicate relevant next actions or state transitions. The client follows the controls supplied by the server instead of depending entirely on hard-coded assumptions about the next URI in a workflow.
-
-For example, an order representation might expose links such as:
+A simple hypermedia-style response might include links:
 
 ```json
 {
@@ -187,99 +90,51 @@ For example, an order representation might expose links such as:
   "status": "processing",
   "_links": {
     "self": {"href": "/v1/orders/42"},
-    "payment": {"href": "/v1/orders/42/payment"},
-    "cancellation": {"href": "/v1/orders/42/cancellation"}
+    "payment": {"href": "/v1/orders/42/payment"}
   }
 }
 ```
 
-This is an illustrative hypermedia-style representation. In a real implementation, the media type and link-relation semantics must define what those links mean and how the client can use them. Simply adding arbitrary URLs to a JSON object does not, by itself, establish HATEOAS.
+This is illustrative: links need defined meanings and relation semantics. Merely adding arbitrary URLs to JSON does not automatically implement HATEOAS.
 
-HATEOAS is part of the uniform-interface constraint in Fielding's REST definition. It is not the optional sixth constraint; **code-on-demand** is optional.
+HATEOAS is part of the uniform interface; it is not the optional sixth constraint. Code-on-demand is optional.
 
-## 5. Layered-system constraint
+For resource identification, see [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md). HTTP message and field details are covered in [HTTP Request and Response](../../02-http-fundamentals/02-http-request-response/README.md) and [HTTP Headers](../../02-http-fundamentals/05-http-headers/README.md).
 
-A REST architecture can be composed of multiple layers. A component interacts with the layer immediately in front of it and does not need to know the full internal structure beyond that layer.
+## 5. Layered system
 
-A request might travel through:
+A REST system can include intermediaries between the client and the origin service. The client does not need to know the complete internal topology.
 
-1. A client.
-2. An edge cache or CDN.
-3. An API gateway or proxy.
-4. A reverse proxy or load balancer.
-5. The origin API service.
-
-The client uses the API interface without needing to know which intermediaries are involved or how the origin service is deployed.
+A request may pass through a CDN, cache, API gateway, proxy or load balancer before reaching the origin service.
 
 ![A layered REST system can route requests through intermediaries before they reach the origin service](../assets/02-rest-architectural-constraints/05-layered-system-intermediaries.png)
 
-### Why use layers?
+This can support caching, routing, security controls and separation of responsibilities. Additional layers can also introduce latency and operational complexity.
 
-- **Scalability:** intermediaries can distribute requests across multiple origin instances.
-- **Caching:** shared caches can reuse eligible responses for multiple clients.
-- **Security:** gateways and proxies can enforce policies at system boundaries.
-- **Encapsulation:** intermediaries can hide or adapt legacy services and internal deployment details.
+**Do not confuse this with internal code layers** such as controller, service and repository. The REST constraint concerns how distributed components interact through intermediaries.
 
-**Important distinction:** The layered-system constraint is about the structure of interacting components and intermediaries in the distributed system. An application's internal `controller → service → repository` code organization is a separate software-design pattern; using those three code layers alone does not satisfy the REST layered-system constraint.
+## 6. Code-on-demand (optional)
 
-The trade-off is that additional intermediaries can introduce processing overhead, latency and operational complexity.
+Code-on-demand allows a server to extend a client's functionality by transferring executable code that the client can run. A familiar example is a browser downloading and executing JavaScript.
 
-## 6. Code-on-demand constraint (optional)
+This constraint is optional. Receiving JSON data is not code-on-demand; the transferred content must be executable code.
 
-Code-on-demand allows a server to extend a client's functionality by transferring executable code that the client can run.
+## Quick revision
 
-A familiar web example is a browser downloading a JavaScript file from a server and executing it to add behaviour to a page. The client does not need to have every piece of that functionality built into its original installation.
-
-![Code-on-demand lets a server deliver executable code that extends the client's capabilities](../assets/02-rest-architectural-constraints/06-code-on-demand-optional.png)
-
-### Why is it optional?
-
-Downloading executable code can make clients simpler and allow functionality to evolve after the client has been deployed. However, it reduces visibility into what the client will execute and introduces additional trust and security considerations.
-
-A REST system can satisfy the REST constraints without using code-on-demand. Receiving JSON data is not code-on-demand: the transferred content must be executable code that the client runs.
-
-## 7. How the constraints work together
-
-The constraints are not independent features to select casually. Together, they shape an architecture in which clients and servers are separated, requests are independently understandable, responses can be cached, interactions use a uniform interface, and intermediaries can participate without requiring every component to understand the entire system.
-
-| Constraint | Main architectural effect | Main trade-off to remember |
-|---|---|---|
-| Client-server | Separates presentation from server-side data and processing concerns. | Requires a clear interface between the components. |
-| Stateless | Makes requests independently understandable and reduces server-held client context. | Requests may repeat context that otherwise could be stored in a session. |
-| Cache | Allows eligible responses to be reused, reducing repeated communication. | Reused data can become stale if freshness and validation are handled poorly. |
-| Uniform interface | Simplifies and decouples interactions through consistent semantics. | A generic interface may be less efficient than application-specific operations. |
-| Layered system | Enables intermediaries for caching, routing, security and encapsulation. | Additional layers can add latency and complexity. |
-| Code-on-demand (optional) | Lets servers extend client capabilities after deployment. | Downloaded executable code reduces visibility and requires trust. |
-
-## 8. Common misconceptions
-
-| Misconception | Correct understanding |
+| Constraint | Remember |
 |---|---|
-| “Stateless means the server stores no data.” | Resource data can be stored on the server. Statelessness concerns hidden client-session context between requests. |
-| “A token automatically makes an API stateless.” | The architecture matters. A token that points to server-held session context can still require state between requests. |
-| “Caching means every response should be stored.” | Responses must be eligible for reuse; private, sensitive, changing or explicitly non-cacheable responses need suitable controls. |
-| “Uniform interface just means using GET, POST, PUT and DELETE.” | It has four parts: resource identification, manipulation through representations, self-descriptive messages and HATEOAS. |
-| “Any links in JSON mean HATEOAS.” | Hypermedia controls need defined relation semantics that clients can use to discover state transitions. |
-| “A layered application automatically satisfies REST's layered-system constraint.” | The REST constraint concerns component interactions and intermediaries, not merely internal code modules. |
-| “Every REST API must use code-on-demand.” | Code-on-demand is optional. |
-
-## 9. Quick revision
-
-- **REST has six architectural constraints.**
-- **Five are required:** client-server, stateless, cache, uniform interface and layered system.
-- **One is optional:** code-on-demand.
-- **Stateless:** every request carries the context required to understand it; the server does not depend on hidden client-session context from earlier requests.
-- **Cache:** responses indicate whether they can be stored and reused.
-- **Uniform interface:** resource identification, manipulation through representations, self-descriptive messages and HATEOAS.
-- **Layered system:** components can communicate through intermediaries without knowing the complete system topology.
-- **Code-on-demand:** a server may transfer executable code for the client to run; this is not required.
+| Client–server | Separates client presentation from server responsibilities. |
+| Stateless | Each request is independently understandable. |
+| Cache | Eligible responses can be reused by caches. |
+| Uniform interface | Four parts, including HATEOAS. |
+| Layered system | Intermediaries can sit between clients and origin services. |
+| Code-on-demand | Optional transfer of executable code. |
 
 ## References
 
-- [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: Representational State Transfer](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+- [Roy T. Fielding - Architectural Styles and the Design of Network-based Software Architectures (2000), Chapter 5: REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
 - [RFC 9111 - HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
 
 ---
 
-← Previous [API and REST Foundations](../01-api-and-rest-foundations/README.md) · Next → [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
-
+← Previous [Understanding APIs and REST](../01-api-and-rest-foundations/README.md) · Next → [Resource Modeling and URI Design](../03-resource-modeling-and-uri-design/README.md)
