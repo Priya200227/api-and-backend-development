@@ -28,7 +28,7 @@ A version is an API contract version. It is not the version of the Python applic
 
 The key question is: **will an existing consumer continue working without being changed?** Judge the change by what the consumer can observe.
 
-![Decision guide for backward-compatible and breaking API changes](../assets/11-versioning-and-backward-compatibility/01-breaking-vs-compatible-changes.svg)
+![Decision guide for backward-compatible and breaking API changes](../assets/11-versioning-and-backward-compatibility/01-breaking-vs-compatible-changes.png)
 
 | Change | Usually compatible? | Why |
 |---|---|---|
@@ -69,7 +69,7 @@ For example, a response can provide both `text` and `body` during a transition. 
 
 This approach is not suitable when the meaning itself changes in a way old clients cannot interpret safely. A change from a simple `likes` count to semantically different `reactions`, for example, may need a new contract version.
 
-![Expand-and-contract migration and versioning decision](../assets/11-versioning-and-backward-compatibility/02-expand-contract-and-version-retirement.svg)
+![Expand-and-contract migration and versioning decision](../assets/11-versioning-and-backward-compatibility/02-expand-contract-and-version-retirement.png)
 
 ## 5. Deprecate before retiring an old version
 
