@@ -2,11 +2,11 @@
 
 > [!NOTE]
 >
+> **Section:** [REST API Design Like a Senior Engineer - System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (resource modeling and URI design sections); [9 Must-Know REST API Design Principles - ByteMonk](https://youtu.be/pJ83mmqcvoQ?si=gPtItpGSWgbWlPe2) (resource naming and hierarchical URIs).
+> 
 > **Purpose:** Learn how to turn an application's domain concepts, attributes and relationships into API resources and clear, stable URI paths. Design collection, item and nested resource paths, and decide when relationships or actions should be represented as resources.
->
-> **Study sources:** [REST API Design Like a Senior Engineer — System Design Lab](https://youtu.be/BvtIqaiabJA?si=fWE1yQrZGV4gH2iT) (resource modeling and URI design sections); [9 Must-Know REST API Design Principles — ByteMonk](https://youtu.be/pJ83mmqcvoQ?si=gPtItpGSWgbWlPe2) (resource naming and hierarchical URIs).
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
