@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** [REST API Design Like a Senior Engineer](https://youtu.be/BvtIqaiabJA) — By System Design Lab (33:17–34:59: filtering and sorting; 1:04:10–1:12:17: pagination).
+> **Section:** [REST API Design Like a Senior Engineer](https://youtu.be/BvtIqaiabJA) - By System Design Lab (33:17–34:59: filtering and sorting; 1:04:10–1:12:17: pagination).
 >
 > **Purpose:** Learn how to design collection endpoints that let clients filter, sort and retrieve large result sets in manageable pages.
 
@@ -16,7 +16,7 @@ Collection endpoints may return very large result sets. Clients need ways to nar
 - **Sorting** defines the order of matching resources.
 - **Pagination** divides the ordered results into pages.
 
-This chapter focuses on API design choices. Query-string syntax is covered in [HTTP Fundamentals — URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md).
+This chapter focuses on API design choices. Query-string syntax is covered in [HTTP Fundamentals - URL, URI and Query Parameters](../../02-http-fundamentals/06-url-uri-and-query-parameters/README.md).
 
 ## 1. Filtering and sorting
 
@@ -126,9 +126,9 @@ There is no single best strategy for every endpoint. Choose based on how clients
 
 ## References
 
-- [Google AIP-158 — Pagination](https://google.aip.dev/158) — page sizes, page tokens and token opacity.
-- [Microsoft REST API Guidelines — Collections and pagination](https://github.com/microsoft/api-guidelines/blob/vNext/graph/articles/collections.md) — filtering, sorting, stable ordering and pagination.
-- [FastAPI — Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/) — how query parameters are declared and validated in FastAPI.
+- [Google AIP-158 - Pagination](https://google.aip.dev/158) - page sizes, page tokens and token opacity.
+- [Microsoft REST API Guidelines - Collections and pagination](https://github.com/microsoft/api-guidelines/blob/vNext/graph/articles/collections.md) - filtering, sorting, stable ordering and pagination.
+- [FastAPI - Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/) - how query parameters are declared and validated in FastAPI.
 
 ---
 
