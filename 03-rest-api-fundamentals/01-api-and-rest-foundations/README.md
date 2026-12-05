@@ -4,7 +4,7 @@
 >
 > **Purpose:** Understand what REST is, how it relates to APIs, HTTP and JSON, and how REST-style APIs identify resources and exchange representations.
 
-[← Back to REST API Fundamentals](../README.md)
+[← Back to REST API Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/03-rest-api-fundamentals)
 
 ## Overview
 
