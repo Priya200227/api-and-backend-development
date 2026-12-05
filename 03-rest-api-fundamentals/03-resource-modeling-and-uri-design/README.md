@@ -16,6 +16,8 @@ A useful API does not begin with a list of URLs or a copy of the database schema
 
 The central idea is:
 
+> [!IMPORTANT]
+>
 > Model the things the application needs to expose. Give those things stable identities. Use URI paths to identify them and their relationships.
 
 This chapter uses a photo-sharing application as a running example. The same approach applies to e-commerce, analytics, finance, inventory and other business domains.
