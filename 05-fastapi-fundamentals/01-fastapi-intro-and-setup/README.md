@@ -76,7 +76,7 @@ FastAPI aims to reduce repetitive code and make API behaviour easier to describe
 
 ## 4. WSGI vs ASGI - beginner-level distinction
 
-The video compares the older WSGI interface with ASGI:
+The comparison of the older WSGI interface with ASGI:
 
 | WSGI | ASGI |
 |---|---|
