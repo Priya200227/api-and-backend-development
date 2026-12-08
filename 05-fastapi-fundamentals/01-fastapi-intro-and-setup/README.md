@@ -31,7 +31,7 @@ FastAPI builds on two important libraries introduced in the video:
 
 The application is run by an **ASGI server**, commonly Uvicorn. ASGI is the standard interface between an async Python web server and an application; it is not the same kind of protocol as HTTP.
 
-![FastAPI building blocks](../assets/01-fastapi-introduction-and-setup/01-fastapi-building-blocks.png)
+![FastAPI building blocks](../assets/01-fastapi-intro-and-setup/01-fastapi-building-blocks.png)
 
 ### The roles are different
 
@@ -69,7 +69,7 @@ FastAPI aims to reduce repetitive code and make API behaviour easier to describe
 - **Automatic documentation:** FastAPI builds an OpenAPI schema and interactive documentation from the application.
 - **Ecosystem integration:** FastAPI can work with database libraries, authentication tools and machine-learning libraries.
 
-![Async I/O concurrency](../assets/01-fastapi-introduction-and-setup/03-async-io-concurrency.png)
+![Async I/O concurrency](../assets/01-fastapi-intro-and-setup/03-async-io-concurrency.png)
 
 > [!WARNING]
 > `async def` does not automatically make every operation faster or execute CPU work in parallel. It helps the event loop make progress on other tasks while the current task is waiting on an awaitable I/O operation. Blocking code inside an async endpoint can still block the event loop. CPU-heavy model inference needs a suitable execution strategy of its own. Your current `def` endpoints are valid; FastAPI supports both `def` and `async def`. Use `async def` when the libraries you call support `await`; FastAPI runs synchronous path-operation functions in a thread pool.
@@ -143,7 +143,7 @@ def about():
 
 A **path operation** combines an HTTP method and a path. The decorator registers the function; it does not execute the function immediately. The function is called when a matching request arrives.
 
-![First application request flow](../assets/01-fastapi-introduction-and-setup/02-first-app-request-flow.png)
+![First application request flow](../assets/01-fastapi-intro-and-setup/02-first-app-request-flow.png)
 
 ## 7. Run the application
 
