@@ -84,7 +84,9 @@ The comparison of the older WSGI interface with ASGI:
 | Designed around synchronous request/response calls | Supports async applications and protocols such as HTTP and WebSocket |
 | Common in traditional Flask deployments | Used by FastAPI and Starlette |
 
-**Important clarification:** WSGI does not mean a Flask server can only serve one request at a time. A WSGI server can handle multiple requests using threads or worker processes. The key distinction is that WSGI applications use a synchronous interface, while ASGI supports asynchronous applications and I/O concurrency.
+> [!IMPORTANT]
+> 
+> **Clarification:** WSGI does not mean a Flask server can only serve one request at a time. A WSGI server can handle multiple requests using threads or worker processes. The key distinction is that WSGI applications use a synchronous interface, while ASGI supports asynchronous applications and I/O concurrency.
 
 ## 5. Install FastAPI and create a project
 
