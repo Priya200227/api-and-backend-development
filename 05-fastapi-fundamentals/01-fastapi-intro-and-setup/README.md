@@ -24,7 +24,7 @@ FastAPI is an implementation tool. It does not replace HTTP or REST:
 
 ## 2. What happens inside a FastAPI application?
 
-FastAPI builds on two important libraries introduced in the video:
+FastAPI is built on two important libraries:
 
 - **Starlette** provides the underlying ASGI web capabilities, including HTTP request/response handling and routing foundations.
 - **Pydantic** validates and serializes structured data using Python type annotations and models. It becomes especially visible when we start defining request bodies and response models.
