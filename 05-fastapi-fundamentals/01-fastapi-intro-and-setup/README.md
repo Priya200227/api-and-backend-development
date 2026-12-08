@@ -63,7 +63,7 @@ Examples of I/O waits include:
 
 ### B. Fast to code
 
-FastAPI aims to reduce repetitive code and make API behaviour easier to describe. The video highlights:
+FastAPI aims to reduce repetitive code and make API behaviour easier to describe:
 
 - **Type hints and validation:** declared types help FastAPI and Pydantic validate incoming data.
 - **Automatic documentation:** FastAPI builds an OpenAPI schema and interactive documentation from the application.
