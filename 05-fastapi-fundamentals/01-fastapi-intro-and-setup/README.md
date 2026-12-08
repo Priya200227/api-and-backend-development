@@ -1,7 +1,7 @@
 # 01. FastAPI Introduction and Setup
 
 > [!NOTE]
-> **Source:** [FastAPI Philosophy | How to set up FastAPI | Installation and Code Demo — CampusX (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
+> **Source:** FastAPI - [By CampusX (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
 >
 > **Purpose:** Understand what FastAPI is, the roles of Starlette and Pydantic, the ASGI/Uvicorn execution environment, and FastAPI's focus on development speed, validation and automatic documentation. Set up a local application and create your first GET endpoints.
 
