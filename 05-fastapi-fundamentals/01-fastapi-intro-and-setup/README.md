@@ -191,7 +191,7 @@ Swagger UI is not the API itself. It is a browser interface that reads the gener
 - [FastAPI - First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
 - [FastAPI Features](https://fastapi.tiangolo.com/features/)
 - [FastAPI Concurrency and async/await](https://fastapi.tiangolo.com/async/)
-- [Starlette](https://starlette.dev/))
+- [Starlette](https://starlette.dev/)
 - [Pydantic - Models](https://docs.pydantic.dev/latest/concepts/models/)
 - [ASGI](https://asgi.readthedocs.io/en/latest/specs/main.html)
 - [Uvicorn - Deployment](https://uvicorn.dev/deployment/)
