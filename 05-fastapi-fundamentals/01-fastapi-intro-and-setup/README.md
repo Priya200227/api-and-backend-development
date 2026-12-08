@@ -9,7 +9,7 @@
 
 ## 1. What is FastAPI?
 
-**FastAPI is a Python web framework for building HTTP APIs using standard Python type hints.** It provides path-operation routing, request handling, validation integration, dependency injection and automatic OpenAPI documentation.
+**FastAPI is a Python web framework for building HTTP APIs using standard Python type hints.** It provides path-operation routing, request handling, validation integration, [dependency injection](https://www.geeksforgeeks.org/system-design/dependency-injectiondi-design-pattern/) and automatic OpenAPI documentation.
 
 FastAPI is an implementation tool. It does not replace HTTP or REST:
 
