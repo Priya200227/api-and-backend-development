@@ -196,12 +196,8 @@ Swagger UI is not the API itself. It is a browser interface that reads the gener
 - [ASGI](https://asgi.readthedocs.io/en/latest/specs/main.html)
 - [Uvicorn - Deployment](https://uvicorn.dev/deployment/)
 - [Mastering Gunicorn and Uvicorn](https://medium.com/@iklobato/mastering-gunicorn-and-uvicorn-the-right-way-to-deploy-fastapi-applications-aaa06849841e)
-
-### Related learning notes
-
-- [API Fundamentals](../../01-api-fundamentals/README.md)
-- [HTTP Fundamentals](../../02-http-fundamentals/README.md)
-- [REST API Fundamentals](../../03-rest-api-fundamentals/README.md)
+- [FastAPI - OpenAPI](https://www.geeksforgeeks.org/python/fastapi-openapi/)
+- [Swagger Doc](https://swagger.io/docs/specification/v2_0/what-is-swagger/)
 
 ---
  
