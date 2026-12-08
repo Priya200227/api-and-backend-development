@@ -204,10 +204,10 @@ Continue with [CampusX Video 3: HTTP Methods in FastAPI](https://www.youtube.com
 ### Video source
 
 - [CampusX - FastAPI Philosophy | How to set up FastAPI | Installation and Code Demo (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
-  - 00:00–05:02 - FastAPI introduction; Starlette and Pydantic.
-  - 05:02–26:47 - FastAPI philosophy, request lifecycle and ASGI/WSGI comparison.
-  - 26:48–31:47 - Validation, documentation and ecosystem integration.
-  - 31:47–42:03 - Installation, first application, Uvicorn and interactive docs.
+  - 00:00-05:02 - FastAPI introduction; Starlette and Pydantic.
+  - 05:02-26:47 - FastAPI philosophy, request lifecycle and ASGI/WSGI comparison.
+  - 26:48-31:47 - Validation, documentation and ecosystem integration.
+  - 31:47-42:03 - Installation, first application, Uvicorn and interactive docs.
 
 ### Official documentation
 
