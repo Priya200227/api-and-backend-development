@@ -1,4 +1,4 @@
-# 01. FastAPI Introduction and Setup
+# FastAPI Introduction and Setup
 
 > [!NOTE]
 > **Source:** FastAPI - [By CampusX (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
