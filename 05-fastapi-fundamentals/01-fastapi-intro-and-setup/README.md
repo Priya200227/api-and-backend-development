@@ -88,6 +88,8 @@ The comparison of the older WSGI interface with ASGI:
 > 
 > **Clarification:** WSGI does not mean a Flask server can only serve one request at a time. A WSGI server can handle multiple requests using threads or worker processes. The key distinction is that WSGI applications use a synchronous interface, while ASGI supports asynchronous applications and I/O concurrency.
 
+![WSGI vs ASGI](../assets/01-fastapi-intro-and-setup/04-fastapi-wsgi-asgi-comparison.png)
+
 ## 5. Install FastAPI and create a project
 
 The commands below use Windows PowerShell and a project-local virtual environment.
