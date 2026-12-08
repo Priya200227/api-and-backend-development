@@ -49,7 +49,7 @@ The application is run by an **ASGI server**, commonly Uvicorn. ASGI is the stan
 
 ## 3. FastAPI's design philosophy
 
-The video groups its philosophy into two goals.
+In general, its design philosophy centers on two goals.
 
 ### A. Fast to run
 
