@@ -182,32 +182,7 @@ With the server running, open:
 
 Swagger UI is not the API itself. It is a browser interface that reads the generated OpenAPI description and lets you explore and send requests to your API.
 
-## 9. What this lesson covered - and what comes next
-
-**Covered in this chapter:**
-
-- What FastAPI is and where it fits relative to HTTP and REST.
-- Starlette, Pydantic, ASGI and Uvicorn at a conceptual level.
-- FastAPI's “fast to run” and “fast to code” goals.
-- A local virtual environment and package installation.
-- A FastAPI application instance and two GET path operations.
-- Running the app and exploring `/docs`, `/redoc` and `/openapi.json`.
-
-**Not covered yet:** HTTP methods beyond GET in FastAPI, path/query parameters, request bodies, Pydantic request models, response models, dependencies, databases and authentication. These belong in later lessons; this first app does not use a Pydantic model yet.
-
-### Next topic - HTTP Methods in FastAPI
-
-Continue with [CampusX Video 3: HTTP Methods in FastAPI](https://www.youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ). Focus on how FastAPI maps HTTP methods such as GET and POST to path operations. The detailed HTTP method semantics have already been covered in [HTTP Fundamentals - HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
-
-## 10. References
-
-### Video source
-
-- [CampusX - FastAPI Philosophy | How to set up FastAPI | Installation and Code Demo (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
-  - 00:00-05:02 - FastAPI introduction; Starlette and Pydantic.
-  - 05:02-26:47 - FastAPI philosophy, request lifecycle and ASGI/WSGI comparison.
-  - 26:48-31:47 - Validation, documentation and ecosystem integration.
-  - 31:47-42:03 - Installation, first application, Uvicorn and interactive docs.
+## References
 
 ### Official documentation
 
@@ -226,3 +201,6 @@ Continue with [CampusX Video 3: HTTP Methods in FastAPI](https://www.youtube.com
 - [HTTP Fundamentals](../../02-http-fundamentals/README.md)
 - [REST API Fundamentals](../../03-rest-api-fundamentals/README.md)
 
+---
+ 
+Next → []()
