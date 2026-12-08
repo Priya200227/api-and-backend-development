@@ -74,7 +74,7 @@ FastAPI aims to reduce repetitive code and make API behaviour easier to describe
 > [!WARNING]
 > `async def` does not automatically make every operation faster or execute CPU work in parallel. It helps the event loop make progress on other tasks while the current task is waiting on an awaitable I/O operation. Blocking code inside an async endpoint can still block the event loop. CPU-heavy model inference needs a suitable execution strategy of its own. Your current `def` endpoints are valid; FastAPI supports both `def` and `async def`. Use `async def` when the libraries you call support `await`; FastAPI runs synchronous path-operation functions in a thread pool.
 
-## 4. WSGI vs ASGI — beginner-level distinction
+## 4. WSGI vs ASGI - beginner-level distinction
 
 The video compares the older WSGI interface with ASGI:
 
@@ -155,9 +155,9 @@ uvicorn main:app --reload
 
 Read `main:app` as:
 
-- `main` — the Python module, usually the file `main.py`.
-- `app` — the FastAPI application object created inside that module.
-- `--reload` — restart the development server when source files change.
+- `main` - the Python module, usually the file `main.py`.
+- `app` - the FastAPI application object created inside that module.
+- `--reload` - restart the development server when source files change.
 
 The FastAPI CLI is another supported development option:
 
@@ -182,7 +182,7 @@ With the server running, open:
 
 Swagger UI is not the API itself. It is a browser interface that reads the generated OpenAPI description and lets you explore and send requests to your API.
 
-## 9. What this lesson covered — and what comes next
+## 9. What this lesson covered - and what comes next
 
 **Covered in this chapter:**
 
@@ -195,30 +195,30 @@ Swagger UI is not the API itself. It is a browser interface that reads the gener
 
 **Not covered yet:** HTTP methods beyond GET in FastAPI, path/query parameters, request bodies, Pydantic request models, response models, dependencies, databases and authentication. These belong in later lessons; this first app does not use a Pydantic model yet.
 
-### Next topic — HTTP Methods in FastAPI
+### Next topic - HTTP Methods in FastAPI
 
-Continue with [CampusX Video 3: HTTP Methods in FastAPI](https://www.youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ). Focus on how FastAPI maps HTTP methods such as GET and POST to path operations. The detailed HTTP method semantics have already been covered in [HTTP Fundamentals — HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
+Continue with [CampusX Video 3: HTTP Methods in FastAPI](https://www.youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ). Focus on how FastAPI maps HTTP methods such as GET and POST to path operations. The detailed HTTP method semantics have already been covered in [HTTP Fundamentals - HTTP Methods](../../02-http-fundamentals/03-http-methods/README.md).
 
 ## 10. References
 
 ### Video source
 
-- [CampusX — FastAPI Philosophy | How to set up FastAPI | Installation and Code Demo (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
-  - 00:00–05:02 — FastAPI introduction; Starlette and Pydantic.
-  - 05:02–26:47 — FastAPI philosophy, request lifecycle and ASGI/WSGI comparison.
-  - 26:48–31:47 — Validation, documentation and ecosystem integration.
-  - 31:47–42:03 — Installation, first application, Uvicorn and interactive docs.
+- [CampusX - FastAPI Philosophy | How to set up FastAPI | Installation and Code Demo (Video 2)](https://youtu.be/lXx-_1r0Uss?si=YyjT66uAUUp2jSmX)
+  - 00:00–05:02 - FastAPI introduction; Starlette and Pydantic.
+  - 05:02–26:47 - FastAPI philosophy, request lifecycle and ASGI/WSGI comparison.
+  - 26:48–31:47 - Validation, documentation and ecosystem integration.
+  - 31:47–42:03 - Installation, first application, Uvicorn and interactive docs.
 
 ### Official documentation
 
-- [FastAPI — First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
-- [FastAPI — Features](https://fastapi.tiangolo.com/features/)
-- [FastAPI — Concurrency and async/await](https://fastapi.tiangolo.com/async/)
-- [FastAPI — FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/)
-- [Starlette — Introduction](https://www.starlette.io/)
-- [Pydantic — Models](https://docs.pydantic.dev/latest/concepts/models/)
-- [ASGI — Main Specification](https://asgi.readthedocs.io/en/latest/specs/main.html)
-- [Uvicorn — Deployment](https://www.uvicorn.org/deployment/)
+- [FastAPI - First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
+- [FastAPI - Features](https://fastapi.tiangolo.com/features/)
+- [FastAPI - Concurrency and async/await](https://fastapi.tiangolo.com/async/)
+- [FastAPI - FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/)
+- [Starlette - Introduction](https://www.starlette.io/)
+- [Pydantic - Models](https://docs.pydantic.dev/latest/concepts/models/)
+- [ASGI - Main Specification](https://asgi.readthedocs.io/en/latest/specs/main.html)
+- [Uvicorn - Deployment](https://www.uvicorn.org/deployment/)
 
 ### Related learning notes
 
