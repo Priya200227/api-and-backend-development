@@ -43,7 +43,7 @@ def view_patient(patient_id: str):
 
 FastAPI takes the value from the path segment and passes it to the function parameter with the matching name. The tutorial uses `str` because the sample IDs look like `P01` and `P002`, not plain integers.
 
-![Path parameter identifies a specific resource](../assets/03-path-and-query-parameters/01-path-vs-query-parameters.svg)
+![Path parameter identifies a specific resource](../assets/03-path-and-query-parameters/01-path-vs-query-parameters.png)
 
 ### Retrieve a patient and handle a missing ID
 
@@ -127,7 +127,7 @@ GET /sort?sort_by=height&order=descending
 
 The endpoint path remains `/sort`; the query values change how the collection is returned.
 
-![Query parameters refine the sort operation](../assets/03-path-and-query-parameters/03-query-sorting-flow.svg)
+![Query parameters refine the sort operation](../assets/03-path-and-query-parameters/03-query-sorting-flow.png)
 
 ### Required vs optional query parameters
 
@@ -220,6 +220,8 @@ The allow-list check is application logic: it ensures the client chooses a field
 | Is it required? | A path segment is required by the route | Depends on whether a default is declared |
 
 Path and query parameters can be used together in the same path operation when the API design needs both.
+
+![Path parameter identifies a specific resource](../assets/03-path-and-query-parameters/02-workflow.png)
 
 ## 9. Quick revision
 
