@@ -216,4 +216,4 @@ Swagger UI is not the API itself. It is a browser interface that reads the gener
 
 ---
  
-Next → []()
+Next → [HTTP Methods in FastAPI](../02-http-methods-in-fastapi/README.md)
