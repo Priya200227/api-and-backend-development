@@ -94,11 +94,11 @@ The lesson demonstrates that a browser action produces an HTTP request and that 
 
 The video uses examples such as a page/store retrieval producing `GET` and a login form submission producing `POST`. This is a useful way to observe actual HTTP traffic instead of guessing the method from the user-interface action.
 
-![Inspecting HTTP methods in browser DevTools](../assets/02-http-methods-in-fastapi/02-inspect-http-methods-in-devtools.svg)
+![Inspecting HTTP methods in browser DevTools](../assets/02-http-methods-in-fastapi/02-inspect-http-methods-in-devtools.png)
 
 ## 5. CRUD and FastAPI at a glance
 
-![CRUD intent mapped to FastAPI path-operation decorators](../assets/02-http-methods-in-fastapi/01-crud-to-fastapi-methods.svg)
+![CRUD intent mapped to FastAPI path-operation decorators](../assets/02-http-methods-in-fastapi/01-crud-to-fastapi-methods.png)
 
 The full meaning of GET, POST, PUT and DELETE-including safety and idempotency-was covered in the earlier HTTP and REST sections. This chapter focuses on using those methods when implementing FastAPI routes.
 
