@@ -1,7 +1,7 @@
 # HTTP Methods in FastAPI
 
 > [!NOTE]
-> **Source:** CampusX - [HTTP Methods in FastAPI | Video 3](https://youtu.be/O8KrViWNhOM?si=hUIAGw6z4FjvJWSl)
+> **Source:** CampusX - [HTTP Methods in FastAPI (Video 3)](https://youtu.be/O8KrViWNhOM?si=hUIAGw6z4FjvJWSl)
 >
 > **Purpose:** Understand how the intention behind an API operation maps to an HTTP method, and how to register a matching path operation in FastAPI. Use the patient-management example to see how a backend exposes operations independently of the frontend application.
 
