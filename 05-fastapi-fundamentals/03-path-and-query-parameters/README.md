@@ -235,12 +235,6 @@ Path and query parameters can be used together in the same path operation when t
 
 ## References
 
-### CampusX lesson
-
-- CampusX - *Path & Query Params in FastAPI | Video 4* (transcript supplied for this chapter; see the [FastAPI playlist](https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ)).
-
-### Official documentation
-
 - [FastAPI - Path Parameters](https://fastapi.tiangolo.com/tutorial/path-params/)
 - [FastAPI - Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/)
 - [FastAPI - Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
