@@ -147,7 +147,7 @@ def about():
 
 A **path operation** combines an HTTP method and a path. The decorator registers the function; it does not execute the function immediately. The function is called when a matching request arrives.
 
-![First application request flow](../assets/01-fastapi-intro-and-setup/02-first-app-request-flow.png)
+![First application request flow](../assets/01-fastapi-intro-and-setup/02-first-app-flow.png)
 
 ## 7. Run the application
 
