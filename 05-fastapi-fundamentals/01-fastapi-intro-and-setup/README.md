@@ -159,11 +159,11 @@ A **path operation** combines an HTTP method and a path. The decorator registers
 >
 > Why not use +, ?, # or other symbols, instead of /?
 > Because URL characters have different purposes.
-> /	Separates path segments
-> ?	Introduces query parameters
-> #	Introduces a URL fragment, handled by the client
-> &	Separates query parameters
-> =	Separates a query parameter name and value
+> /-Separates path segments
+> ?-Introduces query parameters
+> #-Introduces a URL fragment, handled by the client
+> &-Separates query parameters
+> =-Separates a query parameter name and value
 
 ## 7. Run the application
 
