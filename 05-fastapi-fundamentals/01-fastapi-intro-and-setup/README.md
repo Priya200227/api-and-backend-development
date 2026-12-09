@@ -5,7 +5,7 @@
 >
 > **Purpose:** Understand what FastAPI is, the roles of Starlette and Pydantic, the ASGI/Uvicorn execution environment, and FastAPI's focus on development speed, validation and automatic documentation. Set up a local application and create your first GET endpoints.
 
-[← Back to FastAPI Fundamentals](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals) 
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals) 
 
 ## 1. What is FastAPI?
 
