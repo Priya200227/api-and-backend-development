@@ -1,11 +1,11 @@
 # HTTP Methods in FastAPI
 
 > [!NOTE]
-> **Source:** CampusX — *HTTP Methods in FastAPI | Video 3* (transcript supplied for this chapter).
+> **Source:** CampusX — [HTTP Methods in FastAPI | Video 3]([transcript supplied for this chapte](https://youtu.be/O8KrViWNhOM?si=hUIAGw6z4FjvJWSl)
 >
 > **Purpose:** Understand how the intention behind an API operation maps to an HTTP method, and how to register a matching path operation in FastAPI. Use the patient-management example to see how a backend exposes operations independently of the frontend application.
 
-[← Back to FastAPI Fundamentals](../README.md)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals) 
 
 ## 1. Why HTTP methods matter in an API
 
@@ -126,12 +126,6 @@ We will replace this learning storage with a proper database when database integ
 
 ## References
 
-### CampusX lesson
-
-- CampusX — *HTTP Methods in FastAPI | Video 3* (transcript supplied for this chapter; see the [FastAPI playlist](https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ)).
-
-### Official documentation
-
 - [FastAPI — First Steps and Path Operation Functions](https://fastapi.tiangolo.com/tutorial/first-steps/)
 - [FastAPI — Response Status Code](https://fastapi.tiangolo.com/tutorial/response-status-code/)
 - [MDN — HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
@@ -139,4 +133,3 @@ We will replace this learning storage with a proper database when database integ
 ---
 
 **Next →** [Path and Query Parameters](../03-path-and-query-parameters/README.md)
-
