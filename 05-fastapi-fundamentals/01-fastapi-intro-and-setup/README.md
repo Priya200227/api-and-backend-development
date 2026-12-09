@@ -162,8 +162,8 @@ A **path operation** combines an HTTP method and a path. The decorator registers
 > /	Separates path segments
 > ?	Introduces query parameters
 > #	Introduces a URL fragment, handled by the client
-&	Separates query parameters
-=	Separates a query parameter name and value
+> &	Separates query parameters
+> =	Separates a query parameter name and value
 
 ## 7. Run the application
 
