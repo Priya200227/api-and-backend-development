@@ -114,7 +114,7 @@ python -m pip install "fastapi[standard]"
 
 ## 6. Your first FastAPI application
 
-The following is the uploaded [`main.py`](../main.py), with the two routes you created.
+The following is the uploaded [`main.py`](..01-fastapi-intro-and-setup/main.py), with the two routes you created.
 
 ```python
 from fastapi import FastAPI
