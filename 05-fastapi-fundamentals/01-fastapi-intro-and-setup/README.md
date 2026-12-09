@@ -147,7 +147,23 @@ def about():
 
 A **path operation** combines an HTTP method and a path. The decorator registers the function; it does not execute the function immediately. The function is called when a matching request arrives.
 
+> [!NOTE]
+>
+> @app.get("/") means: "When an HTTP GET request comes to the root path of this application, execute this Python function."
+>
+> The URL path and Python function name do not have to match. FastAPI uses the decorator to associate the route with its function.
+
 ![First application request flow](../assets/01-fastapi-intro-and-setup/02-first-app-flow.png)
+
+> [!TIP]
+>
+> Why not use +, ?, # or other symbols, instead of /?
+> Because URL characters have different purposes.
+> /	Separates path segments
+> ?	Introduces query parameters
+> #	Introduces a URL fragment, handled by the client
+&	Separates query parameters
+=	Separates a query parameter name and value
 
 ## 7. Run the application
 
