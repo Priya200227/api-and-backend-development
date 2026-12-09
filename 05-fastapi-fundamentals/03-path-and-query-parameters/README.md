@@ -1,7 +1,7 @@
 # Path and Query Parameters in FastAPI
 
 > [!NOTE]
-> **Source:** CampusX — [Path & Query Params in FastAPI (Video 4)](https://youtu.be/VVVKEfhXCQ4?si=x-3PXZbFONyWrwfp)
+> **Source:** CampusX - [Path & Query Params in FastAPI (Video 4)](https://youtu.be/VVVKEfhXCQ4?si=x-3PXZbFONyWrwfp)
 >
 > **Purpose:** Learn how FastAPI extracts dynamic path values to identify one resource and query-string values to refine a collection response. Use `Path()` and `Query()` to add parameter metadata and validation, and use `HTTPException` when a requested patient does not exist or a sorting option is invalid.
 
@@ -21,7 +21,7 @@ These are different needs, so the lesson introduces two parameter types.
 | **Path parameter** | Inside the URL path | Identify one particular patient, such as `P01`. |
 | **Query parameter** | After `?` in the URL | Refine a collection response, such as sorting by height or weight. |
 
-## 2. Path parameters — identify one resource
+## 2. Path parameters - identify one resource
 
 A path parameter is a **dynamic segment of the URL path**. Its value identifies the resource the client wants.
 
@@ -68,7 +68,7 @@ def view_patient(patient_id: str):
 > [!IMPORTANT]
 > Returning `{"error": "Patient not found"}` as an ordinary dictionary would normally still produce a successful response status such as `200 OK`. Raising `HTTPException(status_code=404, ...)` tells FastAPI to send a real `404 Not Found` response with the detail message.
 
-## 3. `Path()` — metadata and validation for path parameters
+## 3. `Path()` - metadata and validation for path parameters
 
 FastAPI's `Path()` helper lets you add information and constraints to a path parameter. The lesson demonstrates:
 
@@ -101,7 +101,7 @@ Path parameters are required because the path template itself requires that segm
 > [!NOTE]
 > You may see the alternate style `patient_id: str = Path(..., description="...")` in tutorials. The `...` (Ellipsis) marks the parameter as required in that style. Prefer `Annotated` for new code when possible.
 
-## 4. `HTTPException` — return an appropriate error response
+## 4. `HTTPException` - return an appropriate error response
 
 The video uses `HTTPException` in two situations:
 
@@ -112,7 +112,7 @@ The video uses `HTTPException` in two situations:
 
 The key distinction is between returning an ordinary value and raising an HTTP error. Use `raise HTTPException(...)` when the request cannot be fulfilled and the client needs an error status.
 
-## 5. Query parameters — refine a collection
+## 5. Query parameters - refine a collection
 
 Query parameters are key-value pairs appended after the `?` in a URL. Multiple parameters are separated by `&`.
 
@@ -141,7 +141,7 @@ The tutorial makes `sort_by` required and gives `order` a default value of `asce
 > [!IMPORTANT]
 > Query parameters are **not automatically optional**. A query parameter is required when no default is provided. A default value (such as `"ascending"` or `None`) makes it optional. This is the precise rule to remember when writing FastAPI functions.
 
-## 6. `Query()` — metadata, defaults and validation
+## 6. `Query()` - metadata, defaults and validation
 
 `Query()` is the FastAPI helper for declaring additional information and validation rules for query parameters. It can provide:
 
@@ -209,13 +209,13 @@ The allow-list check is application logic: it ensures the client chooses a field
 > [!NOTE]
 > The tutorial deliberately raises `400` for unsupported field/order choices. FastAPI's automatic type/parameter validation is a separate mechanism and commonly returns `422` when a supplied value does not satisfy the declared type or validation constraints. Do not confuse the tutorial's manual allow-list error with automatic validation.
 
-## 8. Path vs query parameters — quick comparison
+## 8. Path vs query parameters - quick comparison
 
 | Question | Use a path parameter | Use a query parameter |
 |---|---|---|
-| Which patient? | `/patient/P01` | — |
-| Which field should sort the collection? | — | `/sort?sort_by=height` |
-| Ascending or descending? | — | `&order=descending` |
+| Which patient? | `/patient/P01` | - |
+| Which field should sort the collection? | - | `/sort?sort_by=height` |
+| Ascending or descending? | - | `&order=descending` |
 | Is it part of the route path? | Yes | No; it follows `?` |
 | Is it required? | A path segment is required by the route | Depends on whether a default is declared |
 
@@ -237,15 +237,15 @@ Path and query parameters can be used together in the same path operation when t
 
 ### CampusX lesson
 
-- CampusX — *Path & Query Params in FastAPI | Video 4* (transcript supplied for this chapter; see the [FastAPI playlist](https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ)).
+- CampusX - *Path & Query Params in FastAPI | Video 4* (transcript supplied for this chapter; see the [FastAPI playlist](https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ)).
 
 ### Official documentation
 
-- [FastAPI — Path Parameters](https://fastapi.tiangolo.com/tutorial/path-params/)
-- [FastAPI — Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/)
-- [FastAPI — Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
-- [FastAPI — Query Parameters and String Validations](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
-- [FastAPI — Handling Errors and `HTTPException`](https://fastapi.tiangolo.com/tutorial/handling-errors/)
+- [FastAPI - Path Parameters](https://fastapi.tiangolo.com/tutorial/path-params/)
+- [FastAPI - Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/)
+- [FastAPI - Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
+- [FastAPI - Query Parameters and String Validations](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
+- [FastAPI - Handling Errors and `HTTPException`](https://fastapi.tiangolo.com/tutorial/handling-errors/)
 
 ---
 
