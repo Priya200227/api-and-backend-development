@@ -1,7 +1,7 @@
 # HTTP Methods in FastAPI
 
 > [!NOTE]
-> **Source:** CampusX — [HTTP Methods in FastAPI | Video 3](https://youtu.be/O8KrViWNhOM?si=hUIAGw6z4FjvJWSl)
+> **Source:** CampusX - [HTTP Methods in FastAPI | Video 3](https://youtu.be/O8KrViWNhOM?si=hUIAGw6z4FjvJWSl)
 >
 > **Purpose:** Understand how the intention behind an API operation maps to an HTTP method, and how to register a matching path operation in FastAPI. Use the patient-management example to see how a backend exposes operations independently of the frontend application.
 
@@ -43,7 +43,7 @@ The transcript introduces the full CRUD requirement, but the code demonstration 
 
 | Operation | Method | Demonstrated in Video 3? |
 |---|---|---|
-| View all patients | `GET` | Yes — `GET /view` |
+| View all patients | `GET` | Yes - `GET /view` |
 | View one patient | `GET` | Introduced as the next requirement; implemented in the following lesson. |
 | Create a patient | `POST` | Project requirement / planned operation. |
 | Update a patient | `PUT` | Project requirement / planned operation. |
@@ -100,10 +100,10 @@ The video uses examples such as a page/store retrieval producing `GET` and a log
 
 ![CRUD intent mapped to FastAPI path-operation decorators](../assets/02-http-methods-in-fastapi/01-crud-to-fastapi-methods.svg)
 
-The full meaning of GET, POST, PUT and DELETE—including safety and idempotency—was covered in the earlier HTTP and REST sections. This chapter focuses on using those methods when implementing FastAPI routes.
+The full meaning of GET, POST, PUT and DELETE-including safety and idempotency-was covered in the earlier HTTP and REST sections. This chapter focuses on using those methods when implementing FastAPI routes.
 
-- [HTTP Methods — HTTP Fundamentals](../../02-http-fundamentals/03-http-methods/README.md)
-- [HTTP Methods and CRUD Semantics — REST API Fundamentals](../../03-rest-api-fundamentals/04-http-methods-and-crud-semantics/README.md)
+- [HTTP Methods - HTTP Fundamentals](../../02-http-fundamentals/03-http-methods/README.md)
+- [HTTP Methods and CRUD Semantics - REST API Fundamentals](../../03-rest-api-fundamentals/04-http-methods-and-crud-semantics/README.md)
 
 ## 6. Important limitations of the tutorial's storage approach
 
@@ -126,9 +126,9 @@ We will replace this learning storage with a proper database when database integ
 
 ## References
 
-- [FastAPI — First Steps and Path Operation Functions](https://fastapi.tiangolo.com/tutorial/first-steps/)
-- [FastAPI — Response Status Code](https://fastapi.tiangolo.com/tutorial/response-status-code/)
-- [MDN — HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
+- [FastAPI - First Steps and Path Operation Functions](https://fastapi.tiangolo.com/tutorial/first-steps/)
+- [FastAPI - Response Status Code](https://fastapi.tiangolo.com/tutorial/response-status-code/)
+- [MDN - HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
 
 ---
 
