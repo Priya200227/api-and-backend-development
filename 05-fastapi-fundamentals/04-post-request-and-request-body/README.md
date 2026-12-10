@@ -1,11 +1,11 @@
 # POST Request and Request Body in FastAPI
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
 > **Source:** CampusX - *Post Request in FastAPI | What is Request Body? | Video 5*
 >
 > **Purpose:** Understand how a client sends structured data to a FastAPI endpoint using an HTTP POST request, how FastAPI validates that request body with a Pydantic model, and how the API stores a new patient record in the JSON file.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 > [!IMPORTANT]
 > **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review Pydantic fundamentals before studying this request-body workflow if those concepts are unfamiliar.
