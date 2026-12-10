@@ -1,7 +1,7 @@
 # POST Request and Request Body in FastAPI
 
 > [!NOTE]
-> **Source:** CampusX - [Post Request and Request Body? (Video 5)](https://youtu.be/sw8V7mLl3OI?si=XJIHF_FEC0ZynhiK)
+> **Source:** CampusX - [Post Request and Request Body (Video 5)](https://youtu.be/sw8V7mLl3OI?si=XJIHF_FEC0ZynhiK)
 >
 > **Purpose:** Understand how a client sends structured data to a FastAPI endpoint using an HTTP POST request, how FastAPI validates that request body with a Pydantic model, and how the API stores a new patient record in the JSON file.
 
