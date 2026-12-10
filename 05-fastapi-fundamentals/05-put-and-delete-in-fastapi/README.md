@@ -1,11 +1,11 @@
 # PUT and DELETE in FastAPI
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
-> **Source:** CampusX - *PUT & DELETE in FastAPI | Video 6*
+> **Source:** CampusX - [PUT & DELETE in FastAPI (Video 6)](https://youtu.be/XVu22pTwWE8?si=t_qr8A7DFsKjeRnw)
 >
 > **Purpose:** Complete the patient-management API's CRUD workflow by updating selected fields of an existing patient and deleting a patient record. Understand optional Pydantic fields, path parameters, request bodies, dictionary updates, and recalculation of computed fields.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ## 1. Recap: completing CRUD
 
