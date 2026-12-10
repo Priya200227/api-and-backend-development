@@ -7,6 +7,9 @@
 >
 > **Purpose:** Understand how a client sends structured data to a FastAPI endpoint using an HTTP POST request, how FastAPI validates that request body with a Pydantic model, and how the API stores a new patient record in the JSON file.
 
+> [!IMPORTANT]
+> **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review Pydantic fundamentals before studying this request-body workflow if those concepts are unfamiliar.
+
 ## 1. Recap: where this lesson fits
 
 The patient-management API has been built incrementally:
@@ -62,7 +65,6 @@ The lesson builds the endpoint around three steps:
 2. **Validate the data:** FastAPI passes the request body to the Pydantic `Patient` model. The model checks the fields and their constraints. Invalid data is rejected.
 3. **Store the record:** When validation succeeds, the endpoint checks for a duplicate patient ID, adds the new patient to the existing data and saves the updated dictionary to `patients.json`.
 
-![Request body validation and patient creation workflow](../assets/04-post-request-and-request-body/01-post-request-workflow.png)
 
 ## 5. Create a Pydantic model for the request body
 
