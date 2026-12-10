@@ -54,7 +54,7 @@ That model is not suitable for a partial update: the client may send only `city`
 The video therefore creates a second Pydantic model called `PatientUpdate`. It contains the editable fields, but each field has a default value of `None`.
 
 ```python
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 from pydantic import BaseModel, Field
 
 
