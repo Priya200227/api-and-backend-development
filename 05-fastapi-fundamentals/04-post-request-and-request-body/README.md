@@ -277,3 +277,5 @@ The JSON file is a simple learning store for this exercise. It is not a producti
 ---
 
 **Code:** [post_request.py](./post_request.py)
+
+**Next →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md)
