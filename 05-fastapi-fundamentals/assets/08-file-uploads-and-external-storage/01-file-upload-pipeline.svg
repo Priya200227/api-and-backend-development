@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="730" viewBox="0 0 1000 730">
+  <rect width="1000" height="730" fill="#f8fafc"/>
+  <text x="500" y="45" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#172033">FastAPI File Upload and External Media Storage</text>
+  <rect x="330" y="85" width="340" height="85" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="500" y="120" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Frontend client</text>
+  <text x="500" y="147" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">File + caption (multipart/form-data)</text>
+  <path d="M500 170 V220" stroke="#475569" stroke-width="3"/><path d="M492 210 L500 223 L508 210" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="245" y="230" width="510" height="100" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="269" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">FastAPI upload endpoint</text>
+  <text x="500" y="299" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">UploadFile · File() · Form() · Depends(user, session)</text>
+  <path d="M500 330 V380" stroke="#475569" stroke-width="3"/><path d="M492 370 L500 383 L508 370" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="245" y="390" width="510" height="95" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="500" y="428" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Temporary file staging</text>
+  <text x="500" y="457" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">tempfile + shutil.copyfileobj()</text>
+  <path d="M500 485 V535" stroke="#475569" stroke-width="3"/><path d="M492 525 L500 538 L508 525" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="70" y="545" width="390" height="115" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="265" y="584" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">ImageKit</text>
+  <text x="265" y="614" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Stores actual image/video</text>
+  <text x="265" y="638" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Returns hosted URL and filename</text>
+  <rect x="540" y="545" width="390" height="115" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="735" y="584" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Relational database</text>
+  <text x="735" y="614" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Stores post metadata and owner</text>
+  <text x="735" y="638" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Caption · URL · type · user_id</text>
+  <path d="M460 603 H530" stroke="#475569" stroke-width="2.5"/><path d="M520 595 L533 603 L520 611" stroke="#475569" stroke-width="2.5" fill="none"/>
+  <text x="495" y="588" text-anchor="middle" font-family="Arial" font-size="12" fill="#475569">URL + metadata</text>
+  <text x="500" y="700" text-anchor="middle" font-family="Arial" font-size="13" fill="#64748b">Finally: delete the temporary file and close the uploaded file handle</text>
+</svg>
