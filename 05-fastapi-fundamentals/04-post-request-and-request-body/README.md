@@ -74,7 +74,7 @@ The input fields are required because the model does not provide default values 
 
 ### Model structure
 
-The following is the structure used in the supplied code:
+The following is the structure used in the [Code](05-fastapi-fundamentals/04-post-request-and-request-body/post_request.py):
 
 ```python
 from pydantic import BaseModel, Field, computed_field
@@ -261,7 +261,5 @@ The JSON file is a simple learning store for this exercise. It is not a producti
 - Save the updated data and return `201 Created` after successful creation.
 
 ---
-
-**Code:** [post_request.py](./post_request.py)
 
 **Back** [Path and Query Parameters in FastAPI](../03-path-and-query-parameters/README.md) | **Next →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md)
