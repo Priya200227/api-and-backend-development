@@ -8,7 +8,7 @@
 [← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 > [!IMPORTANT]
-> **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review Pydantic fundamentals before studying this request-body workflow if those concepts are unfamiliar.
+> **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review [Pydantic fundamentals](https://github.com/Priya200227/python-learning/tree/main/10_pydantic) before studying this request-body workflow if those concepts are unfamiliar.
 
 ## 1. Recap: where this lesson fits
 
