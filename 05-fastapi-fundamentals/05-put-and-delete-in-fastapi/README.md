@@ -397,8 +397,4 @@ This project uses a JSON file as a learning store. It is not suitable for concur
 
 ---
 
-**Code:** [put_and_delete.py](./put_and_delete.py)
-
-**Previous →** [POST Request and Request Body](../04-post-request-and-request-body/README.md)
-
-**Next →** [FastAPI Project Architecture and Routing](../06-fastapi-project-architecture-and-routing/README.md)
+**Back →** [POST Request and Request Body](../04-post-request-and-request-body/README.md) | **Next →** [FastAPI Project Architecture and Routing](../06-fastapi-project-architecture-and-routing/README.md)
