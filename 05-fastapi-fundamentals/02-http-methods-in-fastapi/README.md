@@ -131,4 +131,4 @@ The JSON file is used to make the first CRUD workflow easy to see. It should not
 
 ---
 
-**Next →** [Path and Query Parameters](../03-path-and-query-parameters/README.md)
+**Back** [FastAPI Intro](.../01-fastapi-intro-and-setup/README.md) | **Next →** [Path and Query Parameters](../03-path-and-query-parameters/README.md)
