@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690">
+  <rect width="1000" height="690" fill="#f8fafc"/>
+  <text x="500" y="45" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#172033">FastAPI Middleware and Lifespan</text>
+  <rect x="310" y="95" width="380" height="85" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="500" y="130" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Incoming HTTP request</text>
+  <text x="500" y="156" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Browser / API client</text>
+  <path d="M500 180 V230" stroke="#475569" stroke-width="3"/><path d="M492 220 L500 233 L508 220" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="230" y="240" width="540" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="500" y="278" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Middleware layer</text>
+  <text x="500" y="308" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">CORS · Timing · Logging · Headers</text>
+  <path d="M500 340 V390" stroke="#475569" stroke-width="3"/><path d="M492 380 L500 393 L508 380" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="310" y="400" width="380" height="85" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="500" y="435" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Router / endpoint</text>
+  <text x="500" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Business operation</text>
+  <path d="M500 485 V535" stroke="#475569" stroke-width="3"/><path d="M492 525 L500 538 L508 525" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="180" y="545" width="640" height="90" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="580" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Response returns through middleware</text>
+  <text x="500" y="608" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Add response headers / timing, then return to client</text>
+  <rect x="40" y="245" width="150" height="280" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="115" y="285" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#172033">Lifespan</text>
+  <text x="115" y="325" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Startup</text>
+  <text x="115" y="352" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155">Create DB</text>
+  <text x="115" y="372" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155">Load model</text>
+  <line x1="65" y1="395" x2="165" y2="395" stroke="#94a3b8"/>
+  <text x="115" y="430" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Serve requests</text>
+  <line x1="65" y1="450" x2="165" y2="450" stroke="#94a3b8"/>
+  <text x="115" y="480" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Shutdown</text>
+  <text x="115" y="500" text-anchor="middle" font-family="Arial" font-size="12" fill="#334155">Close resources</text>
+</svg>
