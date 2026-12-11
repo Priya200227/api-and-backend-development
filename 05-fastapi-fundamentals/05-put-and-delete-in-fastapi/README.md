@@ -7,20 +7,8 @@
 
 [← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
-## 1. Recap: completing CRUD
 
-The patient-management API now supports the four CRUD operations:
-
-| CRUD operation | HTTP method | Endpoint in this project | Purpose |
-|---|---|---|---|
-| Create | `POST` | `/create` | Add a new patient. |
-| Read | `GET` | `/view`, `/patient/{patient_id}`, `/sort` | Retrieve patient records. |
-| Update | `PUT` | `/edit/{patient_id}` | Update an existing patient's information. |
-| Delete | `DELETE` | `/delete/{patient_id}` | Remove a patient record. |
-
-Video 6 implements the two remaining operations: **Update** and **Delete**.
-
-## 2. Update endpoint: what does the client send?
+## 1. Update endpoint: what does the client send?
 
 To update one patient, the client sends two pieces of information:
 
@@ -45,7 +33,7 @@ Request body:
 
 The client does not have to send every patient field in this tutorial's update workflow. The name, age, gender and height should remain as they were.
 
-## 3. Why create a separate Pydantic model for updates?
+## 2. Why create a separate Pydantic model for updates?
 
 The original `Patient` model is used when creating a patient. Its input fields are required because a new patient record needs all of those values.
 
@@ -84,7 +72,7 @@ can be omitted from the incoming request body. If the client sends no `city`, th
 
 This lets one model accept requests that contain different subsets of fields.
 
-## 4. Build the PUT endpoint
+## 3. Build the PUT endpoint
 
 The tutorial registers the update endpoint using `@app.put('/edit/{patient_id}')`.
 
@@ -132,7 +120,7 @@ The endpoint has two inputs:
 - `patient_id: str` comes from the URL path.
 - `patient_update: PatientUpdate` comes from the JSON request body and is validated by Pydantic.
 
-## 5. Understand `model_dump(exclude_unset=True)`
+## 4. Understand `model_dump(exclude_unset=True)`
 
 This is the most important detail in the update logic.
 
@@ -175,7 +163,7 @@ for key, value in updated_patient_info.items():
 
 For the example above, the city and weight are replaced while the other existing values remain unchanged.
 
-## 6. Recalculate BMI and verdict after an update
+## 5. Recalculate BMI and verdict after an update
 
 Updating height or weight can change a patient's BMI. A changed BMI can also change the verdict. The stored computed values must therefore be recalculated after an update.
 
@@ -228,7 +216,7 @@ flowchart TD
     M --> N["Return 200 Patient updated successfully"]
 ```
 
-## 7. Test the PUT endpoint
+## 6. Test the PUT endpoint
 
 Open Swagger UI:
 
@@ -287,7 +275,7 @@ Send a request for an unknown ID such as `P010`. The endpoint should return:
 
 with status `404`.
 
-## 8. Delete endpoint: remove a patient
+## 7. Delete endpoint: remove a patient
 
 The delete endpoint needs only one input: the patient ID. The ID is supplied as a path parameter, so the client does not need to send a request body.
 
@@ -330,7 +318,7 @@ def delete_patient(patient_id: str):
 
 The statement `del data[patient_id]` removes the patient record associated with that dictionary key.
 
-## 9. Test the DELETE endpoint
+## 8. Test the DELETE endpoint
 
 In Swagger UI, find `DELETE /delete/{patient_id}`.
 
@@ -356,7 +344,7 @@ The tutorial returns status `200`. Check `GET /view` afterwards to confirm that 
 
 Send an unknown ID such as `P010`. The endpoint should return status `404` with the detail `Patient not found`.
 
-## 10. PUT and DELETE: quick comparison
+## 9. PUT and DELETE: quick comparison
 
 | Detail | PUT update endpoint | DELETE endpoint |
 |---|---|---|
@@ -368,7 +356,7 @@ Send an unknown ID such as `P010`. The endpoint should return status `404` with 
 | Missing patient | `404` | `404` |
 | Success status in the tutorial | `200` | `200` |
 
-## 11. Important API design and code-review notes
+## 10. Important API design and code-review notes
 
 ### PUT versus PATCH
 
@@ -395,7 +383,7 @@ The uploaded script sets `reverse=True` when `order == "asc"`. Python's `sorted(
 
 This project uses a JSON file as a learning store. It is not suitable for concurrent production writes or real patient records. A production system needs an appropriate database, access control, auditability, and careful handling of sensitive medical data.
 
-## 12. Quick revision
+## 11. Quick revision
 
 - The update endpoint receives a patient ID through a path parameter and changed values through a request body.
 - A separate `PatientUpdate` model makes update fields optional.
