@@ -31,7 +31,7 @@ Request body:
 }
 ```
 
-The client does not have to send every patient field in this tutorial's update workflow. The name, age, gender and height should remain as they were.
+The client does not have to send every patient field. The name, age, gender and height should remain as they were.
 
 ## 2. Why create a separate Pydantic model for updates?
 
