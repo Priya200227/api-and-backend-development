@@ -39,7 +39,7 @@ The original `Patient` model is used when creating a patient. Its input fields a
 
 That model is not suitable for a partial update: the client may send only `city`, only `weight`, or a few other fields.
 
-The video therefore creates a second Pydantic model called `PatientUpdate`. It contains the editable fields, but each field has a default value of `None`.
+So, I created a second Pydantic model called `PatientUpdate`. It contains the editable fields, but each field has a default value of `None`.
 
 ```python
 from typing import Annotated, Literal, Optional
