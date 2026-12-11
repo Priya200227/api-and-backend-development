@@ -41,7 +41,7 @@ def view_patient(patient_id: str):
     ...
 ```
 
-FastAPI takes the value from the path segment and passes it to the function parameter with the matching name. The tutorial uses `str` because the sample IDs look like `P01` and `P002`, not plain integers.
+FastAPI takes the value from the path segment and passes it to the function parameter with the matching name. The tutorial uses `str` because the sample IDs look like `P001` and `P002`, not plain integers.
 
 ![Path parameter identifies a specific resource](../assets/03-path-and-query-parameters/01-path-vs-query-parameters.png)
 
