@@ -245,4 +245,4 @@ Path and query parameters can be used together in the same path operation when t
 
 ---
 
-**Next →** [POST Request and Request Body](../04-post-request-and-request-body/README.md)
+**Back** [HTTP Methods in FastAPI](.../02-http-methods-in-fastapi/README.md) | **Next →** [POST Request and Request Body](../04-post-request-and-request-body/README.md)
