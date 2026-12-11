@@ -241,15 +241,7 @@ http://127.0.0.1:8000/docs
 | Submit a new valid patient such as `P006` | `201` with `Patient created successfully` |
 | Retrieve all records after creation | The new patient appears with calculated BMI and verdict |
 
-## 10. Important notes from reviewing the supplied code
-
-- The uploaded script names the endpoint parameter `pateint`. This spelling is valid Python because the name is used consistently, but `patient` is clearer.
-- The transcript says BMI should be rounded to two decimal places, while the supplied `bmi` property returns the unrounded calculation. To match the narration, use `return round(bmi, 2)`.
-- The transcript describes the verdict boundaries as under 18.5, below 25, below 30, and 30 or above. The supplied script uses `< 24.9` and `< 29.9`, leaving boundary ranges that fall through to the final `Obesity` branch. The model snippet above uses the narrated boundaries to avoid those gaps.
-
-The JSON file is a simple learning store for this exercise. It is not a production database and should not be used to store real patient records.
-
-## 11. Quick revision
+## 10. Quick revision
 
 - Use **POST** when the client submits data for the server to create a resource.
 - A **request body** carries data from the client to the server, commonly as JSON.
