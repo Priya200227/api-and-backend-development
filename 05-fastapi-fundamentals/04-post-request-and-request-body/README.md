@@ -74,7 +74,7 @@ The input fields are required because the model does not provide default values 
 
 ### Model structure
 
-The following is the structure used in the [Code](05-fastapi-fundamentals/04-post-request-and-request-body/post_request.py):
+The following is the structure used in the [Code](.../post_request.py):
 
 ```python
 from pydantic import BaseModel, Field, computed_field
