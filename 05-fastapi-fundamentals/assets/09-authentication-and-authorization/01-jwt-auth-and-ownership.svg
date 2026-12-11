@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+  <rect width="1000" height="720" fill="#f8fafc"/>
+  <text x="500" y="45" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#172033">JWT Authentication and Resource Authorization</text>
+  <rect x="70" y="95" width="250" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="195" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Client</text>
+  <text x="195" y="167" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Login credentials</text>
+  <rect x="375" y="95" width="250" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">FastAPI Auth</text>
+  <text x="500" y="167" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Verify credentials / issue JWT</text>
+  <rect x="680" y="95" width="250" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="805" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">User database</text>
+  <text x="805" y="167" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">User identity and password hash</text>
+  <path d="M320 150 H365" stroke="#475569" stroke-width="2.5"/><path d="M355 142 L368 150 L355 158" stroke="#475569" stroke-width="2.5" fill="none"/>
+  <path d="M625 150 H670" stroke="#475569" stroke-width="2.5"/><path d="M660 142 L673 150 L660 158" stroke="#475569" stroke-width="2.5" fill="none"/>
+  <path d="M500 205 V270" stroke="#475569" stroke-width="3"/><path d="M492 260 L500 273 L508 260" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="265" y="280" width="470" height="90" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="500" y="318" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Signed JWT returned to client</text>
+  <text x="500" y="346" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Client sends Authorization: Bearer &lt;token&gt;</text>
+  <path d="M500 370 V425" stroke="#475569" stroke-width="3"/><path d="M492 415 L500 428 L508 415" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="265" y="435" width="470" height="90" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="500" y="473" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Verify token and load current user</text>
+  <text x="500" y="501" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Depends(current_active_user)</text>
+  <path d="M500 525 V575" stroke="#475569" stroke-width="3"/><path d="M492 565 L500 578 L508 565" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="80" y="585" width="390" height="90" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="275" y="622" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#172033">Authorization check</text>
+  <text x="275" y="650" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Does this user own the post?</text>
+  <rect x="530" y="585" width="390" height="90" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="725" y="622" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#172033">Process protected action</text>
+  <text x="725" y="650" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Only after ownership/permission passes</text>
+  <path d="M470 630 H520" stroke="#475569" stroke-width="2.5"/><path d="M510 622 L523 630 L510 638" stroke="#475569" stroke-width="2.5" fill="none"/>
+</svg>
