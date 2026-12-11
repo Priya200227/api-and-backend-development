@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#f8fafc"/>
+  <text x="550" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172033">Modular FastAPI Application Architecture</text>
+  <rect x="55" y="90" width="220" height="105" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="165" y="130" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Client</text>
+  <text x="165" y="160" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Browser / Streamlit / API client</text>
+  <path d="M275 142 H385" stroke="#475569" stroke-width="3" fill="none"/><path d="M375 134 L388 142 L375 150" stroke="#475569" stroke-width="3" fill="none"/>
+  <text x="330" y="128" text-anchor="middle" font-family="Arial" font-size="13" fill="#475569">HTTP</text>
+  <rect x="390" y="90" width="250" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="515" y="130" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Uvicorn / ASGI</text>
+  <text x="515" y="160" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Receives HTTP connections</text>
+  <path d="M640 142 H730" stroke="#475569" stroke-width="3" fill="none"/><path d="M720 134 L733 142 L720 150" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="735" y="90" width="310" height="105" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="890" y="130" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">main.py</text>
+  <text x="890" y="160" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">FastAPI app + composition</text>
+  <path d="M890 195 V255" stroke="#475569" stroke-width="3" fill="none"/><path d="M882 245 L890 258 L898 245" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="120" y="265" width="860" height="92" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="550" y="301" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172033">Cross-cutting middleware</text>
+  <text x="550" y="330" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">Timing · CORS · Logging · Request IDs</text>
+  <path d="M550 357 V410" stroke="#475569" stroke-width="3" fill="none"/><path d="M542 400 L550 413 L558 400" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="70" y="420" width="285" height="125" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="212" y="462" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172033">APIRouter modules</text>
+  <text x="212" y="493" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">routes/issues.py</text>
+  <text x="212" y="517" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">routes/users.py</text>
+  <rect x="407" y="420" width="285" height="125" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="550" y="462" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172033">Pydantic schemas</text>
+  <text x="550" y="493" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Request validation</text>
+  <text x="550" y="517" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Response contracts</text>
+  <rect x="745" y="420" width="285" height="125" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="887" y="462" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172033">Storage / services</text>
+  <text x="887" y="493" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">JSON / SQLAlchemy / APIs</text>
+  <text x="887" y="517" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Business operations</text>
+  <path d="M355 480 H400" stroke="#64748b" stroke-width="2.5"/><path d="M392 472 L402 480 L392 488" stroke="#64748b" stroke-width="2.5" fill="none"/>
+  <path d="M692 480 H738" stroke="#64748b" stroke-width="2.5"/><path d="M730 472 L740 480 L730 488" stroke="#64748b" stroke-width="2.5" fill="none"/>
+  <rect x="270" y="610" width="560" height="90" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="550" y="648" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172033">Persistent data and external services</text>
+  <text x="550" y="676" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">JSON files · Relational database · ImageKit · AI/LLM services</text>
+  <path d="M887 545 V585 H830" stroke="#64748b" stroke-width="2.5" fill="none"/><path d="M840 577 L827 585 L840 593" stroke="#64748b" stroke-width="2.5" fill="none"/>
+</svg>
