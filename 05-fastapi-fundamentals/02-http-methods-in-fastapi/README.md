@@ -114,8 +114,6 @@ The JSON file is used to make the first CRUD workflow easy to see. It should not
 - There are no database transactions, indexes or relational constraints.
 - The file is not suitable for storing real medical records.
 
-We will replace this learning storage with a proper database when database integration is covered later.
-
 ## 7. Quick revision
 
 - The HTTP method communicates the operation the client intends to perform.
