@@ -44,24 +44,6 @@ A structured learning path covering FastAPI fundamentals, modular API architectu
 - [FastAPI Official Documentation](https://fastapi.tiangolo.com/)
 - [SQLAlchemy 2.0 Documentation](https://docs.sqlalchemy.org/en/20/)
 
-## Topics Still to Learn
-
-These are useful FastAPI/backend topics, but they were not fully covered by the videos documented above. Keep them as a future learning backlog rather than marking them complete.
-
-| Topic | What to study |
-|---|---|
-| Automated testing | pytest, TestClient, dependency overrides and async tests |
-| Database migrations | Alembic, migration history and schema changes |
-| Background processing | BackgroundTasks and task queues such as Celery or ARQ |
-| Streaming | StreamingResponse and Server-Sent Events for LLM output |
-| WebSockets | Two-way real-time communication |
-| Headers and cookies | Header(), Cookie(), response cookies and secure cookie attributes |
-| Configuration | Pydantic Settings, environment variables and secret management |
-| Pagination and filtering | Offset and cursor pagination, query validation |
-| Rate limiting | Protecting endpoints from excessive requests |
-| Observability | Structured logging, tracing and metrics |
-| Production deployment | Process management, reverse proxy, HTTPS and deployment configuration |
-
 ## Recommended Practical Outcome
 
 Extend the Patient Management API from the CampusX chapters into a modular application:
