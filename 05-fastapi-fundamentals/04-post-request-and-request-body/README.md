@@ -10,22 +10,8 @@
 > [!IMPORTANT]
 > **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review [Pydantic fundamentals](https://github.com/Priya200227/python-learning/tree/main/10_pydantic) before studying this request-body workflow if those concepts are unfamiliar.
 
-## 1. Recap: where this lesson fits
 
-The patient-management API has been built incrementally:
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/` | `GET` | Return a welcome message. |
-| `/about` | `GET` | Describe the API. |
-| `/view` | `GET` | Return all patient records. |
-| `/patient/{patient_id}` | `GET` | Return one patient using a path parameter. |
-| `/sort` | `GET` | Sort patient records using query parameters. |
-| `/create` | `POST` | Create and store a new patient record. |
-
-The earlier endpoints mainly retrieve information. This lesson adds the **Create** part of CRUD.
-
-## 2. Why use a POST request?
+## 1. Why use a POST request?
 
 A client sends an HTTP request to an API endpoint. The method communicates the kind of operation the client wants to perform.
 
@@ -35,7 +21,7 @@ A client sends an HTTP request to an API endpoint. The method communicates the k
 
 For this lesson, the client sends a `POST` request to `/create`.
 
-## 3. What is a request body?
+## 2. What is a request body?
 
 A **request body** is the part of an HTTP request that carries data from the client to the server. It is commonly used with methods such as POST and PUT to transmit structured data, such as JSON or XML.
 
@@ -57,7 +43,7 @@ Example request body:
 
 Notice that **BMI and verdict are not sent by the client**. The API calculates those fields from height and weight.
 
-## 4. The three-step creation workflow
+## 3. The three-step creation workflow
 
 The lesson builds the endpoint around three steps:
 
@@ -66,7 +52,7 @@ The lesson builds the endpoint around three steps:
 3. **Store the record:** When validation succeeds, the endpoint checks for a duplicate patient ID, adds the new patient to the existing data and saves the updated dictionary to `patients.json`.
 
 
-## 5. Create a Pydantic model for the request body
+## 4. Create a Pydantic model for the request body
 
 The video uses Pydantic because the incoming data must be checked before it is stored. A Pydantic model describes the fields the API expects and the rules those fields must satisfy.
 
@@ -131,7 +117,7 @@ class Patient(BaseModel):
 
 The computed fields are derived from the validated height and weight. The client does not need to supply them in the request body.
 
-## 6. Build the POST endpoint
+## 5. Build the POST endpoint
 
 FastAPI uses `@app.post()` to register a POST path operation. In the function signature, the parameter is typed as `Patient`:
 
@@ -172,7 +158,7 @@ Because the parameter is declared as a Pydantic model, FastAPI reads the incomin
 
 If the request body does not satisfy the model's expected fields or constraints, validation fails and the endpoint does not proceed with saving that record.
 
-## 7. Check for duplicate patient IDs
+## 6. Check for duplicate patient IDs
 
 The JSON file stores patients in a dictionary where the patient ID is the key:
 
@@ -197,7 +183,7 @@ if patient.id in data:
 
 If the ID is already present, the API returns a `400 Bad Request` error rather than overwriting the existing patient.
 
-## 8. Convert the Pydantic model and save the data
+## 7. Convert the Pydantic model and save the data
 
 The existing JSON content is loaded as a Python dictionary by `load_data()`. The newly validated request is a Pydantic object, so the endpoint converts it into a dictionary before adding it to the existing data.
 
@@ -219,7 +205,7 @@ def save_data(data):
 
 The `"w"` mode opens the file for writing, replacing its previous contents with the updated data.
 
-## 9. Return a successful creation response
+## 8. Return a successful creation response
 
 After saving the data, the endpoint returns a JSON response:
 
@@ -232,7 +218,7 @@ return JSONResponse(
 
 The status code is **201 Created**, indicating that the request successfully created a resource. The response body contains a confirmation message.
 
-## 10. Test the endpoint using Swagger UI
+## 9. Test the endpoint using Swagger UI
 
 With the FastAPI server running, open:
 
@@ -255,7 +241,7 @@ http://127.0.0.1:8000/docs
 | Submit a new valid patient such as `P006` | `201` with `Patient created successfully` |
 | Retrieve all records after creation | The new patient appears with calculated BMI and verdict |
 
-## 11. Important notes from reviewing the supplied code
+## 10. Important notes from reviewing the supplied code
 
 - The uploaded script names the endpoint parameter `pateint`. This spelling is valid Python because the name is used consistently, but `patient` is clearer.
 - The transcript says BMI should be rounded to two decimal places, while the supplied `bmi` property returns the unrounded calculation. To match the narration, use `return round(bmi, 2)`.
@@ -263,7 +249,7 @@ http://127.0.0.1:8000/docs
 
 The JSON file is a simple learning store for this exercise. It is not a production database and should not be used to store real patient records.
 
-## 12. Quick revision
+## 11. Quick revision
 
 - Use **POST** when the client submits data for the server to create a resource.
 - A **request body** carries data from the client to the server, commonly as JSON.
@@ -278,4 +264,4 @@ The JSON file is a simple learning store for this exercise. It is not a producti
 
 **Code:** [post_request.py](./post_request.py)
 
-**Next →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md)
+**Back** [Path and Query Parameters in FastAPI](../03-path-and-query-parameters/README.md) | **Next →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md)
