@@ -1,11 +1,11 @@
 # FastAPI Project Architecture and Routing
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
 > **Sources:** Traversy Media - [FastAPI Crash Course](https://youtu.be/8TMQcRcBnW8?si=c7R9Xlih0G4KLi2T) | [GitHub Repo](https://github.com/bradtraversy/fastapi-issue-tracker) · Dave Ebbelaar -[FastAPI for AI Applications](https://youtu.be/-IaCV5-mlSk?si=-1bHXNyKhleeQIjU) | [GitHub Repo](https://github.com/daveebbelaar/fastapi-tutorial) · NeuralNine - [FastAPI Full Crash Course](https://youtu.be/rvFsGRvj9jo?si=MgpaJaPq5dDlvWE6) (revision of synchronous and asynchronous endpoint concepts).
 >
 > **Purpose:** Understand how a FastAPI application is split into modules, how `APIRouter` composes routes, why request and response schemas are separate, and how a small API can be organised so it remains understandable as it grows.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ## 1. Why project structure matters
 
