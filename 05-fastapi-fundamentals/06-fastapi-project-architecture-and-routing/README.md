@@ -89,7 +89,7 @@ fastapi-tutorial/
 
 ## 3. What is APIRouter?
 
-`APIRouter` lets you define a group of related path operations separately from the main FastAPI application.
+`APIRouter` lets you define a group of related path operations separately from the main FastAPI application. The detailed information [APIRouter](.../APIRouter.md)
 
 Example from the Traversy project:
 
