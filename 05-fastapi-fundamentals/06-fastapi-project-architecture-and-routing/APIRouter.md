@@ -245,3 +245,9 @@ One important distinction: a dependency placed in the router's `dependencies` li
 
 **Think of `main.py` as the application composition point and each feature router as a group of related API operations.**
 
+---
+
+### Reference
+
+- [Yash Jain - APIRouter Explanation](https://youtu.be/9jCcV53Xcc0?si=GZGkW32AzNDgux8f)
+- [FastAPI Bigger Applications - Multiple Files](https://fastapi.tiangolo.com/tutorial/bigger-applications/?utm_source=chatgpt.com#an-example-file-structure)
