@@ -276,5 +276,3 @@ These are useful next topics, but do not mark them as completed just because the
 ---
 
 **Previous →** [Authentication and Authorization](../09-authentication-and-authorization/README.md)
-
-**Next →** [FastAPI Fundamentals Index](../README.md)
