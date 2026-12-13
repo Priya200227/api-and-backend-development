@@ -30,7 +30,7 @@ Both demonstrate the same architectural idea: **the main application composes sm
 
 ## 2. Project structures from the two references
 
-### A. Traversy Media – Issue Tracker
+### A. Traversy Media - Issue Tracker
 
 This is the project structure represented in the repository. The `data/` directory is created at runtime and ignored by Git.
 
@@ -66,7 +66,7 @@ fastapi-issue-tracker/
 | `data/issues.json` | Stores issue records between application restarts. |
 | `requirements.txt` | Lists Python dependencies. |
 
-### B. Dave Ebbelaar – AI event API
+### B. Dave Ebbelaar - AI event API
 
 ```text
 fastapi-tutorial/
