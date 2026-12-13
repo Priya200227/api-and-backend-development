@@ -343,23 +343,20 @@ The repository's current sample stops at validation, printing the event and retu
 
 - `APIRouter` groups related path operations into a separate module.
 - `include_router()` connects routers to the main application or another router.
-- `prefix` composes the final route path; `tags` group operations in API docs.
+- `prefix` composes the final route path; `tags` groups operations in API docs.
 - Request, update and response schemas serve different purposes.
-- `response_model` validates, serializes and filters endpoint output.
+- `response_model` validates, serializes, and filters endpoint output.
 - UUIDs provide unique identifiers but do not replace authorization checks.
 - Storage logic should be separated from endpoint logic.
 - A modular structure makes it easier to add database, authentication and AI-service modules later.
 
 ## References
 
-- [Traversy Media - FastAPI Issue Tracker repository](https://github.com/bradtraversy/fastapi-issue-tracker)
-- [Dave Ebbelaar - FastAPI tutorial repository](https://github.com/daveebbelaar/fastapi-tutorial)
-- [FastAPI - Bigger Applications / APIRouter](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
+- [FastAPI APIRouter class](https://fastapi.tiangolo.com/reference/apirouter/#fastapi.APIRouter.put--example)
+- [FastAPI - Bigger Applications / Multiple Files](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 - [FastAPI - Response Models](https://fastapi.tiangolo.com/tutorial/response-model/)
 - [FastAPI - Path Operation Configuration](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)
 
 ---
 
-**Previous →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md)
-
-**Next →** [Database Integration with SQLAlchemy ORM](../07-database-integration-with-sqlalchemy-orm/README.md)
+**Previous →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md) | **Next →** [Database Integration with SQLAlchemy ORM](../07-database-integration-with-sqlalchemy-orm/README.md)
