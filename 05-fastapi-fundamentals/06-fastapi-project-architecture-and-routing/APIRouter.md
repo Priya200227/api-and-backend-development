@@ -1,5 +1,5 @@
 
-### Feature-based routing: Organize endpoints around business features
+# Feature-based routing: Organize endpoints around business features
 
 `APIRouter` is not another FastAPI application.
 
@@ -11,7 +11,7 @@ In other words:
 
 **`APIRouter` is not just a way to split a long Python file into smaller files. It allows us to organize an API around business features, apply common configuration to groups of endpoints, and compose those groups into one application.**
 
-#### A. Method-based routing vs feature-based routing
+### A. Method-based routing vs feature-based routing
 
 There are two ways to think about organizing routes.
 
@@ -58,7 +58,7 @@ For example:
 
 This makes the code easier to navigate because related business logic is grouped together.
 
-#### B. Example: Todo and User routers
+### B. Example: Todo and User routers
 
 **Todo router**
 
@@ -120,7 +120,7 @@ These are simplified examples. Real sign-up and sign-in endpoints should accept 
 
 Notice that each router has its own prefix and tag, while all HTTP methods belonging to that feature remain together.
 
-#### C. Exporting routers through `__init__.py`
+### C. Exporting routers through `__init__.py`
 
 The `__init__.py` file allows the router directory to be used as a Python package.
 
@@ -137,7 +137,7 @@ __all__ = ["todo_router", "user_router"]
 
 `__all__` is a Python convention that defines what gets exposed by a wildcard import (`from package import *`). It is not a FastAPI feature and is not required when importing the routers explicitly.
 
-#### D. Registering routers in the main application
+### D. Registering routers in the main application
 
 The main application imports the routers and includes them:
 
@@ -204,7 +204,7 @@ The same router can therefore have its own feature prefix while the main applica
 
 See Section 4 for more details about route prefixes and API versioning.
 
-#### F. Applying common configuration to a router
+### F. Applying common configuration to a router
 
 An important advantage of `APIRouter` is that common configuration can be applied to a whole group of endpoints.
 
@@ -233,7 +233,7 @@ Router-level dependencies are particularly useful when a whole group of endpoint
 
 One important distinction: a dependency placed in the router's `dependencies` list is executed, but its returned value is not automatically passed into the endpoint function. If an endpoint needs the current user object, inject that dependency as a parameter too.
 
-#### Key takeaway
+### Key takeaway
 
 `APIRouter` helps us:
 
