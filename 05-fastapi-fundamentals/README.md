@@ -1,6 +1,6 @@
 # FastAPI Fundamentals and Backend Development
 
-[← Back to api-and-backend-development](https://github.com/Priya200227/api-and-backend-development)
+[← Back to API and Backend Development Repo](https://github.com/Priya200227/api-and-backend-development)
 
 A structured learning path covering FastAPI fundamentals, modular API architecture, database integration, file uploads, authentication, and application lifecycle concepts.
 
