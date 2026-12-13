@@ -356,7 +356,8 @@ The repository's current sample stops at validation, printing the event and retu
 - [FastAPI - Bigger Applications / Multiple Files](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 - [FastAPI - Response Models](https://fastapi.tiangolo.com/tutorial/response-model/)
 - [FastAPI - Path Operation Configuration](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)
-- [FastAPI APIRouter](https://medium.com/algomart/fastapi-apirouter-explained-how-to-organize-routes-the-right-way-c6f7e9e9e5e0)
+- [FastAPI- APIRouter](https://medium.com/algomart/fastapi-apirouter-explained-how-to-organize-routes-the-right-way-c6f7e9e9e5e0)
+- [FastAPI APIRouter - Vizlearn](https://vizlearn.in/fastapi/apirouter.html)
 ---
 
 **Previous →** [PUT and DELETE in FastAPI](../05-put-and-delete-in-fastapi/README.md) | **Next →** [Database Integration with SQLAlchemy ORM](../07-database-integration-with-sqlalchemy-orm/README.md)
