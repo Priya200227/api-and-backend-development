@@ -7,7 +7,7 @@ A `prefix` adds a common starting path to every endpoint inside a router.
 
 **Remember:** prefix affects the URL
 
-```json
+```
 router = APIRouter(prefix="/todos")
 
 @router.get("/")
