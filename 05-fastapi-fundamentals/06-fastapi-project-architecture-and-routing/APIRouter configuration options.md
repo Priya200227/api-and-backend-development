@@ -58,8 +58,8 @@ router = APIRouter(
 )
 ```
 
-|---|---|---|
 | Option | Simple meaning | Changes URL? |
+|---|---|---|
 | prefix | Common URL starting path | Yes |
 | tags | Group endpoints in Swagger | No |
 | responses | Document common response codes | No|
