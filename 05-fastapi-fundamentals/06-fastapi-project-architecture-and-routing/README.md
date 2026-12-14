@@ -285,9 +285,16 @@ import uuid
 issue_id = str(uuid.uuid4())
 ```
 
-A UUID is a 128-bit identifier commonly represented as a string. It avoids maintaining a simple sequential counter in the application.
+A UUID is a 128-bit identifier commonly represented as a string. It avoids the need to maintain a simple sequential counter in the application.
 
-UUIDs are identifiers, not an authorization system. An endpoint must still check whether the authenticated user is allowed to access the resource.
+UUIDs are identifiers, not an authorization system. An endpoint must still check whether the authenticated user can access the resource.
+
+> [!IMPORTANT]
+> UUID stands for Universally Unique Identifier. It's a unique ID that identifies a record, object, user, or other resource in an application.
+> UUIDs are designed to make collisions extremely unlikely, even when different systems generate IDs independently. These are particularly useful when multiple services or systems need to generate IDs independently.
+> Python has a built-in `uuid` module. `uuid4()` generates a UUID using random or pseudo-random values.
+> **Important:** UUIDs are identifiers, not security mechanisms. Using UUIDs does not replace authentication or authorization. UUID is simply a way to give a resource a highly collision-resistant unique identifier. It's not a special FastAPI feature.
+> FastAPI can validate and parse the UUID from the URL.
 
 ## 8. Storage separation
 
