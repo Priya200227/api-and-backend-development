@@ -6,7 +6,7 @@ Prefix, Tags, Responses, Dependencies are APIRouter configuration options, not p
 A `prefix` adds a common starting path to every endpoint inside a router.
 
 **Remember:** prefix affects the URL
-```
+```http
 router = APIRouter(prefix="/todos")
 
 @router.get("/")
