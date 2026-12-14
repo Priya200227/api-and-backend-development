@@ -106,6 +106,8 @@ router = APIRouter(
 - `tags` groups those operations together in the generated API documentation.
 - The router can be included in the application using `app.include_router()`.
 
+For a detailed explanation of [APIRouter configuration options](./APIRouter_configuration_options.md)
+
 ### Register the router with the application
 
 ```python
