@@ -35,7 +35,7 @@ router = APIRouter(
 )
 ```
 
-### 3. responses - What responses should be documented?
+## 3. responses - What responses should be documented?
 
 `responses` documents common possible responses in OpenAPI/Swagger. For example, you can document that a Todo endpoint may return a 404 error. 
 
@@ -51,7 +51,7 @@ router = APIRouter(
 )
 ```
 
-### 4. dependencies - What should run before accessing the routes?
+## 4. dependencies - What should run before accessing the routes?
 
 A dependency is a function FastAPI runs as part of handling a request. For example, `require_login` is a dependency function, checks whether the request is authenticated. Every request to this router runs that dependency. Without valid authentication, the dependency can reject the request.
 
