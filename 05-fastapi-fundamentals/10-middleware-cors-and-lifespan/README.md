@@ -273,7 +273,3 @@ These are useful next topics, but do not mark them as completed just because the
 - [FastAPI - CORS](https://fastapi.tiangolo.com/tutorial/cors/)
 - [FastAPI - Lifespan](https://fastapi.tiangolo.com/advanced/lifespan/)
 - [FastAPI - Async](https://fastapi.tiangolo.com/async/)
-
----
-
-**Previous →** [Authentication and Authorization](../09-authentication-and-authorization/README.md)
