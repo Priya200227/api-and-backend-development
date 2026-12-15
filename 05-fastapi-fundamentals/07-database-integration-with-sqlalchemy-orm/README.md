@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Source:** Tech With Tim – [FastAPI Photo/Video Sharing project](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
+> **Source:** Tech With Tim - [FastAPI Photo/Video Sharing project](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
 > 
 > **Purpose:** Understand how FastAPI uses SQLAlchemy ORM to work with a relational database, manage asynchronous sessions, perform CRUD operations, and model relationships between tables.
 
@@ -300,11 +300,11 @@ The database URL, driver, and some data types must match the database dialect. D
 
 ## References
 
-- [Tech With Tim – FastAPI Photo/Video Sharing repository](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
-- [SQLAlchemy 2.0 – ORM Quick Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
-- [SQLAlchemy 2.0 – AsyncIO](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
-- [FastAPI – Dependencies with `yield`](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/)
-- [FastAPI – SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
+- [Tech With Tim - FastAPI Photo/Video Sharing repository](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
+- [SQLAlchemy 2.0 - ORM Quick Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
+- [SQLAlchemy 2.0 - AsyncIO](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
+- [FastAPI - Dependencies with `yield`](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/)
+- [FastAPI - SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
 
 ---
 
