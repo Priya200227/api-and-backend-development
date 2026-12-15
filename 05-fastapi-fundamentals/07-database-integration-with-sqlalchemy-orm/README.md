@@ -56,7 +56,7 @@ Both approaches ultimately execute database operations. With ORM, SQLAlchemy con
 
 **Practical rule:** use ORM for common application CRUD and relationship handling. Keep SQL skills for analytical queries, window functions, complex joins and performance investigation. Benchmark important queries rather than assuming ORM is always faster or slower.
 
-![ORM mapping and database session lifecycle](../assets/07-database-integration-with-sqlalchemy-orm/01-orm-session-lifecycle.svg)
+![ORM mapping and database session lifecycle](../assets/07-database-integration-with-sqlalchemy-orm/07-orm-async-session-flow.svg)
 
 ## 2. ORM models and Pydantic schemas are different
 
