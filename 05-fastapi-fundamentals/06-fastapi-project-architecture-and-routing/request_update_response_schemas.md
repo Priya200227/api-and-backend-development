@@ -62,3 +62,30 @@ update_data = patient.model_dump(exclude_unset=True)
 > 
 > `PATCH` generally represents partially modifying the resource.
 > So this optional-field pattern is particularly useful with PATCH.
+
+### C. Response Schema - What data should the API return?
+
+Suppose your database contains:
+
+``` python
+{
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Rahul",
+    "age": 25,
+    "city": "Bangalore",
+    "internal_notes": "Follow-up required"
+}
+```
+You might not want to expose `internal_notes` to the client.
+
+Define a response schema:
+
+``` python
+class PatientResponse(BaseModel):
+    id: str
+    name: str
+    age: int
+    city: str
+```
+
+This defines which fields should appear in the API response.
