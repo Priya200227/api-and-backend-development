@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img" aria-labelledby="title desc">
+  <title id="title">SQLAlchemy ORM and Async Session Flow in FastAPI</title>
+  <desc id="desc">A detailed diagram separating one-time application setup from the per-request database session lifecycle. It shows ORM models mapped to tables, an async engine bound to an async session factory, FastAPI dependency injection yielding an AsyncSession to an endpoint, SQL execution through the engine to the database, transaction commit or rollback, and session cleanup.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFF"/><stop offset="1" stop-color="#EEF3FA"/></linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14213D"/><stop offset="1" stop-color="#253B63"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#15233B" flood-opacity="0.10"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#52647D"/></marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#2563EB"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#16804A"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#C66A13"/></marker>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#17243A}
+      .title{font-size:34px;font-weight:750;fill:#FFFFFF;letter-spacing:.2px}
+      .subtitle{font-size:16px;fill:#D9E4F6}
+      .section{font-size:18px;font-weight:750;fill:#263A58;letter-spacing:.8px}
+      .cardTitle{font-size:19px;font-weight:750}
+      .cardSub{font-size:14px;fill:#4A5B73}
+      .mono{font-family:Consolas,"Courier New",monospace;font-size:14px;fill:#24364E}
+      .small{font-size:13px;fill:#52647D}
+      .body{font-size:15px;fill:#34445B}
+      .step{font-size:14px;font-weight:800;fill:#FFFFFF}
+      .white{fill:#FFFFFF}
+      .arrowLabel{font-size:12px;font-weight:650;fill:#52647D}
+      .footerTitle{font-size:18px;font-weight:750;fill:#FFFFFF}
+      .footerText{font-size:14px;fill:#E7EEF9}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1240" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="125" fill="url(#header)"/>
+  <text x="64" y="57" class="title">SQLAlchemy ORM + Async Sessions in FastAPI</text>
+  <text x="66" y="91" class="subtitle">How models, the engine, sessions, dependency injection and transactions work together</text>
+  <rect x="1314" y="35" width="220" height="38" rx="19" fill="#FFFFFF" opacity=".13"/>
+  <text x="1424" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">CONCEPTUAL FLOW</text>
+
+  <!-- SECTION 1: SETUP -->
+  <circle cx="76" cy="169" r="17" fill="#2563EB"/><text x="76" y="174" text-anchor="middle" class="step">1</text>
+  <text x="105" y="175" class="section">ONE-TIME APPLICATION SETUP</text>
+  <text x="1533" y="175" text-anchor="end" class="small">Configured when the application starts</text>
+
+  <!-- ORM model card -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="204" width="330" height="190" rx="18" fill="#E5F0FF" stroke="#3977D5" stroke-width="2"/>
+    <rect x="58" y="204" width="330" height="12" rx="6" fill="#3977D5"/>
+  </g>
+  <text x="84" y="246" class="cardTitle" fill="#174A91">Python ORM model</text>
+  <text x="84" y="278" class="mono">class Post(Base):</text>
+  <text x="84" y="304" class="mono">    id = mapped_column(...)</text>
+  <text x="84" y="330" class="mono">    title = mapped_column(...)</text>
+  <text x="84" y="365" class="cardSub">Defines mapped columns and relationships</text>
+
+  <!-- DB table card -->
+  <g filter="url(#shadow)">
+    <rect x="438" y="204" width="330" height="190" rx="18" fill="#E5F8EE" stroke="#239B5B" stroke-width="2"/>
+    <rect x="438" y="204" width="330" height="12" rx="6" fill="#239B5B"/>
+  </g>
+  <text x="464" y="246" class="cardTitle" fill="#17613D">Relational database</text>
+  <text x="464" y="279" class="mono">posts table</text>
+  <rect x="464" y="296" width="276" height="39" rx="7" fill="#FFFFFF" stroke="#A9DCC1"/>
+  <text x="476" y="320" class="small" font-weight="700">id (PK)</text><text x="572" y="320" class="small" font-weight="700">title</text><text x="664" y="320" class="small" font-weight="700">...</text>
+  <text x="464" y="365" class="cardSub">Stores rows, columns, primary and foreign keys</text>
+
+  <path d="M390 294 H430" fill="none" stroke="#3977D5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <text x="410" y="280" text-anchor="middle" class="arrowLabel">maps to</text>
+
+  <!-- Engine -->
+  <g filter="url(#shadow)">
+    <rect x="818" y="204" width="330" height="190" rx="18" fill="#F0EAFE" stroke="#8250D4" stroke-width="2"/>
+    <rect x="818" y="204" width="330" height="12" rx="6" fill="#8250D4"/>
+  </g>
+  <text x="844" y="246" class="cardTitle" fill="#59329C">AsyncEngine</text>
+  <text x="844" y="279" class="mono">create_async_engine(...)</text>
+  <text x="844" y="311" class="cardSub">Knows how to connect to the database</text>
+  <text x="844" y="337" class="cardSub">Manages async connections and the pool</text>
+  <text x="844" y="367" class="small">Uses an async-compatible database driver</text>
+
+  <!-- Session factory -->
+  <g filter="url(#shadow)">
+    <rect x="1178" y="204" width="364" height="190" rx="18" fill="#FFF1DE" stroke="#D97722" stroke-width="2"/>
+    <rect x="1178" y="204" width="364" height="12" rx="6" fill="#D97722"/>
+  </g>
+  <text x="1204" y="246" class="cardTitle" fill="#99500F">async_sessionmaker</text>
+  <text x="1204" y="279" class="mono">AsyncSessionLocal =</text>
+  <text x="1204" y="302" class="mono">    async_sessionmaker(engine)</text>
+  <text x="1204" y="337" class="cardSub">A factory configured with the engine</text>
+  <text x="1204" y="365" class="cardSub">Creates AsyncSession objects when requested</text>
+  <path d="M1151 295 H1170" fill="none" stroke="#8250D4" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1160" y="280" text-anchor="middle" class="arrowLabel">binds</text>
+
+  <!-- Divider -->
+  <line x1="58" y1="430" x2="1542" y2="430" stroke="#D7E0EC" stroke-width="2"/>
+
+  <!-- SECTION 2 -->
+  <circle cx="76" cy="467" r="17" fill="#0F8B68"/><text x="76" y="472" text-anchor="middle" class="step">2</text>
+  <text x="105" y="473" class="section">PER-REQUEST LIFECYCLE</text>
+  <text x="1533" y="473" text-anchor="end" class="small">Repeated for each request that needs the database</text>
+
+  <!-- Request -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="506" width="220" height="160" rx="16" fill="#FFFFFF" stroke="#8394AA" stroke-width="2"/>
+  </g>
+  <circle cx="85" cy="532" r="15" fill="#64748B"/><text x="85" y="537" text-anchor="middle" class="step">1</text>
+  <text x="108" y="538" class="cardTitle" font-size="17">Client request</text>
+  <text x="82" y="578" class="mono">POST /posts</text>
+  <text x="82" y="608" class="cardSub">An HTTP request reaches</text>
+  <text x="82" y="630" class="cardSub">the FastAPI application</text>
+
+  <!-- DI resolver -->
+  <g filter="url(#shadow)">
+    <rect x="318" y="506" width="245" height="160" rx="16" fill="#EAF2FF" stroke="#3977D5" stroke-width="2"/>
+  </g>
+  <circle cx="345" cy="532" r="15" fill="#2563EB"/><text x="345" y="537" text-anchor="middle" class="step">2</text>
+  <text x="368" y="538" class="cardTitle" font-size="17">FastAPI resolves</text>
+  <text x="342" y="568" class="cardTitle" font-size="17">dependencies</text>
+  <text x="342" y="606" class="mono">Depends(get_db)</text>
+  <text x="342" y="633" class="cardSub">Runs dependency before</text><text x="342" y="651" class="cardSub">calling the endpoint</text>
+
+  <!-- get_db -->
+  <g filter="url(#shadow)">
+    <rect x="603" y="506" width="285" height="160" rx="16" fill="#E8F7F1" stroke="#239B76" stroke-width="2"/>
+  </g>
+  <circle cx="630" cy="532" r="15" fill="#0F8B68"/><text x="630" y="537" text-anchor="middle" class="step">3</text>
+  <text x="653" y="538" class="cardTitle" font-size="17">get_db() dependency</text>
+  <text x="628" y="576" class="mono">async with AsyncSessionLocal()</text>
+  <text x="628" y="598" class="mono">as session:</text>
+  <text x="628" y="628" class="mono" font-weight="700">    yield session</text>
+  <text x="628" y="651" class="small">Opens a session and provides it</text>
+
+  <!-- session -->
+  <g filter="url(#shadow)">
+    <rect x="928" y="506" width="260" height="160" rx="16" fill="#F0EAFE" stroke="#8250D4" stroke-width="2"/>
+  </g>
+  <circle cx="955" cy="532" r="15" fill="#7041BF"/><text x="955" y="537" text-anchor="middle" class="step">4</text>
+  <text x="978" y="538" class="cardTitle" font-size="17">AsyncSession</text>
+  <text x="953" y="578" class="cardSub">One working session for</text>
+  <text x="953" y="601" class="cardSub">this request's DB operations</text>
+  <text x="953" y="633" class="small">Passed into the endpoint as db</text>
+
+  <!-- engine runtime -->
+  <g filter="url(#shadow)">
+    <rect x="1228" y="506" width="314" height="160" rx="16" fill="#FFF1DE" stroke="#D97722" stroke-width="2"/>
+  </g>
+  <circle cx="1255" cy="532" r="15" fill="#C66A13"/><text x="1255" y="537" text-anchor="middle" class="step">5</text>
+  <text x="1278" y="538" class="cardTitle" font-size="17">AsyncEngine</text>
+  <text x="1253" y="578" class="cardSub">Supplies a database connection</text>
+  <text x="1253" y="601" class="cardSub">when the session needs to run SQL</text>
+  <text x="1253" y="633" class="small">Uses the configured driver / pool</text>
+
+  <!-- top arrows -->
+  <path d="M280 586 H309" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M565 586 H594" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M890 586 H919" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1190 586 H1219" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Endpoint box -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="738" width="700" height="170" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="380" y="738" width="700" height="12" rx="6" fill="#2563EB"/>
+  </g>
+  <circle cx="414" cy="780" r="16" fill="#2563EB"/><text x="414" y="785" text-anchor="middle" class="step">6</text>
+  <text x="442" y="786" class="cardTitle">FastAPI endpoint receives the session</text>
+  <text x="414" y="824" class="mono">async def create_post(db: AsyncSession = Depends(get_db)):</text>
+  <text x="414" y="854" class="mono">    db.add(post)  •  await db.execute(select(Post))</text>
+  <text x="414" y="882" class="cardSub">The endpoint uses the injected session to add, read, update or delete ORM data.</text>
+
+  <!-- injection arrow from session to endpoint -->
+  <path d="M1058 668 V706 H1028 V729" fill="none" stroke="#8250D4" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1090" y="700" class="arrowLabel">injected as db</text>
+
+  <!-- database cylinder -->
+  <g filter="url(#shadow)">
+    <rect x="1228" y="758" width="314" height="150" rx="16" fill="#E5F8EE" stroke="#239B5B" stroke-width="2"/>
+    <ellipse cx="1385" cy="778" rx="132" ry="17" fill="#D0F1DE" stroke="#239B5B" stroke-width="1.5"/>
+    <path d="M1253 778 V873 C1253 884 1312 893 1385 893 C1458 893 1517 884 1517 873 V778" fill="none" stroke="#239B5B" stroke-width="1.5"/>
+    <path d="M1253 824 C1253 835 1312 844 1385 844 C1458 844 1517 835 1517 824" fill="none" stroke="#239B5B" stroke-width="1.5"/>
+  </g>
+  <text x="1385" y="817" text-anchor="middle" class="cardTitle" fill="#17613D">Database</text>
+  <text x="1385" y="851" text-anchor="middle" class="cardSub">SQL runs against tables</text>
+  <text x="1385" y="875" text-anchor="middle" class="small">Rows are read or changed</text>
+
+  <!-- transaction lifecycle -->
+  <text x="64" y="963" class="section">7. TRANSACTION AND CLEANUP</text>
+  <text x="1535" y="963" text-anchor="end" class="small">Commit or rollback is a transaction decision; cleanup happens after the dependency finishes</text>
+
+  <g filter="url(#shadow)">
+    <rect x="115" y="989" width="900" height="128" rx="16" fill="#FFFFFF" stroke="#71839B" stroke-width="2"/>
+    <rect x="1080" y="989" width="420" height="128" rx="16" fill="#EAF0F8" stroke="#71839B" stroke-width="2"/>
+  </g>
+  <text x="148" y="1027" class="cardTitle" fill="#263A58">Transaction decision (inside the endpoint / service)</text>
+  <rect x="148" y="1044" width="375" height="44" rx="10" fill="#E7F7EE" stroke="#239B5B"/>
+  <text x="165" y="1072" font-size="14" font-weight="750" fill="#17613D">SUCCESS · await db.commit()</text>
+  <rect x="545" y="1044" width="435" height="44" rx="10" fill="#FFF0E8" stroke="#D97722"/>
+  <text x="562" y="1072" font-size="14" font-weight="750" fill="#99500F">ERROR · await db.rollback()</text>
+  <text x="148" y="1105" class="small">A read-only operation normally does not need an explicit commit.</text>
+
+  <text x="1110" y="1027" class="cardTitle" fill="#34445B">AFTER THE ENDPOINT</text>
+  <text x="1110" y="1058" class="mono">async with ... as session</text>
+  <text x="1110" y="1087" class="cardSub">Context exits; session closes and resources are released</text>
+
+  <path d="M730 909 V979" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1017 1053 H1070" stroke="#52647D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- engine to database -->
+  <path d="M1385 668 V748" stroke="#D97722" stroke-width="3" fill="none" marker-end="url(#arrowOrange)"/>
+  <text x="1400" y="716" class="arrowLabel">SQL / results</text>
+
+  <!-- footer -->
+  <rect x="58" y="1150" width="1484" height="62" rx="14" fill="#192A46"/>
+  <text x="84" y="1177" class="footerTitle">Keep these roles separate:</text>
+  <text x="84" y="1198" class="footerText">Engine = connectivity  •  Session factory = creates sessions  •  Session = unit of database work  •  Depends/yield = provides and cleans up the session</text>
+</svg>
