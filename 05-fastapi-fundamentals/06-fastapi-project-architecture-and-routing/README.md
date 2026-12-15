@@ -195,6 +195,8 @@ Versioning becomes useful when an API needs to introduce breaking changes withou
 
 ## 5. Request schemas, update schemas and response schemas
 
+For detailed information [Request_Update_Response_schemas](./Request_Update_Response_schemas.md)
+
 The Traversy project defines three separate Pydantic models.
 
 | Schema | Purpose |
