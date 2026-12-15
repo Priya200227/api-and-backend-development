@@ -276,6 +276,4 @@ A JWT is commonly transported as a bearer token. These are not competing concept
 
 ---
 
-**Previous →** [File Uploads and External Storage](../08-file-uploads-and-external-storage/README.md)
-
-**Next →** [Middleware, CORS and Application Lifespan](../10-middleware-cors-and-lifespan/README.md)
+**Previous →** [File Uploads and External Storage](../08-file-uploads-and-external-storage/README.md) | **Next →** [Middleware, CORS and Application Lifespan](../10-middleware-cors-and-lifespan/README.md)
