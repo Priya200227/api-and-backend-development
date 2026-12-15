@@ -1,11 +1,12 @@
 # Authentication and Authorization in FastAPI
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
+> 
 > **Sources:** Tech With Tim - [FastAPI Photo/Video Sharing project](https://github.com/techwithtim/FastAPIPhotoVideoSharing) · Dave Ebbelaar - [FastAPI tutorial](https://github.com/daveebbelaar/fastapi-tutorial) (simple Bearer token example).
 >
 > **Purpose:** Understand how a FastAPI application authenticates users with bearer tokens and JWTs, how dependencies provide the current user to protected endpoints, and how authorization checks prevent users from changing resources they do not own.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ## 1. Authentication vs authorization
 
