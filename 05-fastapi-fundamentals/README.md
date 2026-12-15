@@ -6,7 +6,7 @@ A structured learning path covering FastAPI fundamentals, modular API architectu
 
 ## Learning Path
 
-### Part 1 – FastAPI Fundamentals (CampusX)
+### Part 1 - FastAPI Fundamentals (CampusX)
 
 | No. | Chapter | Main concepts |
 |---:|---|---|
@@ -16,7 +16,7 @@ A structured learning path covering FastAPI fundamentals, modular API architectu
 | 04 | [POST Request and Request Body](./04-post-request-and-request-body/README.md) | JSON request bodies, Pydantic models, computed fields and creation |
 | 05 | [PUT and DELETE in FastAPI](./05-put-and-delete-in-fastapi/README.md) | Optional update schemas, exclude_unset, recomputing fields and deletion |
 
-### Part 2 – Application Architecture
+### Part 2 - Application Architecture
 
 | No. | Chapter | Main concepts |
 |---:|---|---|
@@ -36,11 +36,11 @@ A structured learning path covering FastAPI fundamentals, modular API architectu
 
 ## Sources Used
 
-- [CampusX – FastAPI playlist](https://www.youtube.com/@CampusX)
-- [Brad Traversy – FastAPI Issue Tracker](https://github.com/bradtraversy/fastapi-issue-tracker)
-- [NeuralNine – FastAPI Full Crash Course](https://www.youtube.com/@NeuralNine)
-- [Dave Ebbelaar – FastAPI for AI Applications](https://github.com/daveebbelaar/fastapi-tutorial)
-- [Tech With Tim – FastAPI Photo/Video Sharing](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
+- [CampusX - FastAPI playlist](https://www.youtube.com/@CampusX)
+- [Brad Traversy - FastAPI Issue Tracker](https://github.com/bradtraversy/fastapi-issue-tracker)
+- [NeuralNine - FastAPI Full Crash Course](https://www.youtube.com/@NeuralNine)
+- [Dave Ebbelaar - FastAPI for AI Applications](https://github.com/daveebbelaar/fastapi-tutorial)
+- [Tech With Tim - FastAPI Photo/Video Sharing](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
 - [FastAPI Official Documentation](https://fastapi.tiangolo.com/)
 - [SQLAlchemy 2.0 Documentation](https://docs.sqlalchemy.org/en/20/)
 
