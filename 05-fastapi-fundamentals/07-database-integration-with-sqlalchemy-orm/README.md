@@ -83,7 +83,9 @@ class Post(Base):
 
 Here, `Post` represents the `posts` table, and its mapped attributes represent table columns. The `user_id` field references the related user's primary key.
 
-> **Note:** This source project uses SQLAlchemy's `Column` style. SQLAlchemy 2.x also supports typed mappings with `Mapped` and `mapped_column()`. Choose a style and use it consistently in a project.
+> [!NOTE]
+>
+> This source project uses SQLAlchemy's `Column` style. SQLAlchemy 2.x also supports typed mappings with `Mapped` and `mapped_column()`. Choose a style and use it consistently in a project.
 
 ## 4. Database URL and engine
 
@@ -144,7 +146,9 @@ FastAPI resolves the dependency before calling the endpoint. The yielded session
 
 **Detailed explanation of the image:** [ORM and Async Session Flow](./orm-async-session-flow.md)
 
-> **Important:** Do not share one `AsyncSession` between concurrent asyncio tasks. Create a separate session for each request or unit of work.
+> [!IMPORTANT]
+>
+> Do not share one `AsyncSession` between concurrent asyncio tasks. Create a separate session for each request or unit of work.
 
 ## 6. CRUD operations and transactions
 
@@ -283,7 +287,7 @@ The source project uses SQLite, but the overall SQLAlchemy pattern is similar wh
 6. Provide sessions to FastAPI endpoints through dependencies.
 7. Manage write operations with transactions.
 
-The database URL, driver and some data types must match the database dialect. Do not assume SQLite-specific behaviour will work identically on MySQL.
+The database URL, driver, and some data types must match the database dialect. Do not assume SQLite-specific behaviour will work identically on MySQL.
 
 ## Key takeaways
 
