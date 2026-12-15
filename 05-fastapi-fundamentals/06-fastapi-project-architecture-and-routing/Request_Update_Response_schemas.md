@@ -4,7 +4,7 @@ Schemas define the structure of the data an API accepts or returns. In FastAPI, 
 
 A Patient Management API usually needs different schemas for creating a patient, updating a patient, and returning patient information. These operations have different data requirements, so using one schema for all of them is not always appropriate.
 
-### 1. Request Schema - What data should the client send?
+## 1. Request Schema - What data should the client send?
 
 Suppose a client wants to create a new patient. The client sends the patient's name, age, and city:
 
@@ -31,7 +31,7 @@ class PatientCreate(BaseModel):
 
 `PatientCreate` describes the expected input when creating a patient. Pydantic validates the incoming data against the model.
 
-### 2. Update Schema - What data can the client change?
+## 2. Update Schema - What data can the client change?
 
 Suppose the patient wants to change only their city. The client sends:
 
@@ -68,7 +68,7 @@ update_data = patient.model_dump(exclude_unset=True)
 >
 > An update schema with optional fields is particularly useful 
 
-### 3. Response Schema - What data should the API return?
+## 3. Response Schema - What data should the API return?
 
 Suppose the database contains this patient record:
 
