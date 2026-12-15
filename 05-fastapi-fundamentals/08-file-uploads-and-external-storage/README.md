@@ -267,6 +267,4 @@ The project's current code uses `file.content_type.startswith("video/")` to choo
 
 ---
 
-**Previous →** [Database Integration with SQLAlchemy ORM](../07-database-integration-with-sqlalchemy-orm/README.md)
-
-**Next →** [Authentication and Authorization](../09-authentication-and-authorization/README.md)
+**Previous →** [Database Integration with SQLAlchemy ORM](../07-database-integration-with-sqlalchemy-orm/README.md) | **Next →** [Authentication and Authorization](../09-authentication-and-authorization/README.md)
