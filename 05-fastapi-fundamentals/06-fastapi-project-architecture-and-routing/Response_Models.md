@@ -47,7 +47,7 @@ The endpoint returns a dictionary containing five fields. However, the response 
 
 ## 3. What happens to the response? 
 
-### data returned by the endpoint 
+### Data returned by the endpoint 
 
 ``` json
 {
