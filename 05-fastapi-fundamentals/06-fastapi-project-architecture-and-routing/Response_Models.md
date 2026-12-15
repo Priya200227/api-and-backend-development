@@ -1,12 +1,37 @@
 # Response Models - How does FastAPI use the response schema?
 
-FastAPI's `response_model` parameter uses that schema to validate, serialize, and filter the response.
+FastAPI's `response_model` parameter tells FastAPI what structure an endpoint should return. It uses the specified Pydantic model to **validate, serialize, and filter** the response data.
 
-Now let's connect the concepts.
+In simple terms, the endpoint might work with more information internally than the API should send back to the client. The response model defines which fields belong in the public reponse.
 
-In FastAPI, we use the response_model parameter in the **endpoint decorator**.
+---
+
+## 1. Define the response schema
+
+First, create a Pydantic model describing the data that the client is allowed to receive.
+
+```python
+from pydantic import BaseModel
+
+
+class PatientResponse(BaseModel):
+    id: str
+    name: str
+    age: int
+    city: str
+```
+
+Notice that `PatientResponse` does not include `internal_notes`. That field is not part of the response structure defined by this schema.
+
+## 2. Use `response_model` in the endpoint decorator
+
+Pass the Pydantic model to the `response_model` parameter in the endpoint decorator:
 
 ``` python
+from fastapi import FastAPI
+
+app = FatAPI()
+
 @app.get("/patients/{patient_id}", response_model=PatientResponse)
 def get_patient(patient_id: str):
     return {
@@ -18,11 +43,13 @@ def get_patient(patient_id: str):
     }
 ```
 
-FastAPI uses `PatientResponse` to validate and serialize the response. It also filters out fields that aren't part of the response model.
+The endpoint returns a dictionary containing five fields. However, the response schema defines only four fields.
 
-## What does the endpoint return internally? 
+## 3. What happens to the response? 
 
-``` python
+### data returned by the endpoint 
+
+``` json
 {
   "id": "123",
   "name": "Rahul",
@@ -31,15 +58,21 @@ FastAPI uses `PatientResponse` to validate and serialize the response. It also f
   "internal_notes": "Follow-up required"
 }
 ```
-                |
-                V
                 
-#### FastAPI applies `response_model=PatientResponse`
-The response is validated and filtered against the schema
-                |
-                V
+### FastAPI applies `response_model=PatientResponse`
 
-## What does the client receive?
+FastAPI validates and serializes the returned data according to `PatientResponse`. Fields that are not part of the response model are excluded from the response by default.
+               
+```mermaid
+flowchart TD
+    A[Endpoint returns patient data] --> B[FastAPI applies response_model]
+    B --> C[Validate and serialize using PatientResponse]
+    C --> D[Filter fields not in the response model]
+    D --> E[Send the response to the client]
+```
+
+### Data received by the client
+
 ``` json
 {
   "id": "123",
@@ -49,14 +82,29 @@ The response is validated and filtered against the schema
 }
 ```
 
+The `internal_notes` field is not included because it is not defined in `PatientResponse`.
+
+---
+
+## 4. Schema vs. `response_model`
+
+These two terms are related, but they are not the same:
+
+| Term | Meaning |
+| --- | --- |
+| `PatientResponse` | The Pydantic schema that defines the response data structure |
+| `response_model` | The FastAPI parameter that tells an endpoint to use that schema for its response |
+
+For example:
+
+```python
+@app.get("/patients/{patient_id}", response_model=PatientResponse)
+```
+
 Here, `PatientResponse` is the schema, and `response_model` is the FastAPI parameter.
 
+## Key takeaway
 
+**The endpoint can work with internal data, while `response_model` controls the structure of the response sent to the client.**
 
-
-
-
-
-
-
-
+A response model can help prevent accidental exposure of fields that should not be part of the API response. It is not a replacement for authentication, authorization, or careful data handling.
