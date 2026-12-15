@@ -140,7 +140,7 @@ async def upload_file(
 
 FastAPI resolves the dependency before calling the endpoint. The yielded session is available to the endpoint, and the `async with` context closes it when the dependency lifecycle finishes. The endpoint or service layer remains responsible for committing or rolling back the transaction.
 
-![SQLAlchemy ORM and Async Session Flow](../assets/07-database-integration-with-sqlalchemy-orm/02-sqlalchemy-async-session-flow.svg)
+![SQLAlchemy ORM and Async Session Flow](../assets/07-database-integration-with-sqlalchemy-orm/07-orm-async-session-flow.svg)
 
 **Detailed explanation of the image:** [ORM and Async Session Flow](./orm-async-session-flow.md)
 
