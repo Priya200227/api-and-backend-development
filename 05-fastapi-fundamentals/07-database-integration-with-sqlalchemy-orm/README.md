@@ -339,6 +339,4 @@ Do not assume every SQLite type or SQL expression works identically on MySQL. Te
 
 ---
 
-**Previous →** [FastAPI Project Architecture and Routing](../06-fastapi-project-architecture-and-routing/README.md)
-
-**Next →** [File Uploads and External Storage](../08-file-uploads-and-external-storage/README.md)
+**Previous →** [FastAPI Project Architecture and Routing](../06-fastapi-project-architecture-and-routing/README.md) | **Next →** [File Uploads and External Storage](../08-file-uploads-and-external-storage/README.md)
