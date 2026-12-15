@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > 
-> **Source:** Tech With Tim - [TechwithTim FastAPI Photo/Video Sharing project Repo](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
+> **Source:** Tech With Tim - [FastAPI Photo/Video Sharing project Repo](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
 >
 > **Purpose:** Understand how a FastAPI backend works with a relational database using SQLAlchemy ORM, how Python classes map to database tables, how asynchronous sessions are managed through dependencies, and how foreign keys and relationships connect users with posts.
 
