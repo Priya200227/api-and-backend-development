@@ -1,305 +1,131 @@
-# Database Integration with SQLAlchemy ORM
+# SQLAlchemy ORM and Async Session Flow in FastAPI
 
-> **Source:** Tech With Tim – [FastAPI Photo/Video Sharing project](https://github.com/techwithtim/FastAPIPhotoVideoSharing)  
-> **Purpose:** Understand how FastAPI uses SQLAlchemy ORM to work with a relational database, manage asynchronous sessions, perform CRUD operations, and model relationships between tables.
+## What the diagram explains
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+The diagram separates two things:
 
-## 1. Why use an ORM when SQL already exists?
+1. **Application setup:** components configured once when the application starts.
+2. **Request lifecycle:** what happens each time an API request needs database access.
 
-An **Object-Relational Mapper (ORM)** lets application code work with relational data through Python objects. SQLAlchemy maps Python classes to database tables and can generate SQL for common operations.
+The overall idea is that FastAPI provides a database session to an endpoint through dependency injection. The endpoint uses that session to perform database work. SQLAlchemy uses the engine to communicate with the database, and the session is cleaned up when the dependency finishes.
 
-ORM is optional: a FastAPI application can use raw SQL directly. SQLAlchemy does not eliminate SQL; understanding SQL is still important for complex queries and performance troubleshooting.
+## 1. Application setup
 
-**Raw SQL**
+### ORM model
+
+An ORM model is a Python class mapped to a database table. For example, a `Post` class can represent the `posts` table. Its mapped attributes represent columns, and relationships can represent links between tables.
+
+The ORM model describes how Python objects correspond to relational data. It does not itself open a database connection.
+
+### AsyncEngine
+
+The `AsyncEngine` is SQLAlchemy's database connectivity component. It knows which database URL and driver to use and manages database connections, commonly through a connection pool. An async engine must use an asynchronous database driver.
+
+### `async_sessionmaker`
+
+`async_sessionmaker` is a factory configured with the engine. It creates `AsyncSession` objects when the application needs them. The factory is usually created once during application setup; individual sessions are created for requests or units of work.
+
+A simplified setup looks like this:
 
 ```python
-cursor.execute(
-    """
-    INSERT INTO posts (user_id, caption, file_type)
-    VALUES (%s, %s, %s)
-    """,
-    (101, "My first post", "image")
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
 )
-connection.commit()
-```
-
-**SQLAlchemy ORM**
-
-```python
-post = Post(
-    user_id=user.id,
-    caption="My first post",
-    url="https://example.com/image.jpg",
-    file_type="image",
-    file_name="image.jpg",
-)
-
-session.add(post)
-await session.commit()
-```
-
-Both approaches ultimately execute SQL against the database. With ORM, SQLAlchemy builds the statement from the mapped model and session operations.
-
-## 2. ORM models vs Pydantic schemas
-
-These have different responsibilities:
-
-| Type | Responsibility |
-|---|---|
-| **SQLAlchemy ORM model** | Defines database tables, columns, primary keys, foreign keys and relationships. |
-| **Pydantic schema** | Defines and validates the data an API accepts or returns. |
-
-They may describe similar fields, but they are not interchangeable. An ORM model represents the database structure; a Pydantic schema represents the API contract.
-
-## 3. DeclarativeBase and ORM models
-
-SQLAlchemy uses a declarative base class to register ORM models.
-
-```python
-from sqlalchemy.orm import DeclarativeBase
-
-class Base(DeclarativeBase):
-    pass
-```
-
-A model class maps to a database table. For example, the project defines a `Post` model:
-
-```python
-class Post(Base):
-    __tablename__ = "posts"
-
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id = Column(UUID(as_uuid=True), ForeignKey("user.id"), nullable=False)
-    caption = Column(Text)
-    url = Column(String, nullable=False)
-    file_type = Column(String, nullable=False)
-    file_name = Column(String, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-```
-
-Here, `Post` represents the `posts` table, and its mapped attributes represent table columns. The `user_id` field references the related user's primary key.
-
-> **Note:** This source project uses SQLAlchemy's `Column` style. SQLAlchemy 2.x also supports typed mappings with `Mapped` and `mapped_column()`. Choose a style and use it consistently in a project.
-
-## 4. Database URL and engine
-
-The source project uses SQLite with an asynchronous driver:
-
-```python
-DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 
 engine = create_async_engine(DATABASE_URL)
-```
 
-The URL contains three important parts:
-
-| Part | Meaning |
-|---|---|
-| `sqlite` | Database dialect. |
-| `aiosqlite` | Asynchronous database driver. |
-| `./test.db` | Location of the SQLite database file. |
-
-The **AsyncEngine** manages database connectivity and connections, commonly using a connection pool. It is usually created once and reused by the application. It is not the same as an individual database session.
-
-## 5. Async sessions and FastAPI dependency injection
-
-The application creates a session factory using the engine:
-
-```python
-async_session_maker = async_sessionmaker(
-    engine,
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
     expire_on_commit=False,
 )
 ```
 
-- `async_sessionmaker` is a factory that creates new `AsyncSession` objects.
-- `AsyncSession` is the unit of work used to interact with the database.
-- `expire_on_commit=False` keeps loaded object attributes available after a commit instead of expiring them automatically.
+## 2. Per-request lifecycle
 
-A common FastAPI dependency provides one session to an endpoint:
+### FastAPI dependency injection
+
+An endpoint declares that it needs a database session using `Depends(get_db)`. FastAPI resolves that dependency before it calls the endpoint function.
+
+A common dependency looks like this:
 
 ```python
-async def get_async_session():
-    async with async_session_maker() as session:
+from collections.abc import AsyncGenerator
+from sqlalchemy.ext.asyncio import AsyncSession
+
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    async with AsyncSessionLocal() as session:
         yield session
 ```
 
-An endpoint requests that session with `Depends()`:
+The `async with` block creates the session and manages its context. `yield` makes the session available to the endpoint. After the endpoint finishes, FastAPI resumes the dependency and the context manager closes the session and releases its resources.
+
+### Endpoint uses the session
+
+The endpoint receives the yielded session as a parameter:
 
 ```python
-@app.post("/upload")
-async def upload_file(
-    session: AsyncSession = Depends(get_async_session),
-):
-    ...
+from fastapi import Depends
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+@router.get("/posts")
+async def list_posts(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Post))
+    return result.scalars().all()
 ```
 
-FastAPI resolves the dependency before calling the endpoint. The yielded session is available to the endpoint, and the `async with` context closes it when the dependency lifecycle finishes. The endpoint or service layer remains responsible for committing or rolling back the transaction.
+The endpoint does not create a new engine or session factory. It uses the session provided by the dependency.
 
-![SQLAlchemy ORM and Async Session Flow](../assets/07-database-integration-with-sqlalchemy-orm/02-sqlalchemy-async-session-flow.svg)
+The session is SQLAlchemy's workspace for database operations. It tracks ORM objects and manages the transaction. When it needs to run SQL, it obtains a connection through the engine.
 
-**Detailed explanation of the image:** [ORM and Async Session Flow](./orm-async-session-flow.md)
+## 3. Transactions: commit and rollback
 
-> **Important:** Do not share one `AsyncSession` between concurrent asyncio tasks. Create a separate session for each request or unit of work.
-
-## 6. CRUD operations and transactions
-
-The session tracks ORM objects and coordinates database operations.
-
-**Create a record**
+For a write operation, the endpoint or service layer must decide when the transaction should be committed.
 
 ```python
-session.add(post)
-await session.commit()
-await session.refresh(post)
-```
+post = Post(title="Learning FastAPI", content="SQLAlchemy sessions")
+db.add(post)
 
-| Operation | Purpose |
-|---|---|
-| `session.add(post)` | Adds the object to the session's unit of work. It does not commit the record. |
-| `await session.commit()` | Commits the current database transaction. |
-| `await session.refresh(post)` | Reloads the object from the database, for example to retrieve generated values. |
-
-**Delete a record**
-
-```python
-await session.delete(post)
-await session.commit()
-```
-
-`delete()` marks the object for deletion in the session. The commit persists that change.
-
-**Transactions:** A transaction groups database operations into a unit of work. `commit()` makes its changes permanent; `rollback()` cancels uncommitted changes when an operation needs to be aborted.
-
-```python
 try:
-    session.add(post)
-    await session.commit()
-    await session.refresh(post)
+    await db.commit()
+    await db.refresh(post)
 except Exception:
-    await session.rollback()
+    await db.rollback()
     raise
 ```
 
-Closing a session and committing a transaction are different actions. Session cleanup releases resources; it does not replace an explicit commit.
+- `db.add(post)` places the new ORM object in the session; it does not by itself commit the row to the database.
+- `await db.commit()` commits the current transaction.
+- `await db.rollback()` rolls back the current uncommitted transaction when an error needs to abort it.
+- `await db.refresh(post)` reloads the object from the database, for example to retrieve values generated by the database.
 
-## 7. Reading data with `select()`
+For read operations, use methods such as `await db.execute(select(Post))`. Not every database operation is a write, so a read-only request normally does not need an explicit commit.
 
-SQLAlchemy 2.x uses the `select()` construct to describe queries.
+## 4. Session cleanup is not the same as committing
 
-```python
-result = await session.execute(
-    select(Post).order_by(Post.created_at.desc())
-)
+The dependency's `async with` context ensures that the session is closed when the request's dependency lifecycle ends. Closing a session is resource cleanup; it is **not** a substitute for `commit()`.
 
-posts = result.scalars().all()
-```
+Keep these ideas distinct:
 
-- `select(Post)` builds a query for `Post` objects.
-- `order_by(Post.created_at.desc())` sorts by newest first.
-- `execute()` runs the statement through the session.
-- `scalars().all()` extracts and collects the ORM objects.
-
-To filter posts for one user:
-
-```python
-result = await session.execute(
-    select(Post).where(Post.user_id == user.id)
-)
-
-posts = result.scalars().all()
-```
-
-## 8. Foreign keys and relationships
-
-The project models a **one-to-many relationship** between users and posts: one user can have many posts, while each post belongs to one user.
-
-In the `Post` model:
-
-```python
-user_id = Column(
-    UUID(as_uuid=True),
-    ForeignKey("user.id"),
-    nullable=False,
-)
-
-user = relationship("User", back_populates="posts")
-```
-
-In the `User` model:
-
-```python
-posts = relationship("Post", back_populates="user")
-```
-
-| Construct | Responsibility |
+| Component or action | Responsibility |
 |---|---|
-| `ForeignKey("user.id")` | Defines the database-level reference to the user's primary key. |
-| `relationship()` | Provides ORM-level navigation between related objects. |
-| `back_populates` | Connects the relationship attributes on both ORM models. |
+| ORM model | Maps Python classes and attributes to tables and columns |
+| `AsyncEngine` | Manages database connectivity and connection pooling |
+| `async_sessionmaker` | Creates configured `AsyncSession` objects |
+| `AsyncSession` | Manages ORM work and transactions for a unit of work |
+| `Depends(get_db)` | Asks FastAPI to provide the session to the endpoint |
+| `yield` | Provides the session and allows cleanup after endpoint execution |
+| `commit()` | Makes the transaction's changes permanent |
+| `rollback()` | Aborts the current transaction's uncommitted changes |
+| Session close | Releases session resources |
 
-The same pattern applies to relationships such as customers and orders or projects and tasks.
+## Key takeaway
 
-## 9. Application lifespan and table creation
-
-The source project uses FastAPI's lifespan context to run database setup during application startup:
-
-```python
-from contextlib import asynccontextmanager
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    await create_db_and_tables()
-    yield
-
-app = FastAPI(lifespan=lifespan)
-```
-
-The code before `yield` runs at startup. The application then handles requests. Code after `yield` can be used for shutdown cleanup.
-
-The table creation function uses the engine:
-
-```python
-async def create_db_and_tables():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-```
-
-`create_all()` is convenient for a small tutorial. For an evolving production database schema, use migrations (for example, Alembic) to manage schema changes.
-
-## 10. What changes when using MySQL?
-
-The source project uses SQLite, but the overall SQLAlchemy pattern is similar when connecting to MySQL:
-
-1. Install a MySQL-compatible driver.
-2. Set the database URL for the selected driver.
-3. Create the appropriate synchronous or asynchronous engine.
-4. Create a session factory.
-5. Define ORM models and relationships.
-6. Provide sessions to FastAPI endpoints through dependencies.
-7. Manage write operations with transactions.
-
-The database URL, driver and some data types must match the database dialect. Do not assume SQLite-specific behaviour will work identically on MySQL.
-
-## Key takeaways
-
-- ORM maps Python classes and objects to relational tables and rows; it does not remove the need to understand SQL.
-- ORM models describe database structure; Pydantic schemas describe API input and output.
-- The engine manages connectivity; `async_sessionmaker` creates sessions; `AsyncSession` manages database work and transactions.
-- FastAPI dependencies can provide a session with `Depends()` and clean it up with a `yield` dependency.
-- Use `commit()` and `rollback()` to manage transactions; closing a session is resource cleanup.
-- `ForeignKey` defines a database reference, while `relationship()` provides ORM-level navigation.
-
-## References
-
-- [Tech With Tim – FastAPI Photo/Video Sharing repository](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
-- [SQLAlchemy 2.0 – ORM Quick Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
-- [SQLAlchemy 2.0 – AsyncIO](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
-- [FastAPI – Dependencies with `yield`](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/)
-- [FastAPI – SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
+**Engine = connectivity. Session factory = creates sessions. Session = database work and transaction. FastAPI dependency = provides the session and ensures cleanup.**
 
 ---
 
-**Previous →** [FastAPI Project Architecture and Routing](../06-fastapi-project-architecture-and-routing/README.md) | **Next →** [File Uploads and External Storage](../08-file-uploads-and-external-storage/README.md)
-
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
