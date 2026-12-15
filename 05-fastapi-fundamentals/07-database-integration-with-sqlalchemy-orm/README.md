@@ -1,11 +1,12 @@
 # Database Integration with SQLAlchemy ORM
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
+> 
 > **Source:** Tech With Tim - [FastAPI Photo/Video Sharing project](https://github.com/techwithtim/FastAPIPhotoVideoSharing)
 >
 > **Purpose:** Understand how a FastAPI backend works with a relational database using SQLAlchemy ORM, how Python classes map to database tables, how asynchronous sessions are managed through dependencies, and how foreign keys and relationships connect users with posts.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ## 1. Why use an ORM when SQL already exists?
 
