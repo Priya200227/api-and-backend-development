@@ -21,8 +21,7 @@ def get_patient(patient_id: str):
 
 FastAPI uses `PatientResponse` to validate and serialize the response. It also filters out fields that aren't part of the response model.
 
-|---|
-| ## What does the endpoint return internally? |
+## What does the endpoint return internally? |
 ``` python
 {
   "id": "123",
