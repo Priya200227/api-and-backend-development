@@ -1,7 +1,5 @@
 # SQLAlchemy ORM and Async Session Flow in FastAPI
 
-## What the diagram explains
-
 The diagram separates two things:
 
 1. **Application setup:** components configured once when the application starts.
