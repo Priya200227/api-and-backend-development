@@ -236,6 +236,8 @@ Separating these schemas is useful because an API's input requirements are not n
 
 ## 6. Response models and status codes
 
+Detailed information on response models [Response Models](./Response_Models.md)
+
 Traversy uses:
 
 ```python
