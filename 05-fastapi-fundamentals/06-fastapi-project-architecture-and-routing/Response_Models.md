@@ -1,5 +1,4 @@
-# Response Models 
-## How does FastAPI use the response schema?
+# Response Models - How does FastAPI use the response schema?
 
 Now let's connect the concepts.
 
