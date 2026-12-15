@@ -1,11 +1,12 @@
 # Middleware, CORS and Application Lifespan in FastAPI
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
-
 > [!NOTE]
+> 
 > **Sources:** Brad Traversy - [FastAPI Issue Tracker](https://github.com/bradtraversy/fastapi-issue-tracker) · Tech With Tim - [FastAPI Photo/Video Sharing](https://github.com/techwithtim/FastAPIPhotoVideoSharing) · NeuralNine - FastAPI Full Crash Course (synchronous and asynchronous endpoints).
 >
 > **Purpose:** Understand middleware execution, cross-origin browser requests, and application startup/shutdown management. Connect these concepts to the timing middleware in Traversy and the database table-creation lifespan in Tech With Tim.
+
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ## 1. Middleware: code around a request
 
