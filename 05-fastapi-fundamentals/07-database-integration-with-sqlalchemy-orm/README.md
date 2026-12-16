@@ -44,6 +44,10 @@ await session.commit()
 
 Both approaches ultimately execute SQL against the database. With ORM, SQLAlchemy builds the statement from the mapped model and session operations.
 
+### Why use a database with FastAPI?
+A database lets the API persist data - so the data stays even after your app restarts. With a database, we can save users, store application data run queries and filters, and build real-world applications.
+
+
 ## 2. ORM models vs Pydantic schemas
 
 These have different responsibilities:
