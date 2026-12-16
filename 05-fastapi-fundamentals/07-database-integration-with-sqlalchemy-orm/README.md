@@ -79,6 +79,9 @@ class Base(DeclarativeBase):
 A model class maps to a database table. For example, the project defines a `Post` model:
 
 ```python
+from sqlalchemy import Column
+from database import Base
+
 class Post(Base):
     __tablename__ = "posts"
 
