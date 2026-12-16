@@ -33,7 +33,10 @@ Dave Ebbelaar's written tutorial also demonstrates a simple static Bearer token 
 
 ## 3. What is a JWT?
 
-JWT stands for JSON Web Token.
+JWT stands for JSON Web Token 
+
+> [!NOTE]
+> JWT is a compact token sent by clients to prove they are authenticated. Tokens are signed with a secret key, so the server can verify they haven't been tampered with. No server-side session storage is needed - everything needed to verify is inside the token.
 
 A signed JWT is commonly represented as three Base64URL-encoded segments separated by dots:
 
