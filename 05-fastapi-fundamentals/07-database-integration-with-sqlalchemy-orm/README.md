@@ -125,6 +125,8 @@ The **AsyncEngine** manages database connectivity and connections, commonly usin
 The application creates a session factory using the engine:
 
 ```python
+from database import engine
+
 async_session_maker = async_sessionmaker(
     engine,
     expire_on_commit=False,
