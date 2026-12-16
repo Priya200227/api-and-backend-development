@@ -38,6 +38,11 @@ JWT stands for JSON Web Token
 > [!NOTE]
 > JWT is a compact token sent by clients to prove they are authenticated. Tokens are signed with a secret key, so the server can verify they haven't been tampered with. No server-side session storage is needed - everything needed to verify is inside the token.
 
+### How does JWT work?
+User logs in with credentials -> Server verifies login and generates a JWT token -> Client includes this token in the Authorization header for future requests -> Server checks token validity before responding.
+
+This pattern makes scalable and stateless authentication possible.
+
 A signed JWT is commonly represented as three Base64URL-encoded segments separated by dots:
 
 ```text
