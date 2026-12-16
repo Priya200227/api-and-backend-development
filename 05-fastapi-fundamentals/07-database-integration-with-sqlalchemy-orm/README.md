@@ -10,7 +10,12 @@
 
 ## 1. Why use an ORM when SQL already exists?
 
-An **Object-Relational Mapper (ORM)** lets application code work with relational data through Python objects (lets you interact with databases using Python objects instead of SQL - easier and less error-prone). SQLAlchemy maps Python classes to database tables and Python objects to table rows, and can generate SQL for common operations.
+An **Object-Relational Mapper (ORM)** lets application code work with relational data through Python objects 
+
+> [!NOTE]
+> ORM lets you interact with databases using Python objects instead of SQL - easier and less error-prone. You define Python classes (models), and SQLAlchemy converts them into SQL. It makes your FastAPI code cleaner and more Pythonic.
+
+SQLAlchemy maps Python classes to database tables and Python objects to table rows, and can generate SQL for common operations.
 
 ORM is optional: a FastAPI application can use raw SQL directly. SQLAlchemy does not eliminate SQL; understanding SQL is still important for complex queries and performance troubleshooting.
 
