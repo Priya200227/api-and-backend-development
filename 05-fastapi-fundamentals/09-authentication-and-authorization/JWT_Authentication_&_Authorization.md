@@ -1,5 +1,6 @@
 # JWT Authentication & Authorization
 
+> [!NOTE]
 > **Purpose:** Understand how applications identify users, maintain login state, issue and verify tokens, and decide which resources an authenticated user may access. These notes combine the supplied video transcripts with official FastAPI, IETF and OWASP guidance.
 >
 > **Learning focus:** Backend authentication concepts and their practical implementation with FastAPI and Python. This is a learning guide, not a copy-paste production security system.
