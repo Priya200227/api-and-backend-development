@@ -655,7 +655,7 @@ The transcripts overlap, so watching every video from beginning to end is ineffi
 
 | Order | Video/source from your material | What to learn from it |
 |---:|---|---|
-| 1 | **Sriniously - Authentication and authorization for backend engineers** ([video]((https://youtu.be/A95rliroC8Q?si=WpwVKu_CdAKFDwmL)) | Broad mental model: identity, permissions, authentication methods, authorization and RBAC. |
+| 1 | **Sriniously - Authentication and authorization for backend engineers** ([video](https://youtu.be/A95rliroC8Q?si=WpwVKu_CdAKFDwmL)) | Broad mental model: identity, permissions, authentication methods, authorization and RBAC. |
 | 2 | **Piyush Garg - Token vs Session Authentication** ([video](https://youtu.be/QzntvHz23tw?si=T0lBGfy0miDalobI))| How stateful sessions and stateless tokens differ. The transcript you supplied did not include a video URL. |
 | 3 | **ByteByteGo - Session vs JWT: The Differences You May Not Know!** ([video](https://youtu.be/fyTxwIa-1U0?si=-bEcn_X9Cfr_7AFX))| Session store, JWT validation, scaling, expiry, refresh tokens and revocation trade-offs. |
 | 4 | **ByteByteGo - Why is JWT popular?** ([video](https://youtu.be/P2CPd9ynFLg)) | JWT structure, claims, signing, limitations and practical security. |
