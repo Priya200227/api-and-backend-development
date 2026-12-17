@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950" role="img" aria-labelledby="title desc">
+<title id="title">OAuth 2.0 Authorization Code with PKCE and OpenID Connect</title>
+<desc id="desc">Shows client generating PKCE verifier and challenge, redirecting user to authorization server, receiving authorization code, exchanging code and verifier for access token and optional ID token, then calling resource API with access token.</desc>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#475569" stroke-width="1.4"/></marker>
+  <style>
+    text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:29px;font-weight:800}.sub{font-size:15px;fill:#475569}.head{font-size:18px;font-weight:800}.body{font-size:14px;fill:#334155}.small{font-size:12px;fill:#475569}.arrow{stroke:#475569;stroke-width:2.4;fill:none;marker-end:url(#arr)}.ret{stroke:#64748b;stroke-width:2.1;stroke-dasharray:7 5;fill:none;marker-end:url(#arr)}
+  </style>
+</defs>
+<rect width="1500" height="950" fill="#f8fafc"/>
+<text x="750" y="48" text-anchor="middle" class="title">OAuth 2.0 Authorization Code Flow with PKCE</text>
+<text x="750" y="78" text-anchor="middle" class="sub">OIDC adds an ID Token when the client also needs to authenticate the user.</text>
+<!-- actor boxes -->
+<rect x="60" y="120" width="250" height="76" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="185" y="153" text-anchor="middle" class="head">Client application</text><text x="185" y="176" text-anchor="middle" class="small">Web / mobile app</text>
+<rect x="430" y="120" width="250" height="76" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="555" y="153" text-anchor="middle" class="head">Browser + user</text><text x="555" y="176" text-anchor="middle" class="small">Sign-in / consent</text>
+<rect x="800" y="120" width="280" height="76" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="940" y="153" text-anchor="middle" class="head">Authorization server</text><text x="940" y="176" text-anchor="middle" class="small">Identity provider / token issuer</text>
+<rect x="1190" y="120" width="250" height="76" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="1315" y="153" text-anchor="middle" class="head">Resource API</text><text x="1315" y="176" text-anchor="middle" class="small">Protected data / service</text>
+<!-- lifelines -->
+<g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7"><path d="M185 196 V830"/><path d="M555 196 V830"/><path d="M940 196 V830"/><path d="M1315 196 V830"/></g>
+<!-- steps -->
+<rect x="60" y="225" width="250" height="74" rx="12" fill="#eff6ff" stroke="#60a5fa"/><text x="80" y="253" class="head">0. Prepare PKCE</text><text x="80" y="276" class="small">Create verifier + challenge + state</text>
+<path d="M185 299 V330 H545 V340" class="arrow"/><text x="365" y="323" text-anchor="middle" class="body">1. Redirect to authorization endpoint</text>
+<path d="M555 390 H930" class="arrow"/><text x="742" y="378" text-anchor="middle" class="body">2. User authenticates and grants consent</text>
+<rect x="805" y="410" width="270" height="68" rx="12" fill="#fff7ed" stroke="#fb923c"/><text x="940" y="437" text-anchor="middle" class="head">Authorization server</text><text x="940" y="459" text-anchor="middle" class="small">Validates request and user choice</text>
+<path d="M940 478 V518 H565 V530" class="ret"/><text x="750" y="510" text-anchor="middle" class="body">3. Redirect back with authorization code + state</text>
+<path d="M555 588 H175 V600" class="ret"/><text x="360" y="575" text-anchor="middle" class="body">4. Client receives code at registered redirect URI</text>
+<path d="M185 650 H930 V662" class="arrow"/><text x="565" y="638" text-anchor="middle" class="body">5. Exchange code + PKCE verifier at token endpoint</text>
+<rect x="800" y="680" width="280" height="78" rx="12" fill="#fef3c7" stroke="#d97706"/><text x="940" y="710" text-anchor="middle" class="head">Validate code + PKCE</text><text x="940" y="734" text-anchor="middle" class="small">Issue access token; OIDC may add ID token</text>
+<path d="M940 758 V790 H195 V800" class="ret"/><text x="565" y="782" text-anchor="middle" class="body">6. Return access token (+ optional OIDC ID token)</text>
+<path d="M185 850 H1305 V860" class="arrow"/><text x="740" y="839" text-anchor="middle" class="body">7. Call API with Authorization: Bearer &lt;access_token&gt;</text>
+<!-- legends -->
+<rect x="62" y="885" width="1376" height="46" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="82" y="914" class="small">Access token → resource API. ID token → client identity information (OIDC). An ID token is not a substitute for an API access token.</text>
+</svg>

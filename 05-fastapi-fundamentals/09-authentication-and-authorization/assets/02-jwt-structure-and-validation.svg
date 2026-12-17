@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">JWT structure and validation</title><desc id="desc">Shows JWT header, payload and signature, Base64URL encoding, signing, and server-side verification of signature and claims.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#475569" stroke-width="1.4"/></marker><style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:800}.sub{font-size:15px;fill:#475569}.head{font-size:20px;font-weight:800}.body{font-size:15px;fill:#334155}.small{font-size:13px;fill:#475569}.mono{font-family:ui-monospace,Consolas,monospace;font-size:15px;fill:#172033}.arrow{stroke:#475569;stroke-width:2.6;fill:none;marker-end:url(#arr)}</style></defs>
+<rect width="1400" height="900" fill="#f8fafc"/>
+<text x="700" y="52" text-anchor="middle" class="title">JWT: Three Parts, Then Verification</text>
+<text x="700" y="82" text-anchor="middle" class="sub">A signed JWT protects integrity and origin; Base64URL encoding does not hide the payload.</text>
+<!-- token -->
+<rect x="70" y="125" width="1260" height="95" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="92" y="146" width="350" height="52" rx="8" fill="#dbeafe"/><rect x="452" y="146" width="470" height="52" rx="8" fill="#dcfce7"/><rect x="932" y="146" width="376" height="52" rx="8" fill="#ffedd5"/>
+<text x="267" y="178" text-anchor="middle" class="mono">BASE64URL(header)</text><text x="687" y="178" text-anchor="middle" class="mono">BASE64URL(payload)</text><text x="1120" y="178" text-anchor="middle" class="mono">signature</text>
+<text x="447" y="180" text-anchor="middle" class="head">.</text><text x="927" y="180" text-anchor="middle" class="head">.</text>
+<!-- parts -->
+<rect x="70" y="260" width="380" height="235" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="260" y="299" text-anchor="middle" class="head" fill="#1d4ed8">1. Header</text>
+<text x="100" y="340" class="mono">{</text><text x="122" y="368" class="mono">"typ": "JWT",</text><text x="122" y="396" class="mono">"alg": "HS256"</text><text x="100" y="424" class="mono">}</text>
+<text x="100" y="465" class="small">Token metadata and signing algorithm.</text>
+<rect x="510" y="260" width="470" height="235" rx="18" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+<text x="745" y="299" text-anchor="middle" class="head" fill="#15803d">2. Payload / claims</text>
+<text x="545" y="340" class="mono">{</text><text x="568" y="368" class="mono">"sub": "user-123",</text><text x="568" y="396" class="mono">"iss": "auth.example",</text><text x="568" y="424" class="mono">"aud": "patient-api",</text><text x="568" y="452" class="mono">"exp": 1797440900</text><text x="545" y="480" class="mono">}</text>
+<rect x="1040" y="260" width="290" height="235" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="1185" y="299" text-anchor="middle" class="head" fill="#c2410c">3. Signature</text>
+<text x="1070" y="346" class="body">Cryptographic result</text><text x="1070" y="376" class="body">of signing header +</text><text x="1070" y="406" class="body">payload with a key.</text><text x="1070" y="454" class="small">Detects tampering and</text><text x="1070" y="475" class="small">verifies expected signer.</text>
+<!-- warning -->
+<rect x="70" y="530" width="1260" height="92" rx="16" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+<text x="100" y="566" class="head" fill="#b91c1c">Important: signed does not mean encrypted</text><text x="100" y="594" class="body">Anyone holding a normal signed JWT can decode its header and payload. Never place passwords, secrets or sensitive private data in them.</text>
+<!-- validation process -->
+<text x="700" y="670" text-anchor="middle" class="head">What the API must validate</text>
+<rect x="70" y="705" width="230" height="100" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="185" y="744" text-anchor="middle" class="head">Extract token</text><text x="185" y="774" text-anchor="middle" class="small">Authorization: Bearer …</text>
+<rect x="350" y="705" width="250" height="100" rx="14" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/><text x="475" y="744" text-anchor="middle" class="head">Verify signature</text><text x="475" y="774" text-anchor="middle" class="small">Fixed allowed algorithm + key</text>
+<rect x="650" y="705" width="250" height="100" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="775" y="744" text-anchor="middle" class="head">Validate claims</text><text x="775" y="774" text-anchor="middle" class="small">exp · nbf · iss · aud · sub</text>
+<rect x="950" y="705" width="380" height="100" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="1140" y="744" text-anchor="middle" class="head">Resolve user + authorize</text><text x="1140" y="774" text-anchor="middle" class="small">Load active user; check role / scope / ownership</text>
+<path d="M300 755 H342" class="arrow"/><path d="M600 755 H642" class="arrow"/><path d="M900 755 H942" class="arrow"/>
+<text x="700" y="860" text-anchor="middle" class="small">Decoding reveals data. Validation decides whether the API can trust and accept the token.</text>
+</svg>

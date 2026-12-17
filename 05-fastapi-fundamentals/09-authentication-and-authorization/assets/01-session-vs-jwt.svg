@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">Session authentication compared with stateless JWT validation</title><desc id="desc">Two side-by-side flows showing a server-side session stored in Redis or a database and signed JWT verification at the API.</desc>
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#475569" stroke-width="1.4"/></marker>
+  <style>
+    text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:29px;font-weight:800}.sub{font-size:15px;fill:#475569}.head{font-size:22px;font-weight:800}.boxh{font-size:17px;font-weight:700}.body{font-size:14px;fill:#334155}.note{font-size:13px;fill:#475569}.arrow{stroke:#475569;stroke-width:2.6;fill:none;marker-end:url(#arr)}.dash{stroke-dasharray:7 6}
+  </style>
+</defs>
+<rect width="1400" height="900" fill="#f8fafc"/>
+<text x="700" y="52" text-anchor="middle" class="title">Session Authentication vs Stateless JWT Validation</text>
+<text x="700" y="82" text-anchor="middle" class="sub">Both begin by verifying credentials; the difference is how later requests recover the user's identity.</text>
+<!-- panels -->
+<rect x="38" y="112" width="650" height="730" rx="22" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<rect x="712" y="112" width="650" height="730" rx="22" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="363" y="151" text-anchor="middle" class="head" fill="#1d4ed8">A. Stateful session</text>
+<text x="1037" y="151" text-anchor="middle" class="head" fill="#15803d">B. Signed JWT</text>
+<!-- session flow -->
+<rect x="70" y="190" width="170" height="100" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="155" y="226" text-anchor="middle" class="boxh">Client / browser</text><text x="155" y="251" text-anchor="middle" class="body">username + password</text><text x="155" y="271" text-anchor="middle" class="note">login request</text>
+<rect x="286" y="190" width="170" height="100" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="371" y="226" text-anchor="middle" class="boxh">API server</text><text x="371" y="251" text-anchor="middle" class="body">verify credentials</text><text x="371" y="271" text-anchor="middle" class="note">create random session ID</text>
+<rect x="502" y="190" width="150" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="577" y="226" text-anchor="middle" class="boxh">Session store</text><text x="577" y="251" text-anchor="middle" class="body">Redis / database</text><text x="577" y="271" text-anchor="middle" class="note">session ID → user data</text>
+<path d="M240 240 H278" class="arrow"/><path d="M456 240 H494" class="arrow"/>
+<text x="363" y="322" text-anchor="middle" class="note">Server sends the session ID in a cookie</text>
+<path d="M371 290 V353 H155 V375" class="arrow"/>
+<rect x="70" y="382" width="170" height="85" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="155" y="416" text-anchor="middle" class="boxh">Cookie</text><text x="155" y="441" text-anchor="middle" class="body">session ID</text>
+<rect x="286" y="382" width="170" height="85" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="371" y="416" text-anchor="middle" class="boxh">Later request</text><text x="371" y="441" text-anchor="middle" class="body">browser sends cookie</text>
+<rect x="502" y="382" width="150" height="85" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="577" y="416" text-anchor="middle" class="boxh">Lookup</text><text x="577" y="441" text-anchor="middle" class="body">session store</text>
+<path d="M240 424 H278" class="arrow"/><path d="M456 424 H494" class="arrow"/>
+<path d="M577 467 V515 H371 V540" class="arrow"/>
+<rect x="174" y="547" width="394" height="84" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="371" y="580" text-anchor="middle" class="boxh">Identity recovered</text><text x="371" y="606" text-anchor="middle" class="body">Load session user and check permissions</text>
+<rect x="76" y="680" width="574" height="108" rx="14" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="96" y="712" class="boxh">Main trade-off</text><text x="96" y="740" class="body">+ Central control: revoke by deleting the session.</text><text x="96" y="765" class="body">− Needs a shared session store across app instances.</text>
+<!-- JWT flow -->
+<rect x="744" y="190" width="170" height="100" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="829" y="226" text-anchor="middle" class="boxh">Client</text><text x="829" y="251" text-anchor="middle" class="body">username + password</text><text x="829" y="271" text-anchor="middle" class="note">login request</text>
+<rect x="960" y="190" width="170" height="100" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="1045" y="226" text-anchor="middle" class="boxh">API server</text><text x="1045" y="251" text-anchor="middle" class="body">verify credentials</text><text x="1045" y="271" text-anchor="middle" class="note">sign access token</text>
+<rect x="1176" y="190" width="150" height="100" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="1251" y="226" text-anchor="middle" class="boxh">Signing key</text><text x="1251" y="251" text-anchor="middle" class="body">held by issuer</text><text x="1251" y="271" text-anchor="middle" class="note">keep it secret</text>
+<path d="M914 240 H952" class="arrow"/><path d="M1130 240 H1168" class="arrow"/>
+<text x="1035" y="322" text-anchor="middle" class="note">Server returns a signed token; client stores it securely</text>
+<path d="M1045 290 V353 H829 V375" class="arrow"/>
+<rect x="744" y="382" width="170" height="85" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="829" y="416" text-anchor="middle" class="boxh">Access token</text><text x="829" y="441" text-anchor="middle" class="body">held by client</text>
+<rect x="960" y="382" width="170" height="85" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="1045" y="416" text-anchor="middle" class="boxh">Later request</text><text x="1045" y="441" text-anchor="middle" class="body">Bearer token header</text>
+<rect x="1176" y="382" width="150" height="85" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="1251" y="416" text-anchor="middle" class="boxh">Verify</text><text x="1251" y="441" text-anchor="middle" class="body">signature + claims</text>
+<path d="M914 424 H952" class="arrow"/><path d="M1130 424 H1168" class="arrow"/>
+<path d="M1251 467 V515 H1045 V540" class="arrow"/>
+<rect x="848" y="547" width="394" height="84" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="1045" y="580" text-anchor="middle" class="boxh">Identity recovered</text><text x="1045" y="606" text-anchor="middle" class="body">Read subject claim; apply authorization checks</text>
+<rect x="750" y="680" width="574" height="108" rx="14" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+<text x="770" y="712" class="boxh">Main trade-off</text><text x="770" y="740" class="body">+ Local signature validation can avoid a session lookup.</text><text x="770" y="765" class="body">− Early revocation needs extra state; stolen token can be replayed.</text>
+<text x="700" y="874" text-anchor="middle" class="note">A cookie is a transport/storage mechanism; it can carry either a session ID or a token.</text>
+</svg>
