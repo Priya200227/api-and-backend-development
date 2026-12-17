@@ -26,14 +26,6 @@ A structured learning path covering FastAPI fundamentals, modular API architectu
 | 09 | [Authentication and Authorization](./09-authentication-and-authorization/README.md) | Bearer tokens, JWT, FastAPI Users, protected routes and resource ownership |
 | 10 | [Middleware, CORS and Application Lifespan](./10-middleware-cors-and-lifespan/README.md) | Timing middleware, CORS, startup/shutdown, sync vs async and resource lifecycle |
 
-## Visual References (SVG)
-
-- [Modular FastAPI architecture](./assets/06-fastapi-project-architecture/01-modular-fastapi-architecture.svg)
-- [SQLAlchemy ORM and async session lifecycle](./assets/07-database-integration-with-sqlalchemy-orm/01-orm-session-lifecycle.svg)
-- [File upload and external storage pipeline](./assets/08-file-uploads-and-external-storage/01-file-upload-pipeline.svg)
-- [JWT authentication and resource ownership](./assets/09-authentication-and-authorization/01-jwt-auth-and-ownership.svg)
-- [Middleware and application lifespan](./assets/10-middleware-cors-and-lifespan/01-middleware-and-lifespan.svg)
-
 ## Sources Used
 
 - [CampusX - FastAPI playlist](https://www.youtube.com/@CampusX)
