@@ -21,7 +21,7 @@ Example: Priya successfully logs in. The API now knows which user is making the 
 
 **Mental model:** Authentication establishes identity. Authorization evaluates access.
 
-![Authentication and authorization decision flow](../assets/09-authentication-and-authorization/04-authorization-checks.svg)
+![Authentication and authorization decision flow](./assets/09-authentication-and-authorization/04-authorization-checks.svg)
 
 ## 2. Credentials and password storage
 
