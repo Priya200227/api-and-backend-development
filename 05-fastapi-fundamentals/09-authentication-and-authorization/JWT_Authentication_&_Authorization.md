@@ -94,7 +94,7 @@ session ID  ->  user ID, expiry, login state, other session data
 
 The server sends the session ID to the browser, commonly in a cookie. On later requests, the browser sends the cookie and the server looks up the session ID to recover the session.
 
-![Session-based and JWT authentication comparison](../assets/09-authentication-and-authorization/01-session-vs-jwt.svg)
+![Session-based and JWT authentication comparison](./assets/01-session-vs-jwt.svg)
 
 **Advantages**
 
@@ -170,7 +170,7 @@ A common signed JWT has three Base64URL-encoded parts separated by dots:
 HEADER.PAYLOAD.SIGNATURE
 ```
 
-![JWT structure and verification](../assets/09-authentication-and-authorization/02-jwt-structure-and-validation.svg)
+![JWT structure and verification](./assets/02-jwt-structure-and-validation.svg)
 
 ### 5.1 Header
 
@@ -253,7 +253,7 @@ A typical first-party login-and-API flow looks like this:
 6. The API extracts the token, verifies its signature and required claims, and resolves the user identity.
 7. The API performs authorization checks before returning data or executing the requested action.
 
-![JWT login and protected request flow](../assets/09-authentication-and-authorization/03-jwt-login-and-request-flow.svg)
+![JWT login and protected request flow](./assets/03-jwt-login-and-request-flow.svg)
 
 The verification step is **not just decoding**. Decoding a JWT only reveals its content. The server must cryptographically verify the signature and validate required claims such as expiry, issuer and audience.
 
@@ -348,7 +348,7 @@ For user sign-in through an external identity/authorization provider, modern bro
 4. The client exchanges the code (and PKCE verifier) for tokens.
 5. The client uses the access token to call the resource API.
 
-![OAuth 2.0 authorization code with PKCE and OpenID Connect](../assets/09-authentication-and-authorization/05-oauth2-oidc-pkce-flow.svg)
+![OAuth 2.0 authorization code with PKCE and OpenID Connect](./assets/05-oauth2-oidc-pkce-flow.svg)
 
 ### 10.3 Why OpenID Connect exists
 
