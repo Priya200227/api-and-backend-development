@@ -5,7 +5,7 @@
 >
 > **Learning focus:** Backend authentication concepts and their practical implementation with FastAPI and Python. This is a learning guide, not a copy-paste production security system.
 
-[← Back to Authentication and Authorization](./README.md) · [← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to Authentication and Authorization](./README.md) | [← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
 
 ---
 
