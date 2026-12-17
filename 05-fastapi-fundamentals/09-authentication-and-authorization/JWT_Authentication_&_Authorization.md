@@ -655,14 +655,14 @@ The transcripts overlap, so watching every video from beginning to end is ineffi
 
 | Order | Video/source from your material | What to learn from it |
 |---:|---|---|
-| 1 | **Sriniously — Authentication and authorization for backend engineers** | Broad mental model: identity, permissions, authentication methods, authorization and RBAC. |
-| 2 | **Piyush Garg — Token vs Session Authentication** | How stateful sessions and stateless tokens differ. The transcript you supplied did not include a video URL. |
-| 3 | **ByteByteGo — Session vs JWT: The Differences You May Not Know!** | Session store, JWT validation, scaling, expiry, refresh tokens and revocation trade-offs. |
-| 4 | **ByteByteGo — Why is JWT popular?** ([video](https://youtu.be/P2CPd9ynFLg)) | JWT structure, claims, signing, limitations and practical security. |
-| 5 | **IT k Funde — JWT vs OAuth, Explained Simply Under 5 Mins** | Separate the token format from the authorization framework. |
-| 6 | **Chai aur Code — What is JWT token and JWT vs Sessions** ([video](https://youtu.be/xrj3zzaqODw)) | A longer conceptual explanation of JWT, sessions, claims and key handling. Correct the transcript's use of “encryption”: ordinary signed JWTs are not encrypted. |
-| 7 | **ByteMonk — API Authentication: JWT, OAuth2, and More** ([video](https://youtu.be/xJA8tP74KD0)) | Compare API key, basic, JWT and OAuth approaches; distinguish authentication from authorization. |
-| 8 | **Yash Jain — What Is JWT & How to Use It in FastAPI | Authentication Explained** ([video](https://youtu.be/iU_-_ItirnQ)) | Follow the login endpoint, token creation, Bearer header, token verification and FastAPI `Depends` pattern. |
+| 1 | **Sriniously - Authentication and authorization for backend engineers** | Broad mental model: identity, permissions, authentication methods, authorization and RBAC. |
+| 2 | **Piyush Garg - Token vs Session Authentication** | How stateful sessions and stateless tokens differ. The transcript you supplied did not include a video URL. |
+| 3 | **ByteByteGo - Session vs JWT: The Differences You May Not Know!** | Session store, JWT validation, scaling, expiry, refresh tokens and revocation trade-offs. |
+| 4 | **ByteByteGo - Why is JWT popular?** ([video](https://youtu.be/P2CPd9ynFLg)) | JWT structure, claims, signing, limitations and practical security. |
+| 5 | **IT k Funde - JWT vs OAuth, Explained Simply Under 5 Mins** | Separate the token format from the authorization framework. |
+| 6 | **Chai aur Code - What is JWT token and JWT vs Sessions** ([video](https://youtu.be/xrj3zzaqODw)) | A longer conceptual explanation of JWT, sessions, claims and key handling. Correct the transcript's use of “encryption”: ordinary signed JWTs are not encrypted. |
+| 7 | **ByteMonk - API Authentication: JWT, OAuth2, and More** ([video](https://youtu.be/xJA8tP74KD0)) | Compare API key, basic, JWT and OAuth approaches; distinguish authentication from authorization. |
+| 8 | **Yash Jain - What Is JWT & How to Use It in FastAPI | Authentication Explained** ([video](https://youtu.be/iU_-_ItirnQ)) | Follow the login endpoint, token creation, Bearer header, token verification and FastAPI `Depends` pattern. |
 
 Do not repeat all the overlapping videos. The highest-value practical pairing is the conceptual JWT/session material followed by Yash Jain's FastAPI implementation, then the official FastAPI security tutorial.
 
@@ -691,10 +691,10 @@ Do not add Redis, an external identity provider, refresh-token rotation or OAuth
 
 ### Standards
 
-- [RFC 7519 — JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519)
-- [RFC 6749 — The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749)
-- [RFC 6750 — OAuth 2.0 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
-- [RFC 9700 — Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700)
+- [RFC 7519 - JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 6749 - The OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 6750 - OAuth 2.0 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
+- [RFC 9700 - Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700)
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
 
 ### Security guidance
