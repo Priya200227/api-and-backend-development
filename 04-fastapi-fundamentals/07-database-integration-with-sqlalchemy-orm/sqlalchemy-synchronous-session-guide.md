@@ -1,5 +1,7 @@
 # Synchronous SQLAlchemy ORM and Session Flow in FastAPI
 
+> [!NOTE]
+> 
 > **Sources:** [FastAPI for Beginners — Telusko](https://www.youtube.com/@Telusko) · [FastAPI Full Course — Sheryians AI School](https://www.youtube.com/@SheryiansAI)  
 > **Purpose:** Understand how a synchronous FastAPI application connects to PostgreSQL or MySQL using SQLAlchemy, how the Engine and Session factory work, how a database Session is provided to each request, and how ORM objects are committed to the database.
 
