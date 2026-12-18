@@ -161,7 +161,7 @@ FastAPI resolves the dependency before calling the endpoint. The yielded session
 
 **Detailed explanation of the image:** [ORM and Async Session Flow](./orm-async-session-flow.md)
 
-**Synchronous SQLAlchemy notes (Telusko / Sheryians):** [ORM and Sync Session Flow](./orm-sync-session-flow.md)
+**Synchronous SQLAlchemy notes (Telusko / Sheryians):** [SQLAlchemy Synchronous Session Guide](./sqlalchemy-synchronous-session-guide.md)
 
 > [!IMPORTANT]
 >
