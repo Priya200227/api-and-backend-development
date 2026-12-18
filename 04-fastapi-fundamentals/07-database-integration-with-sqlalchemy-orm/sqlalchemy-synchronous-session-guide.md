@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > 
-> **Sources:** [FastAPI for Beginners — Telusko](https://www.youtube.com/@Telusko) · [FastAPI Full Course — Sheryians AI School](https://www.youtube.com/@SheryiansAI)  
+> **Sources:** [FastAPI for Beginners - Telusko](https://www.youtube.com/@Telusko) · [FastAPI Full Course - Sheryians AI School](https://www.youtube.com/@SheryiansAI)  
 > **Purpose:** Understand how a synchronous FastAPI application connects to PostgreSQL or MySQL using SQLAlchemy, how the Engine and Session factory work, how a database Session is provided to each request, and how ORM objects are committed to the database.
 
 [← Back to FastAPI Fundamentals](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
@@ -422,17 +422,17 @@ Neither approach is automatically the correct choice for every application. Use 
 
 ## References
 
-- [SQLAlchemy 2.0 — Engine Configuration](https://docs.sqlalchemy.org/en/20/core/engines.html)
-- [SQLAlchemy 2.0 — Session Basics](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [SQLAlchemy 2.0 — ORM Quick Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
-- [SQLAlchemy 2.0 — Transactions and Connection Management](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html)
-- [FastAPI — Dependencies with `yield`](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/)
-- [FastAPI — SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
-- [Pydantic — Validators](https://docs.pydantic.dev/latest/concepts/validators/)
-- [Pydantic — Serialization](https://docs.pydantic.dev/latest/concepts/serialization/)
+- [SQLAlchemy 2.0 - Engine Configuration](https://docs.sqlalchemy.org/en/20/core/engines.html)
+- [SQLAlchemy 2.0 - Session Basics](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
+- [SQLAlchemy 2.0 - ORM Quick Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
+- [SQLAlchemy 2.0 - Transactions and Connection Management](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html)
+- [FastAPI - Dependencies with `yield`](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/)
+- [FastAPI - SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
+- [Pydantic - Validators](https://docs.pydantic.dev/latest/concepts/validators/)
+- [Pydantic - Serialization](https://docs.pydantic.dev/latest/concepts/serialization/)
 - [Pydantic basics example](https://github.com/tanishq-latent/FastAPI/blob/main/pydantic_basics.py)
-- [Telusko — FastAPI for Beginners](https://www.youtube.com/@Telusko)
-- [Sheryians AI School — FastAPI Full Course](https://www.youtube.com/@SheryiansAI)
+- [Telusko - FastAPI for Beginners](https://www.youtube.com/@Telusko)
+- [Sheryians AI School - FastAPI Full Course](https://www.youtube.com/@SheryiansAI)
 
 ---
 
