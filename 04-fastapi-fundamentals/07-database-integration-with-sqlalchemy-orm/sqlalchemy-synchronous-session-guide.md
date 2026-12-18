@@ -2,12 +2,14 @@
 
 > [!NOTE]
 > 
-> **Sources:** [FastAPI for Beginners - Telusko](https://www.youtube.com/@Telusko) · [FastAPI Full Course - Sheryians AI School](https://www.youtube.com/@SheryiansAI)  
+> **Sources:** [FastAPI for Beginners - Telusko](https://www.youtube.com/@Telusko) , [FastAPI Full Course - Sheryians AI School](https://www.youtube.com/@SheryiansAI)
+> 
 > **Purpose:** Understand how a synchronous FastAPI application connects to PostgreSQL or MySQL using SQLAlchemy, how the Engine and Session factory work, how a database Session is provided to each request, and how ORM objects are committed to the database.
 
 [← Back to FastAPI Fundamentals](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 > [!IMPORTANT]
+> 
 > Your main Chapter 07 notes cover the **asynchronous** SQLAlchemy workflow (`AsyncEngine`, `async_sessionmaker`, `AsyncSession`). This companion file covers the **synchronous** workflow shown in Telusko and Sheryians (`create_engine`, `sessionmaker`, `Session`). The concepts are similar, but the APIs and drivers differ. Do not mix synchronous and asynchronous session code in the same flow.
 
 ## 1. The complete request-to-database flow
