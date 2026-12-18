@@ -5,7 +5,7 @@
 >
 > **Purpose:** Understand how FastAPI receives files and form fields, how multipart requests work, how the tutorial stages uploaded files using Python's temporary-file utilities, and how it uploads media to ImageKit while storing media metadata in a database.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 ## 1. Why file uploads are different from JSON requests
 

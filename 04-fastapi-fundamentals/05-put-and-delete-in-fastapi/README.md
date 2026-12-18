@@ -5,7 +5,7 @@
 >
 > **Purpose:** Complete the patient-management API's CRUD workflow by updating selected fields of an existing patient and deleting a patient record. Understand optional Pydantic fields, path parameters, request bodies, dictionary updates, and recalculation of computed fields.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 
 ## 1. Update endpoint: what does the client send?

@@ -5,7 +5,7 @@
 >
 > **Purpose:** Understand how a client sends structured data to a FastAPI endpoint using an HTTP POST request, how FastAPI validates that request body with a Pydantic model, and how the API stores a new patient record in the JSON file.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 > [!IMPORTANT]
 > **Prerequisite:** The video expects you to understand Pydantic first, especially `BaseModel` and model fields. Review [Pydantic fundamentals](https://github.com/Priya200227/python-learning/tree/main/10_pydantic) before studying this request-body workflow if those concepts are unfamiliar.

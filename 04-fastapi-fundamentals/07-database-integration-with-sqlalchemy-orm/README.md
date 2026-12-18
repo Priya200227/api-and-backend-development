@@ -6,7 +6,7 @@
 > 
 > **Purpose:** Understand how FastAPI uses SQLAlchemy ORM to work with a relational database, manage asynchronous sessions, perform CRUD operations, and model relationships between tables.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 ## 1. Why use an ORM when SQL already exists?
 

@@ -1,6 +1,6 @@
 # api-and-backend-development
 
-A structured learning journey covering API fundamentals, HTTP, REST API architecture, API testing and backend development with Python.
+A structured learning journey covering API fundamentals, HTTP, REST API architecture and Python backend development.
 
 ## Learning Areas
 
@@ -9,14 +9,13 @@ A structured learning journey covering API fundamentals, HTTP, REST API architec
 | [01 – API Fundamentals](./01-api-fundamentals/README.md) | APIs, abstractions, client-server architecture, API types and communication |
 | [02 – HTTP Fundamentals](./02-http-fundamentals/README.md) | HTTP messages, methods, status codes, headers, URLs, JSON, cookies and sessions |
 | [03 – REST API Fundamentals](./03-rest-api-fundamentals/README.md) | REST constraints, resource modelling, CRUD semantics, validation, security, pagination, caching and versioning |
-| [04 – API Testing with Postman](./04-api-testing-with-postman/README.md) | API testing workflow and Postman practice |
-| [05 – FastAPI Fundamentals](./05-fastapi-fundamentals/README.md) | FastAPI, modular architecture, SQLAlchemy ORM, file uploads, authentication and application lifecycle |
+| [04 – FastAPI Fundamentals](./04-fastapi-fundamentals/README.md) | FastAPI, modular architecture, SQLAlchemy ORM, file uploads, authentication and application lifecycle |
 
 ## FastAPI Learning Path
 
 The FastAPI section progresses from CampusX fundamentals to practical backend architecture and integrations.
 
-[Open FastAPI Fundamentals and Backend Development →](./05-fastapi-fundamentals/README.md)
+[Open FastAPI Fundamentals and Backend Development →](./04-fastapi-fundamentals/README.md)
 
 Includes practical Python implementations, README notes, SVG architecture diagrams, source-code analysis and code-review observations.
 

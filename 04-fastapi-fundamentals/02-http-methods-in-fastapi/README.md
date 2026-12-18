@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand how the intention behind an API operation maps to an HTTP method, and how to register a matching path operation in FastAPI. Use the patient-management example to see how a backend exposes operations independently of the frontend application.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals) 
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals) 
 
 ## 1. Why HTTP methods matter in an API
 

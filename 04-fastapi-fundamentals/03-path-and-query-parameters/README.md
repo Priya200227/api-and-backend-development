@@ -5,7 +5,7 @@
 >
 > **Purpose:** Learn how FastAPI extracts dynamic path values to identify one resource and query-string values to refine a collection response. Use `Path()` and `Query()` to add parameter metadata and validation, and use `HTTPException` when a requested patient does not exist or a sorting option is invalid.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals) 
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals) 
 
 ## 1. Why parameters are needed
 

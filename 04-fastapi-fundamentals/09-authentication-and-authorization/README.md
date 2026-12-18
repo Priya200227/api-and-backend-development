@@ -8,7 +8,7 @@
 >
 > For a complete explanation of authentication, sessions, JWT, OAuth 2.0, OpenID Connect and authorization in FastAPI, see [JWT Authentication & Authorization](./JWT_Authentication_&_Authorization.md).
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 ## 1. Authentication vs authorization
 

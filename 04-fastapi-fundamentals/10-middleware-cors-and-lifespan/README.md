@@ -6,7 +6,7 @@
 >
 > **Purpose:** Understand middleware execution, cross-origin browser requests, and application startup/shutdown management. Connect these concepts to the timing middleware in Traversy and the database table-creation lifespan in Tech With Tim.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 ## 1. Middleware: code around a request
 

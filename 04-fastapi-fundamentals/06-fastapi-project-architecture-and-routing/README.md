@@ -5,7 +5,7 @@
 >
 > **Purpose:** Understand how a FastAPI application is split into modules, how `APIRouter` composes routes, why request and response schemas are separate, and how a small API can be organised so it remains understandable as it grows.
 
-[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/05-fastapi-fundamentals)
+[← Back to FastAPI Fundamentals Repo](https://github.com/Priya200227/api-and-backend-development/tree/main/04-fastapi-fundamentals)
 
 ## 1. Why project structure matters
 
