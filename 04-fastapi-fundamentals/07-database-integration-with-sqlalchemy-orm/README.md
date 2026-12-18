@@ -161,6 +161,8 @@ FastAPI resolves the dependency before calling the endpoint. The yielded session
 
 **Detailed explanation of the image:** [ORM and Async Session Flow](./orm-async-session-flow.md)
 
+**Synchronous SQLAlchemy notes (Telusko / Sheryians):** [ORM and Sync Session Flow](./orm-sync-session-flow.md)
+
 > [!IMPORTANT]
 >
 > Do not share one `AsyncSession` between concurrent asyncio tasks. Create a separate session for each request or unit of work.
