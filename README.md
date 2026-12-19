@@ -6,10 +6,10 @@ A structured learning journey covering API fundamentals, HTTP, REST API architec
 
 | Section | Focus |
 |---|---|
-| [01 – API Fundamentals](./01-api-fundamentals/README.md) | APIs, abstractions, client-server architecture, API types and communication |
-| [02 – HTTP Fundamentals](./02-http-fundamentals/README.md) | HTTP messages, methods, status codes, headers, URLs, JSON, cookies and sessions |
-| [03 – REST API Fundamentals](./03-rest-api-fundamentals/README.md) | REST constraints, resource modelling, CRUD semantics, validation, security, pagination, caching and versioning |
-| [04 – FastAPI Fundamentals](./04-fastapi-fundamentals/README.md) | FastAPI, modular architecture, SQLAlchemy ORM, file uploads, authentication and application lifecycle |
+| [01 - API Fundamentals](./01-api-fundamentals/README.md) | APIs, abstractions, client-server architecture, API types and communication |
+| [02 - HTTP Fundamentals](./02-http-fundamentals/README.md) | HTTP messages, methods, status codes, headers, URLs, JSON, cookies and sessions |
+| [03 - REST API Fundamentals](./03-rest-api-fundamentals/README.md) | REST constraints, resource modelling, CRUD semantics, validation, security, pagination, caching and versioning |
+| [04 - FastAPI Fundamentals](./04-fastapi-fundamentals/README.md) | FastAPI, modular architecture, SQLAlchemy ORM, file uploads, authentication and application lifecycle |
 
 ## FastAPI Learning Path
 
