@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
+<defs>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172A45" flood-opacity="0.10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8292A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="72" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB" letter-spacing="2">FASTAPI REVISION KIT  /  04  /  ROUTING</text>
+<text x="72" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#162338">FastAPI routing &amp; application architecture</text>
+<text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" fill="#52647B">Organize endpoints by feature, then compose all routers into one FastAPI application.</text>
+<line x1="72" y1="198" x2="1728" y2="198" stroke="#D9E1EB" stroke-width="2"/>
+
+<rect x="80" y="250" width="600" height="860" rx="22" fill="#172338" stroke="#172338" stroke-width="2" filter="url(#shadow)"/>
+<text x="120" y="305" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#8FB8FF" text-anchor="start">FEATURE-BASED PROJECT LAYOUT</text>
+<text x="120" y="370" font-family="Consolas, Menlo, monospace" font-size="18" font-weight="500" fill="#EDF3FC" text-anchor="start">
+<tspan x="120" dy="0">app/</tspan>
+<tspan x="120" dy="44">├── main.py              # create app + include routers</tspan>
+<tspan x="120" dy="44">├── routers/</tspan>
+<tspan x="120" dy="44">│   ├── patients.py      # patient endpoints</tspan>
+<tspan x="120" dy="44">│   └── users.py         # user endpoints</tspan>
+<tspan x="120" dy="44">├── schemas/</tspan>
+<tspan x="120" dy="44">│   ├── patient.py       # Create / Update / Response</tspan>
+<tspan x="120" dy="44">│   └── user.py</tspan>
+<tspan x="120" dy="44">├── models/              # SQLAlchemy ORM models</tspan>
+<tspan x="120" dy="44">├── services/            # business logic</tspan>
+<tspan x="120" dy="44">└── database.py          # engine + session factory</tspan>
+</text>
+<text x="120" y="895" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#8FB8FF" text-anchor="start">main.py COMPOSES THE APP</text>
+<text x="120" y="935" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="500" fill="#EAF1FB" text-anchor="start">
+<tspan x="120" dy="0">app = FastAPI()</tspan>
+<tspan x="120" dy="28">app.include_router(patient_router, prefix=&quot;/api/v1&quot;)</tspan>
+<tspan x="120" dy="28">app.include_router(user_router, prefix=&quot;/api/v1&quot;)</tspan>
+</text>
+<rect x="770" y="250" width="950" height="245" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="770" y="250" width="9" height="245" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="798" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">FEATURE ROUTER — ALL METHODS FOR ONE RESOURCE</text>
+<text x="798" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="798" dy="0">patients = APIRouter(prefix=&quot;/patients&quot;, tags=[&quot;Patients&quot;])</tspan>
+<tspan x="798" dy="25">@patients.get(&quot;/&quot;)     → list patients</tspan>
+<tspan x="798" dy="25">@patients.post(&quot;/&quot;)    → create patient</tspan>
+<tspan x="798" dy="25">@patients.patch(&quot;/{id}&quot;) → partial update</tspan>
+<tspan x="798" dy="25">@patients.delete(&quot;/{id}&quot;) → delete patient</tspan>
+</text>
+<rect x="770" y="540" width="950" height="255" rx="18" fill="#FFFFFF" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="770" y="540" width="9" height="255" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="798" y="582" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">APIRouter CONFIGURATION OPTIONS</text>
+<text x="798" y="616" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="798" dy="0">prefix       → common URL segment; affects route path</tspan>
+<tspan x="798" dy="26">tags         → Swagger / OpenAPI grouping only</tspan>
+<tspan x="798" dy="26">responses    → common response documentation only</tspan>
+<tspan x="798" dy="26">dependencies → shared dependency logic for router routes</tspan>
+<tspan x="798" dy="26">APIRouter is not another FastAPI app or a separate server.</tspan>
+</text>
+<rect x="770" y="840" width="950" height="250" rx="18" fill="#FFFFFF" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="770" y="840" width="9" height="250" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="798" y="882" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">URL COMPOSITION + ROUTER BEHAVIOUR</text>
+<text x="798" y="916" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="798" dy="0">include_router prefix + APIRouter prefix + endpoint path</tspan>
+<tspan x="798" dy="26">/api/v1 + /patients + /{patient_id} = /api/v1/patients/{patient_id}</tspan>
+<tspan x="798" dy="26">include_router() adds path operations to the main app + OpenAPI schema</tspan>
+<tspan x="798" dy="26">Feature-based grouping keeps GET / POST / PATCH / DELETE together.</tspan>
+</text>
+<path d="M680 380 L755 380" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1245 495 L1245 530" fill="none" stroke="#7546C8" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1245 795 L1245 830" fill="none" stroke="#0F8B8D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="780" y="1140" width="120" height="34" rx="17" fill="#E7F0FF" stroke="#E7F0FF" stroke-width="1"/>
+<text x="840.0" y="1163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#2563EB" text-anchor="middle">One app</text>
+<rect x="920" y="1140" width="150" height="34" rx="17" fill="#E1F7F5" stroke="#E1F7F5" stroke-width="1"/>
+<text x="995.0" y="1163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F8B8D" text-anchor="middle">Many routers</text>
+<rect x="1100" y="1140" width="165" height="34" rx="17" fill="#F0EAFE" stroke="#F0EAFE" stroke-width="1"/>
+<text x="1182.5" y="1163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7546C8" text-anchor="middle">Shared config</text>
+<rect x="1290" y="1140" width="230" height="34" rx="17" fill="#FFF0DF" stroke="#FFF0DF" stroke-width="1"/>
+<text x="1405.0" y="1163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#C66A16" text-anchor="middle">One OpenAPI schema</text>
+<text x="72" y="1286" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#60748B" text-anchor="start">Use a router per business feature / resource—not one router per HTTP method.</text>
+<text x="1728" y="1286" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#60748B" text-anchor="end" letter-spacing="1">FASTAPI  •  PYDANTIC  •  PYTHON</text>
+</svg>

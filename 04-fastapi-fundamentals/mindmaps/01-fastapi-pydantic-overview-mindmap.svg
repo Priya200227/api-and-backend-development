@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
+<defs>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172A45" flood-opacity="0.10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8292A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="72" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB" letter-spacing="2">FASTAPI REVISION KIT  /  01  /  MIND MAP</text>
+<text x="72" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#162338">FastAPI + Pydantic — the whole picture</text>
+<text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" fill="#52647B">A one-page map of the concepts in your 10-chapter FastAPI Fundamentals folder.</text>
+<line x1="72" y1="198" x2="1728" y2="198" stroke="#D9E1EB" stroke-width="2"/>
+
+<rect x="650" y="475" width="500" height="190" rx="30" fill="#172F56" stroke="#172F56" stroke-width="2" filter="url(#shadow)"/>
+<text x="900" y="540" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="middle">FASTAPI APPLICATION</text>
+<text x="900" y="584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="500" fill="#DCE8FA" text-anchor="middle">HTTP API built with Python type hints</text>
+<text x="900" y="623" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="500" fill="#DCE8FA" text-anchor="middle">Routes  •  Validation  •  Dependencies  •  Responses</text>
+<path d="M650 540 C570 500 520 430 450 370" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1150 540 C1230 500 1280 430 1350 370" fill="none" stroke="#0F8B8D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M650 600 C560 690 520 760 450 830" fill="none" stroke="#7546C8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1150 600 C1240 690 1280 760 1350 830" fill="none" stroke="#C66A16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M800 665 C760 760 750 885 750 990" fill="none" stroke="#218653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1000 665 C1040 760 1050 885 1050 990" fill="none" stroke="#C2414B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="80" y="245" width="470" height="260" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="80" y="245" width="9" height="260" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="108" y="287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">01  RUNTIME &amp; FRAMEWORK</text>
+<text x="108" y="321" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="108" dy="0">• Uvicorn: ASGI server (runs the app)</tspan>
+<tspan x="108" dy="25">• ASGI: server ↔ application interface</tspan>
+<tspan x="108" dy="25">• FastAPI: routing, DI, OpenAPI docs</tspan>
+<tspan x="108" dy="25">• Starlette: underlying web toolkit</tspan>
+<tspan x="108" dy="25">• /docs (Swagger) and /redoc</tspan>
+</text>
+<rect x="1250" y="245" width="470" height="260" rx="18" fill="#FFFFFF" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1250" y="245" width="9" height="260" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="1278" y="287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">02  API DESIGN</text>
+<text x="1278" y="321" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1278" dy="0">• HTTP: GET / POST / PUT / PATCH / DELETE</tspan>
+<tspan x="1278" dy="25">• Path: identify one resource</tspan>
+<tspan x="1278" dy="25">• Query: filter, sort, paginate</tspan>
+<tspan x="1278" dy="25">• Body: JSON or multipart form data</tspan>
+<tspan x="1278" dy="25">• HTTPException + status codes</tspan>
+</text>
+<rect x="80" y="700" width="470" height="280" rx="18" fill="#FFFFFF" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="80" y="700" width="9" height="280" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="108" y="742" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">03  PYDANTIC DATA CONTRACTS</text>
+<text x="108" y="776" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="108" dy="0">• BaseModel defines structured data</tspan>
+<tspan x="108" dy="25">• Field: constraints + metadata</tspan>
+<tspan x="108" dy="25">• field_validator / model_validator</tspan>
+<tspan x="108" dy="25">• computed_field for derived values</tspan>
+<tspan x="108" dy="25">• model_dump() for serialization</tspan>
+<tspan x="108" dy="25">• Create / Update / Response schemas</tspan>
+</text>
+<rect x="1250" y="700" width="470" height="280" rx="18" fill="#FFFFFF" stroke="#C66A16" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1250" y="700" width="9" height="280" rx="4" fill="#C66A16" stroke="#C66A16" stroke-width="1"/>
+<text x="1278" y="742" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">04  APPLICATION STRUCTURE</text>
+<text x="1278" y="776" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1278" dy="0">• main.py composes the application</tspan>
+<tspan x="1278" dy="25">• APIRouter groups routes by feature</tspan>
+<tspan x="1278" dy="25">• prefix changes the route path</tspan>
+<tspan x="1278" dy="25">• tags group Swagger documentation</tspan>
+<tspan x="1278" dy="25">• dependencies apply shared logic</tspan>
+<tspan x="1278" dy="25">• middleware wraps request + response</tspan>
+</text>
+<rect x="180" y="1030" width="620" height="210" rx="18" fill="#FFFFFF" stroke="#218653" stroke-width="2" filter="url(#shadow)"/>
+<rect x="180" y="1030" width="9" height="210" rx="4" fill="#218653" stroke="#218653" stroke-width="1"/>
+<text x="208" y="1072" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">05  DATABASE &amp; FILES</text>
+<text x="208" y="1106" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="208" dy="0">• SQLAlchemy ORM models ↔ database tables</tspan>
+<tspan x="208" dy="25">• Engine → session factory → per-request session</tspan>
+<tspan x="208" dy="25">• Depends(get_db) provides the session</tspan>
+<tspan x="208" dy="25">• commit / rollback; relationships and CRUD</tspan>
+<tspan x="208" dy="25">• UploadFile + File + Form → storage provider</tspan>
+</text>
+<rect x="1000" y="1030" width="620" height="210" rx="18" fill="#FFFFFF" stroke="#C2414B" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1000" y="1030" width="9" height="210" rx="4" fill="#C2414B" stroke="#C2414B" stroke-width="1"/>
+<text x="1028" y="1072" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">06  SECURITY &amp; LIFECYCLE</text>
+<text x="1028" y="1106" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1028" dy="0">• Authentication: who are you?</tspan>
+<tspan x="1028" dy="25">• Authorization: what may you access?</tspan>
+<tspan x="1028" dy="25">• Bearer/JWT + current-user dependency</tspan>
+<tspan x="1028" dy="25">• CORS controls browser cross-origin access</tspan>
+<tspan x="1028" dy="25">• Lifespan manages app startup / shutdown</tspan>
+</text>
+<text x="72" y="1286" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#60748B" text-anchor="start">Chapter map: 01 runtime • 02–05 endpoints • 06 architecture • 07 database • 08 files • 09 security • 10 middleware/lifespan</text>
+<text x="1728" y="1286" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#60748B" text-anchor="end" letter-spacing="1">FASTAPI  •  PYDANTIC  •  PYTHON</text>
+</svg>

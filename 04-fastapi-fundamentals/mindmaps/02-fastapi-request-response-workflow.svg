@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1440" viewBox="0 0 1800 1440">
+<defs>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172A45" flood-opacity="0.10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8292A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="72" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB" letter-spacing="2">FASTAPI REVISION KIT  /  02  /  WORKFLOW</text>
+<text x="72" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#162338">FastAPI request → response workflow</text>
+<text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" fill="#52647B">Follow one request from the client to the endpoint and back.</text>
+<line x1="72" y1="198" x2="1728" y2="198" stroke="#D9E1EB" stroke-width="2"/>
+
+<rect x="80" y="250" width="350" height="150" rx="18" fill="#E7F0FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="80" y="250" width="9" height="150" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="108" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">1  CLIENT REQUEST</text>
+<text x="108" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="108" dy="0">HTTP method + URL</tspan>
+<tspan x="108" dy="24">headers + query + body</tspan>
+</text>
+<rect x="510" y="250" width="350" height="150" rx="18" fill="#E1F7F5" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="510" y="250" width="9" height="150" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="538" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">2  MIDDLEWARE</text>
+<text x="538" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="538" dy="0">Runs around request handling</tspan>
+<tspan x="538" dy="24">may add headers / timing / CORS</tspan>
+</text>
+<rect x="940" y="250" width="350" height="150" rx="18" fill="#F0EAFE" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="940" y="250" width="9" height="150" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="968" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">3  ROUTE MATCHING</text>
+<text x="968" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="968" dy="0">Find method + path operation</tspan>
+<tspan x="968" dy="24">extract path parameters</tspan>
+</text>
+<rect x="1370" y="250" width="350" height="150" rx="18" fill="#FFF0DF" stroke="#C66A16" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1370" y="250" width="9" height="150" rx="4" fill="#C66A16" stroke="#C66A16" stroke-width="1"/>
+<text x="1398" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">4  PRE-HANDLER</text>
+<text x="1398" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1398" dy="0">Resolve dependencies</tspan>
+<tspan x="1398" dy="24">validate inputs</tspan>
+</text>
+<path d="M430 325 L510 325" fill="none" stroke="#8292A7" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M860 325 L940 325" fill="none" stroke="#8292A7" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1290 325 L1370 325" fill="none" stroke="#8292A7" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="170" y="510" width="650" height="240" rx="18" fill="#FFFFFF" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="170" y="510" width="9" height="240" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="198" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">INPUT VALIDATION (PYDANTIC)</text>
+<text x="198" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="198" dy="0">Path parameters  → type + constraints</tspan>
+<tspan x="198" dy="26">Query parameters → defaults + constraints</tspan>
+<tspan x="198" dy="26">Request body     → BaseModel fields</tspan>
+<tspan x="198" dy="26">Invalid input    → validation error (usually 422)</tspan>
+<tspan x="198" dy="26">Valid input      → typed values reach endpoint</tspan>
+</text>
+<rect x="980" y="510" width="650" height="240" rx="18" fill="#FFFFFF" stroke="#C66A16" stroke-width="2" filter="url(#shadow)"/>
+<rect x="980" y="510" width="9" height="240" rx="4" fill="#C66A16" stroke="#C66A16" stroke-width="1"/>
+<text x="1008" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">DEPENDENCY INJECTION (Depends)</text>
+<text x="1008" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1008" dy="0">Run shared logic required by the route</tspan>
+<tspan x="1008" dy="26">Examples: DB session, current user, config</tspan>
+<tspan x="1008" dy="26">Nested dependencies can be resolved too</tspan>
+<tspan x="1008" dy="26">Authentication may reject missing / invalid token</tspan>
+<tspan x="1008" dy="26">yield dependencies can clean up resources</tspan>
+</text>
+<path d="M1545 400 V455 H1300 V510" fill="none" stroke="#C66A16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1110 400 V455 H500 V510" fill="none" stroke="#7546C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 750 V805 H900" fill="none" stroke="#7546C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1300 750 V805 H900" fill="none" stroke="#C66A16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="570" y="815" width="660" height="150" rx="18" fill="#E7F0FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="570" y="815" width="9" height="150" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="598" y="857" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">5  PATH OPERATION FUNCTION</text>
+<text x="598" y="891" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="598" dy="0">Endpoint receives validated data + injected dependencies</tspan>
+<tspan x="598" dy="26">Runs business logic; calls service / database / external API</tspan>
+</text>
+<path d="M900 965 L900 1030" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="570" y="1040" width="660" height="150" rx="18" fill="#E6F6EC" stroke="#218653" stroke-width="2" filter="url(#shadow)"/>
+<rect x="570" y="1040" width="9" height="150" rx="4" fill="#218653" stroke="#218653" stroke-width="1"/>
+<text x="598" y="1082" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">6  RESULT + RESPONSE MODEL</text>
+<text x="598" y="1116" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="598" dy="0">Endpoint returns data (or raises an HTTPException)</tspan>
+<tspan x="598" dy="26">response_model validates, serializes and filters output</tspan>
+</text>
+<path d="M900 1190 L900 1250" fill="none" stroke="#218653" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="570" y="1260" width="660" height="110" rx="18" fill="#E1F7F5" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="570" y="1260" width="9" height="110" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="598" y="1302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">7  HTTP RESPONSE TO CLIENT</text>
+<text x="598" y="1336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="598" dy="0">Status code + headers + JSON / other response body</tspan>
+</text>
+<rect x="80" y="1060" width="390" height="285" rx="18" fill="#FCE9EB" stroke="#C2414B" stroke-width="2" filter="url(#shadow)"/>
+<text x="110" y="1105" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="#C2414B" text-anchor="start">ERROR PATHS</text>
+<text x="110" y="1145" font-family="25" font-size="17" font-weight="450" fill="#162338" text-anchor="start">
+<tspan x="110" dy="0">• 404 — resource not found</tspan>
+<tspan x="110" dy="24">• 401 — unauthenticated</tspan>
+<tspan x="110" dy="24">• 403 — authenticated, forbidden</tspan>
+<tspan x="110" dy="24">• 422 — request validation failed</tspan>
+<tspan x="110" dy="24">• 500 — unexpected server failure</tspan>
+<tspan x="110" dy="24"></tspan>
+<tspan x="110" dy="24">Raise HTTPException for deliberate</tspan>
+<tspan x="110" dy="24">HTTP errors. Do not leak internals.</tspan>
+</text>
+<path d="M570 1115 H500 V1190 H470" fill="none" stroke="#C2414B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<text x="72" y="1406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#60748B" text-anchor="start">Mental model: middleware wraps the application; routing selects the endpoint; dependencies and validation prepare it; response_model shapes output.</text>
+<text x="1728" y="1406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#60748B" text-anchor="end" letter-spacing="1">FASTAPI  •  PYDANTIC  •  PYTHON</text>
+</svg>

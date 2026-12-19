@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1440" viewBox="0 0 1800 1440">
+<defs>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172A45" flood-opacity="0.10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8292A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="72" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB" letter-spacing="2">FASTAPI REVISION KIT  /  06  /  ENDPOINTS</text>
+<text x="72" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#162338">FastAPI endpoint design — quick reference</text>
+<text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" fill="#52647B">Choose the HTTP method, locate inputs correctly, and return meaningful status codes.</text>
+<line x1="72" y1="198" x2="1728" y2="198" stroke="#D9E1EB" stroke-width="2"/>
+
+<text x="80" y="255" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#162338" text-anchor="start">1  HTTP METHOD → INTENT</text>
+<rect x="80" y="295" width="1640" height="88" rx="14" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2"/>
+<rect x="105" y="321" width="120" height="34" rx="17" fill="#E7F0FF" stroke="#E7F0FF" stroke-width="1"/>
+<text x="165.0" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#2563EB" text-anchor="middle">GET</text>
+<text x="270" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="750" fill="#162338" text-anchor="start">Read a resource / collection</text>
+<text x="780" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">No request body for ordinary retrieval</text>
+<rect x="80" y="400" width="1640" height="88" rx="14" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2"/>
+<rect x="105" y="426" width="120" height="34" rx="17" fill="#E6F6EC" stroke="#E6F6EC" stroke-width="1"/>
+<text x="165.0" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#218653" text-anchor="middle">POST</text>
+<text x="270" y="437" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="750" fill="#162338" text-anchor="start">Create / submit processing</text>
+<text x="780" y="437" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">Send creation data in body</text>
+<rect x="80" y="505" width="1640" height="88" rx="14" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2"/>
+<rect x="105" y="531" width="120" height="34" rx="17" fill="#FFF0DF" stroke="#FFF0DF" stroke-width="1"/>
+<text x="165.0" y="554" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#C66A16" text-anchor="middle">PUT</text>
+<text x="270" y="542" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="750" fill="#162338" text-anchor="start">Replace the target resource</text>
+<text x="780" y="542" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">Usually send the complete representation</text>
+<rect x="80" y="610" width="1640" height="88" rx="14" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2"/>
+<rect x="105" y="636" width="120" height="34" rx="17" fill="#F0EAFE" stroke="#F0EAFE" stroke-width="1"/>
+<text x="165.0" y="659" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7546C8" text-anchor="middle">PATCH</text>
+<text x="270" y="647" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="750" fill="#162338" text-anchor="start">Partially modify a resource</text>
+<text x="780" y="647" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">Send only fields to change</text>
+<rect x="80" y="715" width="1640" height="88" rx="14" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2"/>
+<rect x="105" y="741" width="120" height="34" rx="17" fill="#FCE9EB" stroke="#FCE9EB" stroke-width="1"/>
+<text x="165.0" y="764" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#C2414B" text-anchor="middle">DELETE</text>
+<text x="270" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="750" fill="#162338" text-anchor="start">Remove a resource</text>
+<text x="780" y="752" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">Identify target in path</text>
+<text x="80" y="865" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#162338" text-anchor="start">2  WHERE DOES EACH INPUT BELONG?</text>
+<rect x="80" y="905" width="490" height="245" rx="18" fill="#E7F0FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="80" y="905" width="9" height="245" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="108" y="947" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">PATH PARAMETER</text>
+<text x="108" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="108" dy="0">Identifies one resource</tspan>
+<tspan x="108" dy="25">/patients/{patient_id}</tspan>
+<tspan x="108" dy="25">Use Path() for constraints / docs</tspan>
+</text>
+<rect x="655" y="905" width="490" height="245" rx="18" fill="#E1F7F5" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="655" y="905" width="9" height="245" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="683" y="947" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">QUERY PARAMETER</text>
+<text x="683" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="683" dy="0">Refines a collection</tspan>
+<tspan x="683" dy="25">/patients?limit=20&amp;sort=age</tspan>
+<tspan x="683" dy="25">Use Query() for defaults / validation</tspan>
+</text>
+<rect x="1230" y="905" width="490" height="245" rx="18" fill="#F0EAFE" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1230" y="905" width="9" height="245" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="1258" y="947" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">REQUEST BODY</text>
+<text x="1258" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1258" dy="0">Carries structured input data</tspan>
+<tspan x="1258" dy="25">JSON → Pydantic BaseModel</tspan>
+<tspan x="1258" dy="25">File/form → UploadFile + Form()</tspan>
+</text>
+<rect x="80" y="1190" width="1640" height="170" rx="18" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="2" filter="url(#shadow)"/>
+<text x="115" y="1233" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#162338" text-anchor="start">3  STATUS CODES TO REMEMBER</text>
+<text x="115" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#218653" text-anchor="start">200</text>
+<text x="115" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">OK</text>
+<text x="273" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#218653" text-anchor="start">201</text>
+<text x="273" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Created</text>
+<text x="431" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#0F8B8D" text-anchor="start">202</text>
+<text x="431" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Accepted</text>
+<text x="589" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#0F8B8D" text-anchor="start">204</text>
+<text x="589" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">No Content</text>
+<text x="747" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#C66A16" text-anchor="start">400</text>
+<text x="747" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Bad Request</text>
+<text x="905" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#C2414B" text-anchor="start">401</text>
+<text x="905" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Unauthenticated</text>
+<text x="1063" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#C2414B" text-anchor="start">403</text>
+<text x="1063" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Forbidden</text>
+<text x="1221" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#C2414B" text-anchor="start">404</text>
+<text x="1221" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Not Found</text>
+<text x="1379" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#7546C8" text-anchor="start">422</text>
+<text x="1379" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Validation</text>
+<text x="1537" y="1287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#60748B" text-anchor="start">500</text>
+<text x="1537" y="1320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#52647B" text-anchor="start">Server Error</text>
+<text x="72" y="1406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#60748B" text-anchor="start">FastAPI validates declared inputs; use HTTPException for deliberate application errors and response_model for output contracts.</text>
+<text x="1728" y="1406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#60748B" text-anchor="end" letter-spacing="1">FASTAPI  •  PYDANTIC  •  PYTHON</text>
+</svg>

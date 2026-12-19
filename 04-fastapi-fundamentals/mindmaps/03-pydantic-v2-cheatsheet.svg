@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500">
+<defs>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172A45" flood-opacity="0.10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8292A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="72" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB" letter-spacing="2">FASTAPI REVISION KIT  /  03  /  PYDANTIC</text>
+<text x="72" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#162338">Pydantic v2 — revision cheat sheet</text>
+<text x="72" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" fill="#52647B">Pydantic models define and validate the data shape moving through your API.</text>
+<line x1="72" y1="198" x2="1728" y2="198" stroke="#D9E1EB" stroke-width="2"/>
+
+<rect x="80" y="245" width="760" height="520" rx="24" fill="#172338" stroke="#172338" stroke-width="2" filter="url(#shadow)"/>
+<text x="120" y="295" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="#8FB8FF" text-anchor="start">MODEL + FIELDS</text>
+<text x="120" y="340" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="500" fill="#EAF1FB" text-anchor="start">
+<tspan x="120" dy="0">from pydantic import BaseModel, Field,</tspan>
+<tspan x="120" dy="21">    field_validator, model_validator, computed_field</tspan>
+<tspan x="120" dy="21"></tspan>
+<tspan x="120" dy="21">class PatientCreate(BaseModel):</tspan>
+<tspan x="120" dy="21">    name: str = Field(min_length=2)</tspan>
+<tspan x="120" dy="21">    age: int = Field(gt=0, lt=120)</tspan>
+<tspan x="120" dy="21">    city: str</tspan>
+<tspan x="120" dy="21">    height: float = Field(gt=0)</tspan>
+<tspan x="120" dy="21">    weight: float = Field(gt=0)</tspan>
+<tspan x="120" dy="21"></tspan>
+<tspan x="120" dy="21">    @field_validator(&quot;name&quot;)</tspan>
+<tspan x="120" dy="21">    @classmethod</tspan>
+<tspan x="120" dy="21">    def clean_name(cls, value: str) -&gt; str:</tspan>
+<tspan x="120" dy="21">        return value.strip().title()</tspan>
+<tspan x="120" dy="21"></tspan>
+<tspan x="120" dy="21">    @computed_field</tspan>
+<tspan x="120" dy="21">    @property</tspan>
+<tspan x="120" dy="21">    def bmi(self) -&gt; float:</tspan>
+<tspan x="120" dy="21">        return self.weight / self.height**2</tspan>
+</text>
+<rect x="900" y="245" width="820" height="190" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="900" y="245" width="9" height="190" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="928" y="287" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">1  FIELD DEFINITIONS</text>
+<text x="928" y="321" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="928" dy="0">Annotations: str, int, float, bool, list[str], UUID, datetime…</tspan>
+<tspan x="928" dy="25">Field(): gt / ge / lt / le, min_length / max_length, pattern</tspan>
+<tspan x="928" dy="25">Defaults: field = None makes it optional; annotation alone does not</tspan>
+<tspan x="928" dy="25">default_factory creates a fresh value per model instance</tspan>
+</text>
+<rect x="900" y="460" width="820" height="190" rx="18" fill="#FFFFFF" stroke="#7546C8" stroke-width="2" filter="url(#shadow)"/>
+<rect x="900" y="460" width="9" height="190" rx="4" fill="#7546C8" stroke="#7546C8" stroke-width="1"/>
+<text x="928" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">2  VALIDATORS + DERIVED FIELDS</text>
+<text x="928" y="536" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="928" dy="0">@field_validator(&quot;field&quot;) → validate / transform one or more fields</tspan>
+<tspan x="928" dy="25">@model_validator(mode=&quot;before&quot; | &quot;after&quot;) → cross-field rules</tspan>
+<tspan x="928" dy="25">@computed_field → include a property in serialization / schema</tspan>
+<tspan x="928" dy="25">Use validators for rules; do not hide complex business logic in them</tspan>
+</text>
+<rect x="900" y="675" width="820" height="190" rx="18" fill="#FFFFFF" stroke="#0F8B8D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="900" y="675" width="9" height="190" rx="4" fill="#0F8B8D" stroke="#0F8B8D" stroke-width="1"/>
+<text x="928" y="717" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">3  SERIALIZATION + VALIDATION METHODS</text>
+<text x="928" y="751" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="928" dy="0">model_dump()       → Python dictionary</tspan>
+<tspan x="928" dy="25">model_dump_json()  → JSON string</tspan>
+<tspan x="928" dy="25">model_validate(data) → validate Python data</tspan>
+<tspan x="928" dy="25">model_validate_json(raw_json) → validate JSON input</tspan>
+<tspan x="928" dy="25">model_dump(exclude_unset=True) → fields explicitly supplied</tspan>
+</text>
+<text x="80" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" fill="#162338" text-anchor="start">4  USE DIFFERENT SCHEMAS FOR DIFFERENT API JOBS</text>
+<rect x="80" y="945" width="490" height="230" rx="18" fill="#E7F0FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="80" y="945" width="9" height="230" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="108" y="987" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">PatientCreate</text>
+<text x="108" y="1021" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="108" dy="0">Incoming POST data</tspan>
+<tspan x="108" dy="26">Required creation fields</tspan>
+<tspan x="108" dy="26">No server-generated ID</tspan>
+</text>
+<rect x="655" y="945" width="490" height="230" rx="18" fill="#FFF0DF" stroke="#C66A16" stroke-width="2" filter="url(#shadow)"/>
+<rect x="655" y="945" width="9" height="230" rx="4" fill="#C66A16" stroke="#C66A16" stroke-width="1"/>
+<text x="683" y="987" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">PatientUpdate</text>
+<text x="683" y="1021" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="683" dy="0">Incoming PATCH data</tspan>
+<tspan x="683" dy="26">Fields optional by design</tspan>
+<tspan x="683" dy="26">Use exclude_unset=True</tspan>
+</text>
+<rect x="1230" y="945" width="490" height="230" rx="18" fill="#E6F6EC" stroke="#218653" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1230" y="945" width="9" height="230" rx="4" fill="#218653" stroke="#218653" stroke-width="1"/>
+<text x="1258" y="987" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="750" fill="#162338" text-anchor="start">PatientResponse</text>
+<text x="1258" y="1021" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#52647B" text-anchor="start">
+<tspan x="1258" dy="0">Outgoing API data</tspan>
+<tspan x="1258" dy="26">Expose only public fields</tspan>
+<tspan x="1258" dy="26">Use response_model=...</tspan>
+</text>
+<rect x="80" y="1205" width="1640" height="155" rx="16" fill="#FCE9EB" stroke="#C2414B" stroke-width="2"/>
+<text x="112" y="1245" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#C2414B" text-anchor="start">DO NOT CONFUSE THESE</text>
+<text x="112" y="1280" font-family="23" font-size="17" font-weight="500" fill="#162338" text-anchor="start">
+<tspan x="112" dy="0">ORM model = database structure     •     Pydantic model = validated data contract</tspan>
+<tspan x="112" dy="24">Optional[T] allows None; it does not by itself make a field non-required in Pydantic v2.</tspan>
+</text>
+<text x="72" y="1466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#60748B" text-anchor="start">Pydantic v2 focus. Check validators and serialization examples against your installed Pydantic version.</text>
+<text x="1728" y="1466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#60748B" text-anchor="end" letter-spacing="1">FASTAPI  •  PYDANTIC  •  PYTHON</text>
+</svg>
