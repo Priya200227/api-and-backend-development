@@ -6,10 +6,6 @@ A structured learning journey covering API fundamentals, HTTP, REST API architec
 
 The diagram below connects the networking foundations to HTTP, REST API design and FastAPI implementation. It shows the learning order, the major concepts at each layer, common failure points and cross-cutting backend concerns.
 
-![Networking to FastAPI end-to-end learning roadmap](./assets/api-networking-to-fastapi-roadmap.svg)
-
-[Open the roadmap SVG](./assets/api-networking-to-fastapi-roadmap.svg)
-
 ### Detailed layer map
 
 ![Networking to FastAPI — detailed layered learning map](./assets/networking-to-fastapi-layer-map.webp)
