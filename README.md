@@ -10,6 +10,12 @@ The diagram below connects the networking foundations to HTTP, REST API design a
 
 [Open the roadmap SVG](./assets/api-networking-to-fastapi-roadmap.svg)
 
+### Detailed layer map
+
+![Networking to FastAPI — detailed layered learning map](./assets/networking-to-fastapi-layer-map.webp)
+
+*This detailed reference connects network addressing, transport, TLS, HTTP, REST API design and FastAPI implementation, with common failure points and cross-cutting backend concerns.*
+
 ## Learning Areas
 
 | Section | Focus |
