@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2010" height="1320" viewBox="0 0 2010 1320">
+<defs><style>
+.title{font:700 38px Arial,sans-serif;fill:#182333}.subtitle{font:18px Arial,sans-serif;fill:#536275}
+.hdr{font:700 16px Arial,sans-serif;fill:#172033}.layer{font:700 22px Arial,sans-serif;fill:white}.tag{font:700 11px Arial,sans-serif;fill:white}
+.cellhead{font:700 17px Arial,sans-serif;fill:#172033}.body{font:14px Arial,sans-serif;fill:#1e293b}.small{font:13px Arial,sans-serif;fill:#334155}
+.side{font:700 15px Arial,sans-serif;fill:#334155}.crosshead{font:700 15px Arial,sans-serif;fill:#512b25}.crossbody{font:13px Arial,sans-serif;fill:#553a36}
+</style></defs><rect width="2010" height="1320" fill="#f8fafc"/>
+<text x="1005" y="46" text-anchor="middle" class="title">Networking to FastAPI — End-to-End Learning Roadmap</text>
+<text x="1005" y="76" text-anchor="middle" class="subtitle">From locating a destination on a network to designing, implementing and operating an API</text>
+<rect x="125" y="93" width="170" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8"/><text x="210" y="119" text-anchor="middle" class="hdr">LAYER</text>
+<rect x="305" y="93" width="645" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8"/><text x="627.5" y="119" text-anchor="middle" class="hdr">CORE CONCEPTS</text>
+<rect x="960" y="93" width="415" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8"/><text x="1167.5" y="119" text-anchor="middle" class="hdr">PROTOCOLS / IMPLEMENTATION IDEAS</text>
+<rect x="1385" y="93" width="315" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8"/><text x="1542.5" y="119" text-anchor="middle" class="hdr">TYPICAL FAILURES / WHAT TO CHECK</text>
+<rect x="1710" y="93" width="280" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8"/><text x="1850" y="119" text-anchor="middle" class="hdr">CROSS-CUTTING CONCERNS</text>
+<text x="55" y="250" text-anchor="middle" class="side" transform="rotate(-90 55 250)">DESIGN AND BUILD</text>
+<text x="55" y="780" text-anchor="middle" class="side" transform="rotate(-90 55 780)">NETWORK CARRIES IT</text>
+<path d="M93 1070 V155" fill="none" stroke="#64748b" stroke-width="3"/><path d="M83 168 L93 150 L103 168" fill="none" stroke="#64748b" stroke-width="3"/>
+<rect x="125" y="140" width="170" height="158" rx="12" fill="#b957d6" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="160" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="165" text-anchor="middle" class="tag">6</text>
+<text x="210" y="203" text-anchor="middle" class="layer">FASTAPI</text>
+<text x="210" y="228" text-anchor="middle" class="tag">IMPLEMENTATION</text>
+<rect x="305" y="140" width="645" height="158" rx="12" fill="#f0d3fa" stroke="#b957d6" stroke-width="1.6"/>
+<rect x="960" y="140" width="415" height="158" rx="12" fill="#f0d3fa" stroke="#b957d6" stroke-width="1.6"/>
+<rect x="1385" y="140" width="315" height="158" rx="12" fill="#f0d3fa" stroke="#b957d6" stroke-width="1.6"/>
+<text x="324" y="170" class="body">• Path operations: GET, POST, PUT, PATCH, DELETE</text>
+<text x="324" y="199" class="body">• Path and query parameters; request bodies</text>
+<text x="324" y="228" class="body">• Pydantic models: validation, types, response models</text>
+<text x="324" y="257" class="body">• Dependency injection: database sessions and auth</text>
+<text x="979" y="170" class="body">• Authentication and authorization: JWT / OAuth2</text>
+<text x="979" y="199" class="body">• SQLAlchemy: engine, connection, sessions, ORM</text>
+<text x="979" y="228" class="body">• OpenAPI: /docs, /redoc, /openapi.json</text>
+<text x="979" y="257" class="body">• Automated tests: pytest and TestClient; run with Uvicorn / ASGI</text>
+<text x="1404" y="170" class="body">⚠ 422 — request validation error</text>
+<text x="1404" y="199" class="body">⚠ 500 — unhandled server exception</text>
+<text x="1404" y="228" class="body">⚠ 404 / 405 — wrong route or HTTP method</text>
+<text x="1404" y="257" class="body">⚠ Blocking I/O inside async endpoint; exhausted DB connection pool</text>
+<rect x="125" y="303" width="170" height="158" rx="12" fill="#df4c8a" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="323" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="328" text-anchor="middle" class="tag">5</text>
+<text x="210" y="366" text-anchor="middle" class="layer">REST API</text>
+<text x="210" y="391" text-anchor="middle" class="tag">DESIGN</text>
+<rect x="305" y="303" width="645" height="158" rx="12" fill="#f8d4e4" stroke="#df4c8a" stroke-width="1.6"/>
+<rect x="960" y="303" width="415" height="158" rx="12" fill="#f8d4e4" stroke="#df4c8a" stroke-width="1.6"/>
+<rect x="1385" y="303" width="315" height="158" rx="12" fill="#f8d4e4" stroke="#df4c8a" stroke-width="1.6"/>
+<text x="324" y="333" class="body">• REST vs HTTP vs JSON vs FastAPI: different roles</text>
+<text x="324" y="362" class="body">• Model resources and representations: /users, /orders</text>
+<text x="324" y="391" class="body">• URI design: collections, items and nested resources</text>
+<text x="324" y="420" class="body">• HTTP method semantics for CRUD; client-server, statelessness, cache</text>
+<text x="979" y="333" class="body">• Uniform interface: resource identification, manipulation, self-descriptive messages, HATEOAS</text>
+<text x="979" y="362" class="body">• Validation and consistent errors (RFC 9457)</text>
+<text x="979" y="391" class="body">• Filtering, sorting and pagination: offset vs cursor</text>
+<text x="979" y="420" class="body">• Authentication vs authorization; versioning and compatibility</text>
+<text x="1404" y="333" class="body">⚠ Action-based or inconsistent URLs</text>
+<text x="1404" y="362" class="body">⚠ Wrong HTTP methods or status codes</text>
+<text x="1404" y="391" class="body">⚠ Inconsistent request / response field names</text>
+<text x="1404" y="420" class="body">⚠ Missing pagination, CORS issues, inconsistent errors or breaking versions</text>
+<rect x="125" y="466" width="170" height="158" rx="12" fill="#25a8c2" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="486" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="491" text-anchor="middle" class="tag">4</text>
+<text x="210" y="529" text-anchor="middle" class="layer">HTTP</text>
+<text x="210" y="554" text-anchor="middle" class="tag">APPLICATION PROTOCOL</text>
+<rect x="305" y="466" width="645" height="158" rx="12" fill="#d5f2f8" stroke="#25a8c2" stroke-width="1.6"/>
+<rect x="960" y="466" width="415" height="158" rx="12" fill="#d5f2f8" stroke="#25a8c2" stroke-width="1.6"/>
+<rect x="1385" y="466" width="315" height="158" rx="12" fill="#d5f2f8" stroke="#25a8c2" stroke-width="1.6"/>
+<text x="324" y="496" class="body">• Request-response model: client request, server response</text>
+<text x="324" y="525" class="body">• Methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS</text>
+<text x="324" y="554" class="body">• Status codes: 1xx, 2xx, 3xx, 4xx, 5xx</text>
+<text x="324" y="583" class="body">• Headers: Content-Type, Accept, Authorization, Cache-Control, ETag</text>
+<text x="979" y="496" class="body">• URI components: scheme://host:port/path?query#fragment</text>
+<text x="979" y="525" class="body">• Message body (commonly JSON); cookies and server-side sessions</text>
+<text x="979" y="554" class="body">• Content-Type describes representation format</text>
+<text x="979" y="583" class="body">• HTTP/1.1, HTTP/2 multiplexing, HTTP/3 over QUIC</text>
+<text x="1404" y="496" class="body">⚠ 400 / 422 — malformed or invalid input</text>
+<text x="1404" y="525" class="body">⚠ 401 / 403 — authentication or permission issue</text>
+<text x="1404" y="554" class="body">⚠ 404 — resource or route not found</text>
+<text x="1404" y="583" class="body">⚠ 5xx — server or upstream failure</text>
+<rect x="125" y="629" width="170" height="158" rx="12" fill="#338bdc" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="649" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="654" text-anchor="middle" class="tag">3</text>
+<text x="210" y="692" text-anchor="middle" class="layer">TLS / TRUST</text>
+<text x="210" y="717" text-anchor="middle" class="tag">SECURITY</text>
+<rect x="305" y="629" width="645" height="158" rx="12" fill="#d7eaff" stroke="#338bdc" stroke-width="1.6"/>
+<rect x="960" y="629" width="415" height="158" rx="12" fill="#d7eaff" stroke="#338bdc" stroke-width="1.6"/>
+<rect x="1385" y="629" width="315" height="158" rx="12" fill="#d7eaff" stroke="#338bdc" stroke-width="1.6"/>
+<text x="324" y="659" class="body">• HTTPS = HTTP protected by TLS</text>
+<text x="324" y="688" class="body">• Digital certificates and Certificate Authorities (CA)</text>
+<text x="324" y="717" class="body">• Hostname verification and certificate-chain validation</text>
+<text x="979" y="659" class="body">• Key agreement derives shared session keys</text>
+<text x="979" y="688" class="body">• Symmetric encryption protects data in transit</text>
+<text x="979" y="717" class="body">• TLS 1.2 and TLS 1.3; TLS 1.3 has a faster handshake</text>
+<text x="979" y="746" class="body">• HTTPS integrates TLS beneath HTTP</text>
+<text x="1404" y="659" class="body">⚠ Expired, self-signed or hostname-mismatched certificate</text>
+<text x="1404" y="688" class="body">⚠ TLS version or cipher-suite mismatch</text>
+<text x="1404" y="717" class="body">⚠ TLS handshake failure / incompatible configuration</text>
+<text x="1404" y="746" class="body">⚠ MITM risk when certificate validation is skipped</text>
+<rect x="125" y="792" width="170" height="158" rx="12" fill="#1caa85" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="812" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="817" text-anchor="middle" class="tag">2</text>
+<text x="210" y="855" text-anchor="middle" class="layer">TRANSPORT</text>
+<text x="210" y="880" text-anchor="middle" class="tag">RELIABLE DELIVERY</text>
+<rect x="305" y="792" width="645" height="158" rx="12" fill="#d3f3e9" stroke="#1caa85" stroke-width="1.6"/>
+<rect x="960" y="792" width="415" height="158" rx="12" fill="#d3f3e9" stroke="#1caa85" stroke-width="1.6"/>
+<rect x="1385" y="792" width="315" height="158" rx="12" fill="#d3f3e9" stroke="#1caa85" stroke-width="1.6"/>
+<text x="324" y="822" class="body">• IP + transport protocol: TCP, UDP, QUIC</text>
+<text x="324" y="851" class="body">• TCP: connection-oriented, reliable, ordered delivery</text>
+<text x="324" y="880" class="body">• UDP: connectionless, low overhead, best effort</text>
+<text x="324" y="909" class="body">• Flow control and congestion control</text>
+<text x="979" y="822" class="body">• QUIC: modern transport over UDP; reliable and multiplexed</text>
+<text x="979" y="851" class="body">• HTTP/3 uses QUIC; HTTP/2 and HTTP/1.1 commonly use TCP</text>
+<text x="979" y="880" class="body">• Ports: well-known, registered and dynamic ranges</text>
+<text x="979" y="909" class="body">• Sockets identify communication endpoints</text>
+<text x="1404" y="822" class="body">⚠ Connection timeout / no response</text>
+<text x="1404" y="851" class="body">⚠ Connection refused: port closed or no service</text>
+<text x="1404" y="880" class="body">⚠ Packet loss, high latency and retransmissions</text>
+<text x="1404" y="909" class="body">⚠ Closed connection (FIN / RST); QUIC unsupported</text>
+<rect x="125" y="955" width="170" height="158" rx="12" fill="#ec7b22" stroke="#475569" stroke-width="1.2"/>
+<circle cx="143" cy="975" r="14" fill="#172033" stroke="white" stroke-width="1.5"/><text x="143" y="980" text-anchor="middle" class="tag">1</text>
+<text x="210" y="1018" text-anchor="middle" class="layer">ADDRESSING</text>
+<text x="210" y="1043" text-anchor="middle" class="tag">FIND THE DESTINATION</text>
+<rect x="305" y="955" width="645" height="158" rx="12" fill="#fde6c8" stroke="#ec7b22" stroke-width="1.6"/>
+<rect x="960" y="955" width="415" height="158" rx="12" fill="#fde6c8" stroke="#ec7b22" stroke-width="1.6"/>
+<rect x="1385" y="955" width="315" height="158" rx="12" fill="#fde6c8" stroke="#ec7b22" stroke-width="1.6"/>
+<text x="324" y="985" class="body">• URL hostname and DNS resolution</text>
+<text x="324" y="1014" class="body">• IP addressing: IPv4 / IPv6, subnet and prefix</text>
+<text x="324" y="1043" class="body">• IP routing selects a path to the destination</text>
+<text x="324" y="1072" class="body">• Default gateway forwards traffic off the local network</text>
+<text x="979" y="985" class="body">• MAC addresses and ARP: map local IPv4 to MAC</text>
+<text x="979" y="1014" class="body">• NAT translates private and public IP addresses</text>
+<text x="979" y="1043" class="body">• ICMP supports diagnostics such as ping and traceroute</text>
+<text x="979" y="1072" class="body">• Switches, routers and VLANs move / segment traffic</text>
+<text x="1404" y="985" class="body">⚠ DNS failure: NXDOMAIN or stale record</text>
+<text x="1404" y="1014" class="body">⚠ No route to host / routing misconfiguration</text>
+<text x="1404" y="1043" class="body">⚠ Wrong subnet or gateway configuration</text>
+<text x="1404" y="1072" class="body">⚠ ARP resolution failure; firewall blocks traffic</text>
+<rect x="1710" y="140" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="163" class="crosshead">API CONTRACT</text>
+<text x="1724" y="185" class="crossbody">Define interface, inputs, outputs and</text>
+<text x="1724" y="202" class="crossbody">behaviour. Keep it clear, versioned and</text>
+<text x="1724" y="219" class="crossbody">documented.</text>
+<rect x="1710" y="248" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="271" class="crosshead">JSON SCHEMAS AND CONSISTENCY</text>
+<text x="1724" y="293" class="crossbody">Consistent field naming and stable data</text>
+<text x="1724" y="310" class="crossbody">types. Reusable request and response</text>
+<text x="1724" y="327" class="crossbody">models.</text>
+<rect x="1710" y="356" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="379" class="crosshead">AUTHENTICATION AND AUTHORIZATION</text>
+<text x="1724" y="401" class="crossbody">Authentication: who are you?</text>
+<text x="1724" y="418" class="crossbody">Authorization: what may you do? API</text>
+<text x="1724" y="435" class="crossbody">keys, JWT, OAuth2, roles and scopes.</text>
+<rect x="1710" y="464" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="487" class="crosshead">OPENAPI DOCUMENTATION</text>
+<text x="1724" y="509" class="crossbody">Auto-generated interactive docs. /docs,</text>
+<text x="1724" y="526" class="crossbody">/redoc and /openapi.json act as an API</text>
+<text x="1724" y="543" class="crossbody">contract.</text>
+<rect x="1710" y="572" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="595" class="crosshead">LOGGING, TRACING AND REQUEST IDs</text>
+<text x="1724" y="617" class="crossbody">Log requests, errors and key events.</text>
+<text x="1724" y="634" class="crossbody">Use a correlation / request ID to trace</text>
+<text x="1724" y="651" class="crossbody">a request.</text>
+<rect x="1710" y="680" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="703" class="crosshead">TIMEOUTS AND BOUNDED RETRIES</text>
+<text x="1724" y="725" class="crossbody">Set client/server timeouts. Retry</text>
+<text x="1724" y="742" class="crossbody">transient failures with backoff; avoid</text>
+<text x="1724" y="759" class="crossbody">infinite retries.</text>
+<rect x="1710" y="788" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="811" class="crosshead">CONNECTION POOLING</text>
+<text x="1724" y="833" class="crossbody">Reuse database connections. Configure</text>
+<text x="1724" y="850" class="crossbody">pool size, timeouts and overflow to</text>
+<text x="1724" y="867" class="crossbody">avoid exhaustion.</text>
+<rect x="1710" y="896" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="919" class="crosshead">REVERSE PROXY AND LOAD BALANCER</text>
+<text x="1724" y="941" class="crossbody">TLS termination, routing and traffic</text>
+<text x="1724" y="958" class="crossbody">distribution across multiple API</text>
+<text x="1724" y="975" class="crossbody">instances.</text>
+<rect x="1710" y="1004" width="280" height="104" rx="10" fill="#f6d8cf" stroke="#c27b66" stroke-width="1.4"/>
+<text x="1724" y="1027" class="crosshead">API AND INFRASTRUCTURE DESIGN</text>
+<text x="1724" y="1049" class="crossbody">API resources, routes, validation,</text>
+<text x="1724" y="1066" class="crossbody">versioning, DNS, firewalls, deployment</text>
+<text x="1724" y="1083" class="crossbody">and network connectivity.</text>
+<rect x="125" y="1148" width="875" height="115" rx="15" fill="#eef2f7" stroke="#64748b" stroke-width="1.5"/>
+<text x="562" y="1184" text-anchor="middle" class="cellhead">Across HTTP + REST</text>
+<text x="562" y="1220" text-anchor="middle" class="body">API basics: contract  •  JSON  •  auth  •  OpenAPI  •  validation  •  errors  •  versioning</text>
+<rect x="1015" y="1148" width="975" height="115" rx="15" fill="#eef2f7" stroke="#64748b" stroke-width="1.5"/>
+<text x="1502" y="1184" text-anchor="middle" class="cellhead">Around the application</text>
+<text x="1502" y="1220" text-anchor="middle" class="body">Reverse proxy  •  load balancer  •  connection pool  •  timeouts  •  deployment  •  observability</text>
+<text x="1005" y="1296" text-anchor="middle" class="small">Learning order: Addressing → Transport → TLS → HTTP → REST API Design → FastAPI Implementation</text>
+</svg>
