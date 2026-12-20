@@ -2,6 +2,14 @@
 
 A structured learning journey covering API fundamentals, HTTP, REST API architecture and Python backend development.
 
+## End-to-End Learning Roadmap
+
+The diagram below connects the networking foundations to HTTP, REST API design and FastAPI implementation. It shows the learning order, the major concepts at each layer, common failure points and cross-cutting backend concerns.
+
+![Networking to FastAPI end-to-end learning roadmap](./assets/api-networking-to-fastapi-roadmap.svg)
+
+[Open the roadmap SVG](./assets/api-networking-to-fastapi-roadmap.svg)
+
 ## Learning Areas
 
 | Section | Focus |
